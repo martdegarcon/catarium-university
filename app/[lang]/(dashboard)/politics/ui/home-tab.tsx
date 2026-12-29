@@ -8,15 +8,15 @@ import type { Locale } from "../../../dictionaries";
 import type { Dictionary } from "@/types/dictionary";
 import { PoliticianCard } from "@/components/features/politics/politician-card";
 import { HomeTabSkeleton } from "@/components/features/politics/politics-skeleton";
-import { 
-  Users, 
-  Building2, 
-  TrendingUp, 
-  ArrowRight, 
-  User, 
+import {
+  Users,
+  Building2,
+  TrendingUp,
+  ArrowRight,
+  User,
   Shield,
   Briefcase,
-  PieChart
+  PieChart,
 } from "lucide-react";
 
 type HomeTabProps = {
@@ -26,7 +26,7 @@ type HomeTabProps = {
 
 export function HomeTab({ locale, dictionary }: HomeTabProps) {
   const { politicians, isLoading: politiciansLoading } = usePoliticians();
-  const { parties, isLoading: partiesLoading } = usePoliticalParties();
+  const { isLoading: partiesLoading } = usePoliticalParties();
   const { statistics, isLoading: statsLoading } = usePoliticsStatistics();
 
   const isLoading = politiciansLoading || partiesLoading || statsLoading;
@@ -112,7 +112,9 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
                   <p className="text-lg font-bold text-foreground">
                     {party.count}
                   </p>
-                  <span className="text-xs text-muted-foreground">{dictionary.pages.politics.stats.members}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {dictionary.pages.politics.stats.members}
+                  </span>
                 </div>
               </div>
             ))}
@@ -121,7 +123,8 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
             href={`/${locale}/politics?tab=parties`}
             className="mt-4 flex items-center gap-1 text-sm font-medium text-muted-foreground"
           >
-            {dictionary.pages.politics.stats.viewAllParties} <ArrowRight className="h-3 w-3" />
+            {dictionary.pages.politics.stats.viewAllParties}{" "}
+            <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
 
@@ -141,7 +144,8 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
               href={`/${locale}/politics?tab=persons`}
               className="mt-2 flex items-center gap-1 text-sm font-medium text-muted-foreground"
             >
-              {dictionary.pages.politics.stats.viewAll} <ArrowRight className="h-3 w-3" />
+              {dictionary.pages.politics.stats.viewAll}{" "}
+              <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
         </div>
@@ -152,9 +156,16 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
             <User className="mb-2 h-8 w-8 text-muted-foreground" />
             <div className="space-y-2">
               {statistics?.genderCounts.map((gender) => (
-                <div key={gender.name} className="flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground">{gender.name}</span>
-                  <span className="text-lg font-bold text-foreground">{gender.count}</span>
+                <div
+                  key={gender.name}
+                  className="flex items-center justify-between"
+                >
+                  <span className="text-sm text-muted-foreground">
+                    {gender.name}
+                  </span>
+                  <span className="text-lg font-bold text-foreground">
+                    {gender.count}
+                  </span>
                 </div>
               ))}
             </div>
@@ -177,7 +188,8 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
               href={`/${locale}/politics?tab=political-structure`}
               className="mt-2 flex items-center gap-1 text-sm font-medium text-muted-foreground"
             >
-              {dictionary.pages.politics.stats.moreDetails} <ArrowRight className="h-3 w-3" />
+              {dictionary.pages.politics.stats.moreDetails}{" "}
+              <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
         </div>
@@ -198,7 +210,8 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
               href={`/${locale}/politics?tab=political-structure`}
               className="mt-2 flex items-center gap-1 text-sm font-medium text-muted-foreground"
             >
-              {dictionary.pages.politics.stats.moreDetails} <ArrowRight className="h-3 w-3" />
+              {dictionary.pages.politics.stats.moreDetails}{" "}
+              <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
         </div>
@@ -216,7 +229,8 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
               href={`/${locale}/politics?tab=persons`}
               className="flex items-center gap-1 text-sm font-medium text-muted-foreground"
             >
-              {dictionary.pages.politics.stats.viewAllPoliticians} <ArrowRight className="h-3 w-3" />
+              {dictionary.pages.politics.stats.viewAllPoliticians}{" "}
+              <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -234,4 +248,3 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
     </div>
   );
 }
-

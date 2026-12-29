@@ -1,6 +1,7 @@
 import type { Pool, PoolClient } from "pg";
 import { aventaSpec } from "./aventa-task";
 import { introCases } from "./intro";
+import { exerciseText } from "./exercise-text";
 import { bank, legacyProperty } from "./tasks";
 import {
   submissionMode,
@@ -140,7 +141,10 @@ function exercises(locale: string): CatalogSpec[] {
     ...introCases.map((t) => t.spec),
   ];
 }
-export function systemCheck(id: string, locale: string): CatalogSpec | undefined {
+export function systemCheck(
+  id: string,
+  locale: string,
+): CatalogSpec | undefined {
   if (id === legacyProperty.spec.id) return legacyProperty.spec;
   return exercises(locale).find((s) => s.id === id);
 }
@@ -194,7 +198,7 @@ export async function catalogue(
     const firstDay = t.firstDay ?? 1,
       lastDay = t.lastDay ?? t.worldDay ?? 1;
     return {
-      ...t,
+      ...exerciseText(t, locale),
       firstDay,
       lastDay,
       submissionMode: submissionMode(t),

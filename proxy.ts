@@ -79,7 +79,9 @@ export async function proxy(request: NextRequest) {
     url.search = "";
     return NextResponse.redirect(url);
   }
-  return NextResponse.next();
+  const headers = new Headers(request.headers);
+  headers.set("x-catarium-locale", lang);
+  return NextResponse.next({ request: { headers } });
 }
 
 export const config = {

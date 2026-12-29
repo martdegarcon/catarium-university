@@ -1,4 +1,6 @@
 "use client";
+import { useUiText } from "@/hooks/use-ui-text";
+
 import { EventManager } from "@/components/features/event-manager";
 import { useEffect, useState, type FormEvent } from "react";
 import {
@@ -65,6 +67,8 @@ async function api(body?: object) {
   return data;
 }
 export default function Study() {
+  const ui = useUiText();
+
   const { locale } = useDictionary();
   const [info, setInfo] = useState<Info | null>(null),
     [selected, select] = useState(""),
@@ -124,7 +128,11 @@ export default function Study() {
         create(false);
       }
     } catch (e) {
-      fail(e instanceof Error ? e.message : "Ошибка запроса");
+      fail(
+        e instanceof Error
+          ? e.message
+          : ui("Ошибка запроса", "Request failed", "请求失败"),
+      );
     } finally {
       wait(false);
     }
@@ -148,7 +156,13 @@ export default function Study() {
       fail("");
     } catch {
       setManual(id);
-      fail("Выделите и скопируйте ссылку из поля группы.");
+      fail(
+        ui(
+          "Выделите и скопируйте ссылку из поля группы.",
+          "Select the invitation link and copy it.",
+          "请选择并复制小组邀请链接。",
+        ),
+      );
     }
   }
   const alert = error && (
@@ -159,15 +173,24 @@ export default function Study() {
       {error}
     </div>
   );
-  if (!info) return alert || <p>Загрузка групп…</p>;
+  if (!info)
+    return (
+      alert || (
+        <p>{ui("Загрузка групп…", "Loading groups…", "正在加载小组…")}</p>
+      )
+    );
   if (info.role === "student" && info.active)
     redirect("/" + locale + "/homework");
   if (info.role === "student")
     return (
       <div className="mx-auto max-w-4xl space-y-6">
         <header>
-          <span className="text-sm text-muted-foreground">Студент</span>
-          <h1 className="mt-1 text-3xl font-bold">Моя учёба</h1>
+          <span className="text-sm text-muted-foreground">
+            {ui("Студент", "Student", "学生")}
+          </span>
+          <h1 className="mt-1 text-3xl font-bold">
+            {ui("Моя учёба", "My studies", "我的课程")}
+          </h1>
         </header>
         {alert}
         {info.assignments.map((a) => (
@@ -181,44 +204,68 @@ export default function Study() {
                 <h2 className="text-2xl font-semibold">{a.name}</h2>
               </div>
               <span className="rounded-full bg-muted px-4 py-2 text-sm font-medium">
-                Вариант {variant(a.variant_no)}
+                {ui("Вариант", "Variant", "版本")} {variant(a.variant_no)}
               </span>
             </div>
-            <p>Преподаватель · {a.teacher}</p>
+            <p>
+              {ui("Преподаватель ·", "Instructor ·", "教师 ·")} {a.teacher}
+            </p>
             {a.id === info.active?.id ? (
               <>
                 <p className="text-sm text-muted-foreground">
-                  Этот вариант закреплён за вами на весь семестр. Все задания
-                  используют одну версию страны.
+                  {ui(
+                    "Этот вариант закреплён за вами на весь семестр. Все задания используют одну версию страны.",
+                    "You will use this version of the country for every assignment this semester.",
+                    "本学期所有作业都使用此版本的国家数据。",
+                  )}
                 </p>
                 <p>
                   <Link
                     className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground"
                     href={`/${locale}/news`}
                   >
-                    Новости группы · учебный день {a.news_day} из 180
+                    {ui(
+                      "Новости группы · учебный день",
+                      "Group news · course day",
+                      "小组新闻 · 课程日",
+                    )}{" "}
+                    {a.news_day} {ui("из 180", "of 180", "/ 180")}
                   </Link>
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <Button asChild>
-                    <Link href={`/${locale}/homework`}>Личный кабинет</Link>
+                    <Link href={`/${locale}/homework`}>
+                      {ui("Личный кабинет", "My assignments", "我的作业")}
+                    </Link>
                   </Button>
                   <Button variant="outline" asChild>
                     <Link href={"/" + locale + "/politics?tab=persons"}>
                       <BookOpen />
-                      Открыть мой Катариум
+                      {ui(
+                        "Открыть мой Катариум",
+                        "Open my Catarium",
+                        "进入我的 Catarium",
+                      )}
                     </Link>
                   </Button>
                 </div>
               </>
             ) : (
               <p className="text-sm text-muted-foreground">
-                Вариант сохранён для своего семестра.{" "}
+                {ui(
+                  "Вариант сохранён для своего семестра.",
+                  "This version is saved for its semester.",
+                  "此版本已保留在对应学期。",
+                )}{" "}
                 <Link
                   className="underline"
                   href={`/${locale}/homework?semester=${a.id}`}
                 >
-                  Задания и оценки
+                  {ui(
+                    "Задания и оценки",
+                    "Assignments and grades",
+                    "作业与成绩",
+                  )}
                 </Link>
               </p>
             )}
@@ -231,22 +278,33 @@ export default function Study() {
           }}
           className="space-y-4 rounded-2xl border p-6"
         >
-          <h2 className="font-semibold text-xl">Вступить в группу</h2>
+          <h2 className="font-semibold text-xl">
+            {ui("Вступить в группу", "Join a group", "加入小组")}
+          </h2>
           <p className="text-muted-foreground text-sm">
-            Вставьте приглашение преподавателя. На один семестр можно получить
-            только один вариант.
+            {ui(
+              "Вставьте приглашение преподавателя. На один семестр можно получить только один вариант.",
+              "Paste the invitation from your instructor. You can have one variant per semester.",
+              "粘贴教师的邀请链接。每学期只能使用一个版本。",
+            )}
           </p>
           <div className="flex gap-3">
             <Input
-              aria-label="Код приглашения"
-              placeholder="Ссылка или код приглашения"
+              aria-label={ui("Код приглашения", "Invitation code", "邀请码")}
+              placeholder={ui(
+                "Ссылка или код приглашения",
+                "Invitation link or code",
+                "邀请链接或邀请码",
+              )}
               value={code}
               onChange={(e) =>
                 setCode(e.target.value.split("#invite=").pop() ?? "")
               }
               required
             />
-            <Button disabled={busy || !code.trim()}>Вступить</Button>
+            <Button disabled={busy || !code.trim()}>
+              {ui("Вступить", "Join", "加入")}
+            </Button>
           </div>
         </form>
       </div>
@@ -259,9 +317,11 @@ export default function Study() {
         <div>
           <p className="text-sm text-muted-foreground flex gap-2 items-center">
             <GraduationCap size={17} />
-            Преподаватель
+            {ui("Преподаватель", "Instructor", "教师")}
           </p>
-          <h1 className="text-3xl font-bold mt-1">Учебные группы</h1>
+          <h1 className="text-3xl font-bold mt-1">
+            {ui("Учебные группы", "Study groups", "教学小组")}
+          </h1>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button
@@ -274,14 +334,20 @@ export default function Study() {
                 setInfo(await api());
                 mark("");
               } catch {
-                fail("Не удалось обновить список");
+                fail(
+                  ui(
+                    "Не удалось обновить список",
+                    "Could not refresh the list",
+                    "无法刷新列表",
+                  ),
+                );
               } finally {
                 wait(false);
               }
             }}
           >
             <RefreshCw />
-            Обновить группы
+            {ui("Обновить группы", "Refresh groups", "刷新小组")}
           </Button>
           {group && (
             <Button
@@ -289,7 +355,9 @@ export default function Study() {
               variant={creating ? "outline" : "default"}
             >
               <Plus />
-              {creating ? "Отмена" : "Создать группу"}
+              {creating
+                ? ui("Отмена", "Cancel", "取消")
+                : ui("Создать группу", "Create group", "创建小组")}
             </Button>
           )}
         </div>
@@ -301,19 +369,25 @@ export default function Study() {
           onSubmit={submit}
           className="space-y-4 rounded-2xl border bg-card p-5"
         >
-          <h2 className="font-semibold text-xl">Новая группа</h2>
+          <h2 className="font-semibold text-xl">
+            {ui("Новая группа", "New group", "新小组")}
+          </h2>
           <div className="grid grid-cols-[1fr_auto] items-end gap-3 text-sm">
             <label className="space-y-2">
-              <span>Название</span>
+              <span>{ui("Название", "Name", "名称")}</span>
               <Input
                 name="name"
                 required
                 maxLength={63}
-                placeholder="Например, ИС-01"
+                placeholder={ui(
+                  "Например, ИС-01",
+                  "For example, IS-01",
+                  "例如 IS-01",
+                )}
               />
             </label>
 
-            <Button disabled={busy}>Создать</Button>
+            <Button disabled={busy}>{ui("Создать", "Create", "创建")}</Button>
           </div>
         </form>
       )}
@@ -328,7 +402,7 @@ export default function Study() {
         >
           {info.groups.length > 1 && (
             <nav
-              aria-label="Группы"
+              aria-label={ui("Группы", "Groups", "小组")}
               className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-1 max-h-52 overflow-y-auto 2xl:max-h-none"
             >
               {info.groups.map((g) => (
@@ -363,9 +437,14 @@ export default function Study() {
                     {group.name}
                   </h2>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Студентов в группе · {group.students.length} ·{" "}
-                    {termLabel(group)}
-                    {group.closed && " · Семестр завершён"}
+                    {ui("Студентов в группе ·", "Students ·", "学生人数 ·")}{" "}
+                    {group.students.length} · {termLabel(group)}
+                    {group.closed &&
+                      ui(
+                        " · Семестр завершён",
+                        " · Semester ended",
+                        " · 学期已结束",
+                      )}
                   </p>
                 </div>
                 {group.code && (
@@ -375,21 +454,28 @@ export default function Study() {
                   >
                     {copied === group.id ? <Check /> : <UserPlus />}
                     {copied === group.id
-                      ? "Ссылка скопирована"
-                      : "Скопировать приглашение"}
+                      ? ui("Ссылка скопирована", "Link copied", "链接已复制")
+                      : ui(
+                          "Скопировать приглашение",
+                          "Copy invitation",
+                          "复制邀请链接",
+                        )}
                   </Button>
                 )}
               </div>
               {group.code && copied === group.id && (
                 <p role="status" className="text-sm text-muted-foreground">
-                  Отправьте ссылку студентам. После регистрации они попадут в
-                  эту группу.
+                  {ui(
+                    "Отправьте ссылку студентам. После регистрации они попадут в эту группу.",
+                    "Send the link to your students. They will join this group when they register.",
+                    "把链接发给学生，注册后即可加入该小组。",
+                  )}
                 </p>
               )}
               {group.code && manual === group.id && (
                 <Input
                   readOnly
-                  aria-label="Ссылка группы"
+                  aria-label={ui("Ссылка группы", "Group link", "小组链接")}
                   value={link(group.code)}
                   onFocus={(e) => e.currentTarget.select()}
                 />
@@ -397,7 +483,7 @@ export default function Study() {
               <div className="flex flex-wrap items-center gap-2">
                 <Button asChild variant="outline">
                   <Link href={`/${locale}/homework/grades?group=${group.id}`}>
-                    Успеваемость
+                    {ui("Успеваемость", "Gradebook", "成绩册")}
                   </Link>
                 </Button>
                 <Button asChild variant="outline">
@@ -412,7 +498,7 @@ export default function Study() {
                 {!group.closed && (
                   <Button asChild className="order-first">
                     <Link href={`/${locale}/homework?group=${group.id}`}>
-                      Выдать задание
+                      {ui("Выдать задание", "Assign work", "布置作业")}
                     </Link>
                   </Button>
                 )}
@@ -434,11 +520,25 @@ export default function Study() {
             </div>
             <div className="border-t p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="font-semibold">Студенты и варианты</h3>
+                <h3 className="font-semibold">
+                  {ui(
+                    "Студенты и варианты",
+                    "Students and variants",
+                    "学生与版本",
+                  )}
+                </h3>
                 <p className="text-sm text-muted-foreground">
                   {group.students.length
-                    ? "Откройте вариант, чтобы увидеть курс глазами студента."
-                    : "В группе пока нет студентов."}
+                    ? ui(
+                        "Откройте вариант, чтобы увидеть курс глазами студента.",
+                        "Open a variant to view the course as a student.",
+                        "打开对应版本，以学生视角查看课程。",
+                      )
+                    : ui(
+                        "В группе пока нет студентов.",
+                        "This group has no students yet.",
+                        "该小组暂无学生。",
+                      )}
                 </p>
               </div>
               <Button
@@ -448,14 +548,18 @@ export default function Study() {
                 onClick={() => act({ action: "preview", assignment: null })}
               >
                 <BookOpen />
-                Эталон первого дня
+                {ui("Эталон первого дня", "Day one reference", "首日基准数据")}
               </Button>
             </div>
             <div className="overflow-x-auto rounded-b-2xl">
               <table className="w-full text-left text-sm">
                 <thead className="text-muted-foreground bg-muted/40">
                   <tr>
-                    {["Студент", "Вариант", "Действие"].map((t) => (
+                    {[
+                      ui("Студент", "Student", "学生"),
+                      ui("Вариант", "Variant", "版本"),
+                      ui("Действие", "Action", "操作"),
+                    ].map((t) => (
                       <th
                         key={t}
                         className="px-2 sm:px-4 py-3 font-medium last:text-right"
@@ -482,8 +586,10 @@ export default function Study() {
                           }
                         >
                           <Eye />
-                          Открыть
-                          <span className="hidden sm:inline">вариант</span>
+                          {ui("Открыть", "Open", "打开")}
+                          <span className="hidden sm:inline">
+                            {ui("вариант", "variant", "版本")}
+                          </span>
                         </Button>
                       </td>
                     </tr>

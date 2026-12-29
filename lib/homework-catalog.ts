@@ -61,6 +61,7 @@ export function eligibility(
   day: number,
   personnel: number,
   origin?: string,
+  locale = "ru",
 ) {
   const errors: string[] = [];
   if (t.draft) errors.push("Сначала завершите черновик");
@@ -78,8 +79,12 @@ export function eligibility(
   if (required > day)
     errors.push(
       origin
-        ? "Данные доступны с " +
-            calendarLabel(courseDate(origin, required), "ru")
+        ? (locale === "en"
+            ? "Data available from "
+            : locale === "zh"
+              ? "数据开放日期 "
+              : "Данные доступны с ") +
+            calendarLabel(courseDate(origin, required), locale)
         : "Данные доступны с дня " + required,
     );
   return errors;

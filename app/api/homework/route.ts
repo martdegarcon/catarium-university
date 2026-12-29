@@ -23,6 +23,7 @@ import { isResearch, tableName } from "@/lib/homework-builder";
 import { prepare, resolver } from "@/lib/server/mixed";
 import { columns, project } from "@/lib/server/builder-data";
 import { compile } from "@/lib/server/builder";
+import { exerciseText } from "@/lib/server/exercise-text";
 import { getServerSession } from "next-auth";
 import { z } from "zod";
 import { authOptions } from "@/lib/server/auth";
@@ -177,7 +178,7 @@ async function handle(req: Request) {
           reference: task.compute(term.snapshot.people, term.snapshot),
           variants,
           unique: new Set(variants.map((v) => JSON.stringify(v.answers))).size,
-          labels: task.spec.fields.map((f) => f.label),
+          labels: exerciseText(task.spec, lang).fields.map((f) => f.label),
         });
       }
       if (params.has("work")) {
@@ -293,6 +294,7 @@ async function handle(req: Request) {
             ...work.spec,
             ...aventaSpec(lang, work.spec.caseStart),
           };
+        work.spec = exerciseText(work.spec, lang);
         work.spec.submissionMode = mode;
         delete work.template;
         if (!teacher && mode === "single_pdf") work.spec.fields = [];

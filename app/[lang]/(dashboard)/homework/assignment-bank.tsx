@@ -1,12 +1,8 @@
+import { useUiText } from "@/hooks/use-ui-text";
 import { useState } from "react";
 import { Check, FileText, ListChecks, Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useDictionary } from "@/hooks/use-dictionary";
 import type { CatalogSpec as Spec } from "@/lib/homework-catalog";
-
-function title(t: Spec) {
-  return t.intro === 3 ? "Возраст и второе высшее" : t.title || "Без названия";
-}
 
 export function AssignmentBank({
   bank,
@@ -23,9 +19,17 @@ export function AssignmentBank({
   busy: boolean;
   creating: boolean;
 }) {
-  const { locale } = useDictionary();
-  const tr = (ru: string, en: string, zh: string) =>
-    locale === "zh" ? zh : locale === "en" ? en : ru;
+  const ui = useUiText();
+
+  function title(t: Spec) {
+    return t.intro === 3
+      ? ui(
+          "Возраст и второе высшее",
+          "Age and second degrees",
+          "年龄与第二学历",
+        )
+      : t.title || ui("Без названия", "Untitled", "未命名");
+  }
   const [query, search] = useState("");
   const [registry, setRegistry] = useState(!!selected?.intro);
   const topics = bank
@@ -37,8 +41,8 @@ export function AssignmentBank({
   const items = registry ? intro : topics;
   const format = (t: Spec) =>
     t.submissionMode === "single_pdf"
-      ? tr("Один PDF", "One PDF", "一份 PDF")
-      : tr("Поля ответа", "Answer fields", "填写答案");
+      ? ui("Один PDF", "One PDF", "一份 PDF")
+      : ui("Поля ответа", "Answer fields", "填写答案");
   const matches = items
     .map((t, i) => ({ t, i }))
     .filter(({ t }) =>
@@ -57,20 +61,22 @@ export function AssignmentBank({
   return (
     <nav
       className="flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card @2xl:sticky @2xl:top-4 @2xl:max-h-[max(26rem,calc(100dvh-2rem))]"
-      aria-label="Банк заданий"
+      aria-label={ui("Банк заданий", "Assignment bank", "题库")}
     >
       <div className="space-y-3 border-b p-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-semibold">Банк заданий</h2>
+          <h2 className="text-base font-semibold">
+            {ui("Банк заданий", "Assignment bank", "题库")}
+          </h2>
           <Button
             size="sm"
             variant={creating ? "secondary" : "outline"}
-            aria-label="Создать задание"
+            aria-label={ui("Создать задание", "Create assignment", "创建作业")}
             disabled={busy || creating}
             onClick={onCreate}
           >
             <Plus />
-            Создать
+            {ui("Создать", "Create", "创建")}
           </Button>
         </div>
         <div className="grid grid-cols-2 gap-1 rounded-lg bg-muted/70 p-1">
@@ -81,12 +87,12 @@ export function AssignmentBank({
               aria-pressed={tab === registry}
               aria-label={
                 tab
-                  ? tr(
+                  ? ui(
                       "9 задач по реестру",
                       "9 registry exercises",
                       "9 道名册练习",
                     )
-                  : tr(
+                  : ui(
                       "По темам и свои задания",
                       "Topics and my assignments",
                       "主题与自建作业",
@@ -97,8 +103,8 @@ export function AssignmentBank({
               onClick={() => changeTab(tab)}
             >
               {tab
-                ? tr("По реестру", "Registry", "名册")
-                : tr("По темам", "Topics", "主题")}
+                ? ui("По реестру", "Registry", "名册")
+                : ui("По темам", "Topics", "主题")}
               <span className="text-xs tabular-nums text-muted-foreground">
                 {(tab ? intro : topics).length}
               </span>
@@ -107,7 +113,7 @@ export function AssignmentBank({
         </div>
         {registry && (
           <p className="text-xs leading-5 text-muted-foreground">
-            {tr(
+            {ui(
               "Задачи по реестру политиков из ВКР. Студенты вводят ответы в поля. Все девять можно назначить в учебном плане.",
               "Nine exercises on the politicians register. Students fill in answer fields. Schedule the full set in the study plan.",
               "九道政治人物名册练习。学生填写答案。可在学习计划中安排全部九道。",
@@ -118,8 +124,12 @@ export function AssignmentBank({
           <Search className="size-4 shrink-0 text-muted-foreground" />
           <input
             type="search"
-            aria-label="Поиск по заданиям"
-            placeholder={tr(
+            aria-label={ui(
+              "Поиск по заданиям",
+              "Search assignments",
+              "搜索作业",
+            )}
+            placeholder={ui(
               "Название или формат",
               "Title or format",
               "标题或格式",
@@ -149,11 +159,13 @@ export function AssignmentBank({
               className="flex w-full items-start gap-2.5 rounded-lg border border-transparent px-2.5 py-2.5 text-left text-sm hover:bg-muted/60 aria-pressed:border-teal-600/35 aria-pressed:bg-teal-600/10"
             >
               <span className="mt-0.5 w-5 shrink-0 text-xs tabular-nums text-muted-foreground">
-                {t.source ? "Моё" : String(i + 1).padStart(2, "0")}
+                {t.source
+                  ? ui("Моё", "Mine", "我的")
+                  : String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                 <span className="block font-medium">
-                  {t.draft ? "Черновик · " : ""}
+                  {t.draft ? ui("Черновик · ", "Draft · ", "草稿 · ") : ""}
                   {title(t)}
                 </span>
                 {!registry && (
@@ -171,9 +183,15 @@ export function AssignmentBank({
         })}
         {!matches.length && (
           <div className="space-y-2 px-2 py-6 text-center text-sm">
-            <p>В этом разделе ничего не найдено</p>
+            <p>
+              {ui(
+                "В этом разделе ничего не найдено",
+                "No assignments match this search",
+                "没有符合条件的作业",
+              )}
+            </p>
             <Button variant="outline" size="sm" onClick={() => search("")}>
-              Сбросить поиск
+              {ui("Сбросить поиск", "Clear search", "清除搜索")}
             </Button>
           </div>
         )}

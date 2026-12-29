@@ -1,4 +1,8 @@
 "use client";
+import { ministryLabel } from "@/lib/registry-label";
+import { useUiText } from "@/hooks/use-ui-text";
+
+import { useDictionary } from "@/hooks/use-dictionary";
 import { ScenarioPanel } from "./scenario-panel";
 import { CrisisPanel, type EventGroup } from "./crisis-panel";
 import { useEffect, useRef, useState } from "react";
@@ -37,8 +41,7 @@ type EventRow = {
   first: number;
   second: number;
 };
-const phases = ["Заявка", "Начало работ", "Обсуждение", "Итог"];
-const number = new Intl.NumberFormat("ru", { signDisplay: "exceptZero" });
+
 async function changeEvent(body: object) {
   const r = await fetch(
     "/api/events" + ("locale" in body ? "?locale=" + body.locale : ""),
@@ -61,6 +64,16 @@ export function EventManager({
   busy: boolean;
   advance: (day: number) => Promise<void>;
 }) {
+  const ui = useUiText();
+  const phases = [
+    ui("Заявка", "Application", "申请"),
+    ui("Начало работ", "Work starts", "开工"),
+    ui("Обсуждение", "Discussion", "讨论"),
+    ui("Итог", "Outcome", "结果"),
+  ];
+
+  const { locale } = useDictionary();
+  const number = new Intl.NumberFormat(locale, { signDisplay: "exceptZero" });
   const [panel, setPanel] = useState<"calendar" | "stories" | "crisis" | null>(
     initiallyOpen ? "crisis" : null,
   );
@@ -68,9 +81,15 @@ export function EventManager({
   const [custom, setCustom] = useState(false);
   const open = panel !== null;
   const current = group.news_day;
-  const date = (n: number) => calendarLabel(courseDate(group.origin, n), "ru");
+  const date = (n: number) =>
+    calendarLabel(courseDate(group.origin, n), locale);
   const short = (n: number) =>
-    courseDate(group.origin, n).split("-").reverse().join(".");
+    new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, {
+      timeZone: "UTC",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date(courseDate(group.origin, n)));
   const [selection, setSelection] = useState<{ from: number; to: number }>();
   const target = selection?.from === current ? selection.to : current + 1;
   const pauseControl = useRef<HTMLInputElement>(null);
@@ -90,11 +109,20 @@ export function EventManager({
     origin: string;
     last: number;
   }>({
-    queryKey: ["teacher-events", group.id, group.news_day],
+    queryKey: ["teacher-events", group.id, group.news_day, locale],
     enabled: true,
     queryFn: async () => {
-      const r = await fetch("/api/events?group=" + group.id);
-      if (!r.ok) throw Error("Не удалось загрузить события");
+      const r = await fetch(
+        "/api/events?group=" + group.id + "&locale=" + locale,
+      );
+      if (!r.ok)
+        throw Error(
+          ui(
+            "Не удалось загрузить события",
+            "Could not load events",
+            "无法加载事件",
+          ),
+        );
       return r.json();
     },
     refetchOnWindowFocus: false,
@@ -109,7 +137,17 @@ export function EventManager({
     if (saving || next < 1 || next > rows.length) return;
     setPicker(false);
     if (next === day) return true;
-    if (dirty && !window.confirm("Отменить несохранённые изменения?")) return;
+    if (
+      dirty &&
+      !window.confirm(
+        ui(
+          "Отменить несохранённые изменения?",
+          "Discard unsaved changes?",
+          "放弃尚未保存的更改吗？",
+        ),
+      )
+    )
+      return;
     edit(false);
     setStatus("");
     select(next);
@@ -131,9 +169,13 @@ export function EventManager({
       });
       edit(false);
       await refetch();
-      setStatus("Настройки сохранены");
+      setStatus(ui("Настройки сохранены", "Settings saved", "已保存设置"));
     } catch (e) {
-      setStatus(e instanceof Error ? e.message : "Ошибка сохранения");
+      setStatus(
+        e instanceof Error
+          ? e.message
+          : ui("Ошибка сохранения", "Could not save changes", "保存失败"),
+      );
     } finally {
       save(false);
     }
@@ -157,6 +199,7 @@ export function EventManager({
             x.project,
             x.company,
             x.ministry,
+            ministryLabel(x.ministry, locale),
             x.party,
             x.statement,
             x.evidence,
@@ -173,27 +216,40 @@ export function EventManager({
   const cards = [
     {
       id: "calendar",
-      title: "Календарь",
+      title: ui("Календарь", "Calendar", "日历"),
       icon: CalendarDays,
       hint: paused
-        ? "Снять паузу и продолжить курс"
+        ? ui("Снять паузу и продолжить курс", "Resume the course", "继续课程")
         : group.closed || current === 180
-          ? "Посмотреть даты курса"
-          : "Открыть материалы раньше срока",
+          ? ui("Посмотреть даты курса", "View course dates", "查看课程日期")
+          : ui(
+              "Открыть материалы раньше срока",
+              "Release materials early",
+              "提前开放资料",
+            ),
     },
     {
       id: "stories",
-      title: "Сюжеты и опросы",
+      title: ui("Сюжеты и опросы", "Stories and polls", "专题与投票"),
       icon: BookOpenText,
-      hint: "Выбрать статью, добавить вопрос или голосование",
+      hint: ui(
+        "Выбрать статью, добавить вопрос или голосование",
+        "Choose an article and add a question or poll",
+        "选择文章并添加问题或投票",
+      ),
     },
     {
       id: "crisis",
-      title: "Кризисы",
+      title: ui("Кризисы", "Crises", "危机"),
       icon: TrendingDown,
       hint: data?.crisis
-        ? "Действует до " + short(data.crisis.ends - 1)
-        : "Изменить вакансии, зарплаты и новости для всей группы",
+        ? ui("Действует до ", "Active through ", "生效至 ") +
+          short(data.crisis.ends - 1)
+        : ui(
+            "Изменить вакансии, зарплаты и новости для всей группы",
+            "Change jobs, pay and news for the whole group",
+            "调整全组的职位、薪资和新闻",
+          ),
     },
   ] as const;
   const confirmAdvance = async (n: number) => {
@@ -201,11 +257,19 @@ export function EventManager({
       return;
     if (
       !window.confirm(
-        "Открыть группе «" +
+        ui("Открыть группе «", "Give “", "向「") +
           group.name +
-          "» материалы по " +
+          ui(
+            "» материалы по ",
+            "” access to materials through ",
+            "」开放资料至 ",
+          ) +
           date(n) +
-          " включительно? Могут появиться задания по плану. Сроки сдачи не изменятся. Вернуть прежнюю дату нельзя.",
+          ui(
+            " включительно? Могут появиться задания по плану. Сроки сдачи не изменятся. Вернуть прежнюю дату нельзя.",
+            " inclusive? Scheduled assignments may open early. Deadlines will stay the same. This cannot be undone.",
+            " （含当天）吗？计划中的作业可能会提前开放。截止日期不变。此操作不可撤销。",
+          ),
       )
     )
       return;
@@ -224,9 +288,13 @@ export function EventManager({
   return (
     <div ref={container} className="scroll-mt-20 space-y-3 border-t pt-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold">Дата курса · {date(current)}</h3>
+        <h3 className="font-semibold">
+          {ui("Дата курса ·", "Course date ·", "课程日期 ·")} {date(current)}
+        </h3>
         <span className="text-sm text-muted-foreground">
-          {paused ? "На паузе · " : ""}День {current} из 180
+          {paused ? ui("На паузе · ", "Paused · ", "已暂停 · ") : ""}
+          {ui("День", "Day", "课程日")} {current}{" "}
+          {ui("из 180", "of 180", "/ 180")}
         </span>
       </div>
       <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))]">
@@ -266,18 +334,28 @@ export function EventManager({
           <header className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
             <h3 className="font-semibold min-w-0 [overflow-wrap:anywhere]">
               {panel === "calendar"
-                ? "Календарь группы"
+                ? ui("Календарь группы", "Group calendar", "小组日历")
                 : panel === "stories"
-                  ? "Предпросмотр сюжета"
-                  : "Кризисы · вся группа «" + group.name + "»"}
+                  ? ui("Предпросмотр сюжета", "Story preview", "专题预览")
+                  : ui(
+                      "Кризисы · вся группа «",
+                      "Crises · entire group «",
+                      "危机 · 整组 «",
+                    ) +
+                    group.name +
+                    "»"}
             </h3>
             <div className="flex gap-1">
               <Button
                 disabled={saving || isFetching || dirty}
                 size="sm"
                 variant="ghost"
-                aria-label="Обновить события"
-                title="Обновить события"
+                aria-label={ui(
+                  "Обновить события",
+                  "Refresh events",
+                  "刷新事件",
+                )}
+                title={ui("Обновить события", "Refresh events", "刷新事件")}
                 onClick={() => void refetch()}
               >
                 <RefreshCw className={isFetching ? "animate-spin" : ""} />
@@ -286,7 +364,7 @@ export function EventManager({
                 disabled={saving}
                 size="sm"
                 variant="ghost"
-                aria-label="Свернуть"
+                aria-label={ui("Свернуть", "Close", "关闭")}
                 onClick={() => setPanel(null)}
               >
                 <X />
@@ -299,11 +377,15 @@ export function EventManager({
             </p>
           ) : !item || !data ? (
             <p role="status" className="p-4">
-              Загрузка…
+              {ui("Загрузка…", "Loading…", "正在加载…")}
             </p>
           ) : data.news_day !== current ? (
             <p className="p-4">
-              День группы изменился. Нажмите «Обновить группы».
+              {ui(
+                "День группы изменился. Нажмите «Обновить группы».",
+                "The group date has changed. Click “Refresh groups”.",
+                "小组日期已变更，请点击“刷新小组”。",
+              )}
             </p>
           ) : (
             <>
@@ -313,7 +395,11 @@ export function EventManager({
                   onClick={() => setPanel("stories")}
                   className="text-left p-4 text-sm text-amber-700 dark:text-amber-300"
                 >
-                  В сюжете есть несохранённые изменения. Вернуться к статье →
+                  {ui(
+                    "В сюжете есть несохранённые изменения. Вернуться к статье →",
+                    "Unsaved edits. Return to the article →",
+                    "有未保存的更改，返回文章 →",
+                  )}
                 </button>
               )}
               {panel === "calendar" && (
@@ -321,8 +407,16 @@ export function EventManager({
                   {group.closed || current === 180 ? (
                     <p>
                       {group.closed
-                        ? "Семестр завершён."
-                        : "Студентам доступны все 180 дней курса."}
+                        ? ui(
+                            "Семестр завершён.",
+                            "The semester has ended.",
+                            "学期已结束。",
+                          )
+                        : ui(
+                            "Студентам доступны все 180 дней курса.",
+                            "Students can access all 180 days of the course.",
+                            "学生可查看全部 180 天的课程内容。",
+                          )}
                     </p>
                   ) : (
                     <>
@@ -330,30 +424,48 @@ export function EventManager({
                         <div className="flex items-center flex-wrap gap-3">
                           <span>
                             {paused
-                              ? "Календарь остановлен."
-                              : "После " +
+                              ? ui(
+                                  "Календарь остановлен.",
+                                  "The calendar is paused.",
+                                  "日历已暂停。",
+                                )
+                              : ui("После ", "After ", "在 ") +
                                 date(stop.day) +
-                                " календарь остановится."}
+                                ui(
+                                  " календарь остановится.",
+                                  " the calendar will pause.",
+                                  " 之后暂停日历。",
+                                )}
                           </span>
                           <Button
                             variant="outline"
                             size="sm"
                             onClick={goToStop}
                           >
-                            Перейти к настройке паузы
+                            {ui(
+                              "Перейти к настройке паузы",
+                              "Set up a pause",
+                              "设置暂停",
+                            )}
                           </Button>
                         </div>
                       )}
                       {!paused && (
                         <>
                           <p>
-                            Студенты увидят все публикации до выбранной даты
-                            включительно. Задания по плану могут открыться
-                            раньше. Сроки сдачи останутся прежними.
+                            {ui(
+                              "Студенты увидят все публикации до выбранной даты включительно. Задания по плану могут открыться раньше. Сроки сдачи останутся прежними.",
+                              "Students will see all publications through the selected date. Assignments may open early. Deadlines stay the same.",
+                              "学生将看到截至所选日期（含当天）的所有文章。作业可能会提前开放，截止日期不变。",
+                            )}
                           </p>
                           <div className="flex flex-wrap items-end gap-3">
                             <label className="grid gap-1.5 font-medium">
-                              Открыть материалы по
+                              {ui(
+                                "Открыть материалы по",
+                                "Release materials through",
+                                "开放资料至",
+                              )}
                               <CourseDateInput
                                 className="h-10 min-w-0 rounded-md border bg-background px-3"
                                 origin={group.origin}
@@ -375,15 +487,27 @@ export function EventManager({
                               }
                               onClick={() => void confirmAdvance(target)}
                             >
-                              Открыть группе
+                              {ui(
+                                "Открыть группе",
+                                "Release to group",
+                                "向小组开放",
+                              )}
                             </Button>
                           </div>
                           <p className="text-muted-foreground">
                             {target > current && target <= limit
-                              ? "Дата курса изменится для всех студентов. Вернуть её назад нельзя."
-                              : "Выберите дату с " +
+                              ? ui(
+                                  "Дата курса изменится для всех студентов. Вернуть её назад нельзя.",
+                                  "This moves the course forward for everyone. You cannot move it back.",
+                                  "全组的课程日期都会提前。此操作不可撤销。",
+                                )
+                              : ui(
+                                  "Выберите дату с ",
+                                  "Choose a date from ",
+                                  "选择日期范围 ",
+                                ) +
                                 short(current + 1) +
-                                " по " +
+                                ui(" по ", " to ", " 至 ") +
                                 short(limit) +
                                 "."}
                           </p>
@@ -393,8 +517,16 @@ export function EventManager({
                   )}
                   <p className="text-muted-foreground border-t pt-3">
                     {group.personnel_version
-                      ? "Состав правительства меняется по календарю курса."
-                      : "Состав правительства остаётся постоянным."}
+                      ? ui(
+                          "Состав правительства меняется по календарю курса.",
+                          "Government appointments follow the course calendar.",
+                          "政府人员变动遵循课程日历。",
+                        )
+                      : ui(
+                          "Состав правительства остаётся постоянным.",
+                          "The government stays the same throughout the course.",
+                          "课程期间政府成员保持不变。",
+                        )}
                   </p>
                 </div>
               )}
@@ -407,7 +539,7 @@ export function EventManager({
                       aria-pressed={!custom}
                       onClick={() => setCustom(false)}
                     >
-                      Готовый кризис
+                      {ui("Готовый кризис", "Built-in crisis", "预设危机")}
                     </Button>
                     <Button
                       size="sm"
@@ -415,7 +547,7 @@ export function EventManager({
                       aria-pressed={custom}
                       onClick={() => setCustom(true)}
                     >
-                      Свои сценарии
+                      {ui("Свои сценарии", "Custom scenarios", "自定义情景")}
                     </Button>
                   </div>
                 )}
@@ -443,8 +575,11 @@ export function EventManager({
                 className="min-w-0 p-4 space-y-4"
               >
                 <p className="text-sm text-muted-foreground">
-                  Выбор даты и сюжета виден только вам. У студентов дата курса
-                  не изменится.
+                  {ui(
+                    "Выбор даты и сюжета виден только вам. У студентов дата курса не изменится.",
+                    "Only you see this preview. It does not change the course date for students.",
+                    "此预览仅对您可见，不会改变学生的课程日期。",
+                  )}
                 </p>
                 <div className="flex flex-wrap gap-2 items-center">
                   <Button
@@ -454,10 +589,14 @@ export function EventManager({
                     disabled={saving}
                   >
                     <Search />
-                    Выбрать сюжет
+                    {ui("Выбрать сюжет", "Choose a story", "选择专题")}
                   </Button>
                   <CourseDateInput
-                    aria-label="Дата предпросмотра"
+                    aria-label={ui(
+                      "Дата предпросмотра",
+                      "Preview date",
+                      "预览日期",
+                    )}
                     origin={group.origin}
                     day={day}
                     onDay={jump}
@@ -470,7 +609,7 @@ export function EventManager({
                       disabled={saving}
                       onClick={() => jump(current)}
                     >
-                      К дате группы
+                      {ui("К дате группы", "Go to group date", "返回小组日期")}
                     </Button>
                   )}
                 </div>
@@ -479,15 +618,25 @@ export function EventManager({
                     <input
                       type="search"
                       autoFocus
-                      aria-label="Поиск сюжетов"
-                      placeholder="Название, компания или партия"
+                      aria-label={ui(
+                        "Поиск сюжетов",
+                        "Search stories",
+                        "搜索专题",
+                      )}
+                      placeholder={ui(
+                        "Название, компания или партия",
+                        "Title, company or party",
+                        "标题、公司或政党",
+                      )}
                       value={filter}
                       onChange={(e) => search(e.target.value)}
                       className="w-full rounded-md border bg-background px-3 h-10 text-sm"
                     />
                     <div className="grid max-h-72 overflow-y-auto gap-2 grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))]">
                       {!matching.length && (
-                        <p className="p-2 text-sm">Совпадений нет</p>
+                        <p className="p-2 text-sm">
+                          {ui("Совпадений нет", "No matches", "无匹配结果")}
+                        </p>
                       )}
                       {matching.map((r) => (
                         <button
@@ -499,7 +648,9 @@ export function EventManager({
                         >
                           <span className="block text-xs text-muted-foreground">
                             {short(r.day)} · {r.company}
-                            {rows[r.day + 2]?.poll === "open" ? " · Опрос" : ""}
+                            {rows[r.day + 2]?.poll === "open"
+                              ? ui(" · Опрос", " · Poll", " · 投票")
+                              : ""}
                           </span>
                           <span className="text-sm font-medium">
                             {r.project}
@@ -511,7 +662,7 @@ export function EventManager({
                 )}
                 <div>
                   <div className="text-xs text-muted-foreground">
-                    {item.company} · {item.ministry}
+                    {item.company} · {ministryLabel(item.ministry, locale)}
                   </div>
                   <h3 className="font-semibold text-xl">{item.project}</h3>
                 </div>
@@ -530,17 +681,18 @@ export function EventManager({
                         <span className="block mt-1">{short(r.day)}</span>
                         <span className="block mt-1 text-muted-foreground">
                           {r.hold
-                            ? "Остановка"
+                            ? ui("Остановка", "Pause", "暂停")
                             : r.day <= group.news_day
-                              ? "Открыто"
-                              : "Скрыто"}
+                              ? ui("Открыто", "Released", "已开放")
+                              : ui("Скрыто", "Hidden", "已隐藏")}
                         </span>
                       </button>
                     ))}
                 </div>
                 {stop && stop.day < day && (
                   <Button onClick={goToStop} variant="outline" size="sm">
-                    Пауза после {short(stop.day)} · Изменить
+                    {ui("Пауза после", "Pause after", "暂停日期")}{" "}
+                    {short(stop.day)} {ui("· Изменить", "· Edit", "· 编辑")}
                   </Button>
                 )}
                 <p>{item.evidence}</p>
@@ -551,8 +703,18 @@ export function EventManager({
                   <div className="rounded-md p-3 bg-muted text-sm">
                     <b>{item.reason}</b>
                     <p>
-                      Прибыль и баланс {number.format(item.profit_delta)} KAT ·
-                      Средняя зарплата {number.format(item.pay_delta)} KAT
+                      {ui(
+                        "Прибыль и баланс",
+                        "Profit and balance",
+                        "利润与余额",
+                      )}{" "}
+                      {number.format(item.profit_delta)}{" "}
+                      {ui(
+                        "KAT · Средняя зарплата",
+                        "KAT · Average pay",
+                        "KAT · 平均薪资",
+                      )}{" "}
+                      {number.format(item.pay_delta)} KAT
                     </p>
                   </div>
                 )}
@@ -561,7 +723,8 @@ export function EventManager({
                     <b>{r.party}</b> · {r.statement}
                     {item.poll !== "off" && (
                       <strong className="block">
-                        Голосов {i === 0 ? item.first : item.second}
+                        {ui("Голосов", "Votes", "票数")}{" "}
+                        {i === 0 ? item.first : item.second}
                       </strong>
                     )}
                   </div>
@@ -583,14 +746,22 @@ export function EventManager({
                     className="space-y-3"
                   >
                     <label className="block text-sm font-medium">
-                      Комментарий к статье для группы
+                      {ui(
+                        "Комментарий к статье для группы",
+                        "Article comment for the group",
+                        "给小组的文章评论",
+                      )}
                       <textarea
                         name="note"
                         maxLength={1200}
                         rows={2}
                         defaultValue={item.note}
                         className="block w-full rounded-md bg-background border p-2 mt-1 font-normal"
-                        placeholder="Вопрос для обсуждения или подсказка"
+                        placeholder={ui(
+                          "Вопрос для обсуждения или подсказка",
+                          "Discussion question or hint",
+                          "讨论问题或提示",
+                        )}
                       />
                     </label>
                     {day >= group.news_day && day < 180 && (
@@ -602,43 +773,73 @@ export function EventManager({
                           name="hold"
                           defaultChecked={item.hold}
                         />
-                        Поставить календарь на паузу после {short(day)}. Чтобы
-                        продолжить, снимите отметку и сохраните.
+                        {ui(
+                          "Поставить календарь на паузу после",
+                          "Pause the calendar after",
+                          "在此日期后暂停日历",
+                        )}{" "}
+                        {short(day)}
+                        {ui(
+                          ". Чтобы продолжить, снимите отметку и сохраните.",
+                          ". To resume, clear this checkbox and save.",
+                          "。取消勾选并保存即可继续。",
+                        )}
                       </label>
                     )}
                     {day % 4 === 0 && (
                       <div className="space-y-1">
                         <label className="flex flex-wrap gap-2 items-center text-sm">
-                          Голосование по позициям партий
+                          {ui(
+                            "Голосование по позициям партий",
+                            "Poll on party positions",
+                            "对政党立场投票",
+                          )}
                           <select
                             name="poll"
                             className="max-w-full rounded-md border px-2 py-1.5 min-h-10 bg-background"
                             defaultValue={item.poll}
                           >
                             {item.poll === "off" && (
-                              <option value="off">Не проводить</option>
+                              <option value="off">
+                                {ui("Не проводить", "No poll", "不投票")}
+                              </option>
                             )}
                             <option value="open">
                               {day > group.news_day
-                                ? "Открыть при публикации"
-                                : "Открыть"}
+                                ? ui(
+                                    "Открыть при публикации",
+                                    "Open on publication",
+                                    "发布时开始投票",
+                                  )
+                                : ui("Открыть", "Open", "开始投票")}
                             </option>
                             {item.poll !== "off" && (
                               <option value="closed">
-                                Завершить и показать итоги
+                                {ui(
+                                  "Завершить и показать итоги",
+                                  "End and show results",
+                                  "结束并公布结果",
+                                )}
                               </option>
                             )}
                           </select>
                         </label>
                         <p className="text-xs text-muted-foreground">
-                          Повторное открытие сохраняет голоса. Результат
-                          обсуждения не меняет экономику.
+                          {ui(
+                            "Повторное открытие сохраняет голоса. Результат обсуждения не меняет экономику.",
+                            "Reopening keeps existing votes. The discussion does not affect the economy.",
+                            "重开投票将保留已有选票。讨论结果不会影响经济数据。",
+                          )}
                         </p>
                       </div>
                     )}
                     <div className="flex flex-wrap items-center gap-3">
                       <Button size="sm" type="submit" disabled={!dirty}>
-                        Сохранить для группы
+                        {ui(
+                          "Сохранить для группы",
+                          "Save for the group",
+                          "保存小组设置",
+                        )}
                       </Button>
                       {day > group.news_day && (
                         <Button
@@ -648,7 +849,8 @@ export function EventManager({
                           disabled={dirty || (!!stop && stop.day < day)}
                           onClick={() => void confirmAdvance(day)}
                         >
-                          Открыть группе по {short(day)}
+                          {ui("Открыть группе по", "Release through", "开放至")}{" "}
+                          {short(day)}
                         </Button>
                       )}
                     </div>

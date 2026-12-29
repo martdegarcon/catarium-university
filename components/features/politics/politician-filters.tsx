@@ -1,4 +1,7 @@
 "use client";
+import { genderLabel } from "@/lib/registry-label";
+import { useUiText } from "@/hooks/use-ui-text";
+
 import {
   useTextFilter,
   useMultipleFilter,
@@ -26,6 +29,8 @@ export function PoliticianFilters({
   dictionary,
   locale,
 }: PoliticianFiltersProps) {
+  const ui = useUiText();
+
   const [searchQuery, setSearchQuery] = useTextFilter("q");
   const [selectedParties, setSelectedParties] = useMultipleFilter("party");
   const [selectedGenders, setSelectedGenders] = useMultipleFilter("gender");
@@ -183,7 +188,11 @@ export function PoliticianFilters({
       <div className="relative">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground z-10" />
         <Input
-          placeholder="Поиск по имени..."
+          placeholder={ui(
+            "Поиск по имени...",
+            "Search by name…",
+            "按姓名搜索…",
+          )}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="pl-10 pr-10 border-border/50 bg-muted/40 backdrop-blur-xl"
@@ -229,14 +238,14 @@ export function PoliticianFilters({
           <div className="flex flex-wrap gap-2">
             {genders.map((genderName) => (
               <Button
-                key={genderName}
+                key={genderLabel(genderName, locale)}
                 variant={
                   selectedGenders.has(genderName) ? "default" : "outline"
                 }
                 size="sm"
                 onClick={() => toggleGender(genderName)}
               >
-                {genderName}
+                {genderLabel(genderName, locale)}
               </Button>
             ))}
           </div>
@@ -247,13 +256,13 @@ export function PoliticianFilters({
       <div className="space-y-2">
         <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
           <Calendar className="h-4 w-4" />
-          Возраст:
+          {ui("Возраст:", "Age", "年龄")}
         </div>
         <div className="flex items-center gap-2">
           <Input
             type="number"
             aria-invalid={invalidAge}
-            placeholder="От"
+            placeholder={ui("От", "From", "最低")}
             value={ageRange.min === null ? "" : ageRange.min}
             onChange={(e) => handleAgeMinChange(e.target.value)}
             className="w-24 border-border/50 bg-muted/40 backdrop-blur-xl"
@@ -264,14 +273,16 @@ export function PoliticianFilters({
           <Input
             type="number"
             aria-invalid={invalidAge}
-            placeholder="До"
+            placeholder={ui("До", "To", "最高")}
             value={ageRange.max === null ? "" : ageRange.max}
             onChange={(e) => handleAgeMaxChange(e.target.value)}
             className="w-24 border-border/50 bg-muted/40 backdrop-blur-xl"
             min="0"
             max="120"
           />
-          <span className="text-sm text-muted-foreground">лет</span>
+          <span className="text-sm text-muted-foreground">
+            {ui("лет", "years", "岁")}
+          </span>
         </div>
       </div>
 
@@ -284,7 +295,7 @@ export function PoliticianFilters({
       {hasActiveFilters && (
         <Button variant="outline" onClick={clearFilters} size="sm">
           <X className="mr-2 h-4 w-4" />
-          Очистить фильтры
+          {ui("Очистить фильтры", "Clear filters", "清除筛选")}
         </Button>
       )}
     </div>

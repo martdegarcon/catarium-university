@@ -1,12 +1,11 @@
 "use client";
+import { useUiText } from "@/hooks/use-ui-text";
 
 import { useCompanies } from "../model/useCompanies";
 import { useVacancies } from "../model/useVacancies";
 import { useLaborMarketNews } from "../model/useLaborMarketNews";
 import type { Locale } from "../../../dictionaries";
 import type { Dictionary } from "@/types/dictionary";
-import { CompanyCard } from "@/components/features/labor-market/company-card";
-import { VacancyCard } from "@/components/features/labor-market/vacancy-card";
 import { HomeTabSkeleton } from "@/components/features/labor-market/labor-market-skeleton";
 import { formatCurrencyRange } from "@/components/features/labor-market/currency-utils";
 import Link from "next/link";
@@ -23,13 +22,9 @@ const localeMap: Record<Locale, string> = {
   zh: "zh-CN",
 };
 
-const getLocalImageUrl = (newsId: string): string => {
-  const idNum = parseInt(newsId.slice(-8), 16) || 0;
-  const imageNumber = (idNum % 24) + 1;
-  return `/image/${imageNumber}.png`;
-};
-
 export function HomeTab({ locale, dictionary }: HomeTabProps) {
+  const ui = useUiText();
+
   const { companies, isLoading: companiesLoading } = useCompanies(locale);
   const { vacancies, isLoading: vacanciesLoading } = useVacancies(locale);
   const { news, isLoading: newsLoading } = useLaborMarketNews(locale);
@@ -104,7 +99,8 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
               href={`/${locale}/labor-market?tab=companies`}
               className="mt-2 flex items-center gap-1 text-sm font-medium text-muted-foreground"
             >
-              Смотреть все <ArrowRight className="h-3 w-3" />
+              {ui("Смотреть все", "View all", "查看全部")}{" "}
+              <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
         </div>
@@ -125,13 +121,14 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
               href={`/${locale}/labor-market?tab=vacancies`}
               className="mt-2 flex items-center gap-1 text-sm font-medium text-muted-foreground"
             >
-              Смотреть все <ArrowRight className="h-3 w-3" />
+              {ui("Смотреть все", "View all", "查看全部")}{" "}
+              <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
         </div>
 
         {/* Две маленькие новости - занимают 1x1 каждая */}
-        {otherNews.map((item, idx) => (
+        {otherNews.map((item) => (
           <Link
             key={item.id}
             href={`/${locale}/labor-market/news/${item.id}`}
@@ -174,7 +171,7 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
               href={`/${locale}/labor-market?tab=companies`}
               className="flex items-center gap-1 text-sm text-muted-foreground"
             >
-              Все <ArrowRight className="h-3 w-3" />
+              {ui("Все", "All", "全部")} <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -191,7 +188,7 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
                     {new Intl.NumberFormat("ru-RU").format(
                       company.employee_count,
                     )}{" "}
-                    сотрудников
+                    {ui("сотрудников", "employees", "名员工")}
                   </p>
                 )}
               </div>
@@ -209,7 +206,7 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
               href={`/${locale}/labor-market?tab=vacancies`}
               className="flex items-center gap-1 text-sm text-muted-foreground"
             >
-              Все <ArrowRight className="h-3 w-3" />
+              {ui("Все", "All", "全部")} <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
           <div className="space-y-2">

@@ -116,17 +116,61 @@ export function report(group: Roster) {
 }
 export type GroupReport = ReturnType<typeof report>;
 export type Cell = GroupReport["students"][number]["cells"][number];
-export function display(c: Cell) {
-  if (c.grade !== null) return c.grade;
-  return (c.debt ? "Долг · " : "") + states[c.state];
+export function statusText(state: keyof typeof states, lang: string) {
+  if (lang === "en")
+    return {
+      locked: "Locked",
+      missing: "Not submitted",
+      draft: "Draft",
+      returned: "Revision requested",
+      submitted: "Under review",
+      graded: "Graded",
+    }[state];
+  if (lang === "zh")
+    return {
+      locked: "未开放",
+      missing: "未提交",
+      draft: "草稿",
+      returned: "需修改",
+      submitted: "待批阅",
+      graded: "已评分",
+    }[state];
+  return states[state];
 }
-export const termLabel = (term: string) =>
-  term.slice(0, 4) + " · " + term.slice(-1) + " полугодие";
+export function display(c: Cell, locale = "ru") {
+  if (c.grade !== null) return c.grade;
+  const prefix =
+    locale === "en"
+      ? "Overdue · "
+      : locale === "zh"
+        ? "逾期未交 · "
+        : "Долг · ";
+  return (c.debt ? prefix : "") + statusText(c.state, locale);
+}
+export const termLabel = (term: string, locale = "ru") =>
+  locale === "en"
+    ? term.slice(0, 4) + " · Semester " + term.slice(-1)
+    : locale === "zh"
+      ? term.slice(0, 4) + " 年 · 第 " + term.slice(-1) + " 学期"
+      : term.slice(0, 4) + " · " + term.slice(-1) + " полугодие";
 export const rules =
   "Средний балл учитывает все выставленные оценки, включая 0. Долг — несданная работа, черновик или работа на доработке после срока. Дополнительные, закрытые и сданные на проверку работы долгом не считаются.";
-const dates = new Intl.DateTimeFormat("ru-RU", {
-  timeZone: "Europe/Moscow",
-  dateStyle: "short",
-  timeStyle: "short",
-});
-export const dateMSK = (s: string) => dates.format(new Date(s));
+export const gradeRules = (locale: string) =>
+  locale === "zh"
+    ? "平均分包括所有已登记成绩，含零分。到期未交、草稿或待修改的作业均计为逾期。选交、未开放及已交待批的作业不计入逾期。"
+    : locale === "en"
+      ? "The average includes every recorded grade, including zero. Unsubmitted work, drafts and revisions count as overdue after the deadline. Optional, locked and submitted work is excluded from the overdue count."
+      : rules;
+const dateFormat = (lang: string) =>
+  new Intl.DateTimeFormat(lang, {
+    timeZone: "Europe/Moscow",
+    dateStyle: "short",
+    timeStyle: "short",
+  });
+const dates = {
+  ru: dateFormat("ru-RU"),
+  en: dateFormat("en-GB"),
+  zh: dateFormat("zh-CN"),
+};
+export const dateMSK = (s: string, lang = "ru") =>
+  dates[lang === "en" || lang === "zh" ? lang : "ru"].format(new Date(s));

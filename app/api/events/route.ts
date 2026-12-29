@@ -79,8 +79,8 @@ async function handle(request: Request) {
  from campus.editions n left join campus.results r on r.day=n.id and r.language=n.language
  left join campus.responses p on p.day=n.id and p.language=n.language
  left join campus.controls c on c.group_id=$1 and c.day=n.id left join (${counts}) v on v.day=n.id
- where n.language='ru' order by n.id`,
-            [group],
+ where n.language=$2 order by n.id`,
+            [group, paramsLocale(request)],
           )
         ).rows;
         const crisis = crisisAt(

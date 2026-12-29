@@ -1,5 +1,7 @@
 "use client";
+import { genderLabel } from "@/lib/registry-label";
 
+import Image from "next/image";
 import Link from "next/link";
 import type { Politician } from "@/app/[lang]/(dashboard)/politics/model/types";
 import type { Locale } from "@/app/[lang]/dictionaries";
@@ -13,7 +15,11 @@ type PoliticianCardProps = {
   dictionary: Dictionary;
 };
 
-export function PoliticianCard({ politician, locale, dictionary }: PoliticianCardProps) {
+export function PoliticianCard({
+  politician,
+  locale,
+  dictionary,
+}: PoliticianCardProps) {
   return (
     <Link
       href={`/${locale}/politics/persons/${politician.uuid}`}
@@ -24,7 +30,10 @@ export function PoliticianCard({ politician, locale, dictionary }: PoliticianCar
         <div className="flex items-start gap-4">
           <div className="flex-shrink-0">
             {politician.avatar_path ? (
-              <img
+              <Image
+                unoptimized
+                width={64}
+                height={64}
                 src={politician.avatar_path}
                 alt={politician.name}
                 className="h-16 w-16 rounded-full object-cover border-2 border-border/50"
@@ -44,7 +53,7 @@ export function PoliticianCard({ politician, locale, dictionary }: PoliticianCar
             </h3>
             {politician.gender && (
               <p className="text-sm text-muted-foreground">
-                {politician.gender.name}
+                {genderLabel(politician.gender.name, locale)}
               </p>
             )}
           </div>
@@ -75,11 +84,18 @@ export function PoliticianCard({ politician, locale, dictionary }: PoliticianCar
                 </span>
               </div>
               <p className="text-sm font-semibold text-foreground">
-                {new Date(politician.birthday).toLocaleDateString(locale === "ru" ? "ru-RU" : locale === "en" ? "en-US" : "zh-CN", {
-                  year: "numeric",
-                  month: "short",
-                  day: "numeric",
-                })}
+                {new Date(politician.birthday).toLocaleDateString(
+                  locale === "ru"
+                    ? "ru-RU"
+                    : locale === "en"
+                      ? "en-US"
+                      : "zh-CN",
+                  {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  },
+                )}
               </p>
             </div>
           )}
@@ -90,8 +106,8 @@ export function PoliticianCard({ politician, locale, dictionary }: PoliticianCar
                 {dictionary.pages.politics.labels.isMarried}
               </span>
               <p className="text-sm font-semibold text-foreground">
-                {politician.is_married 
-                  ? dictionary.pages.politics.labels.marriedStatus 
+                {politician.is_married
+                  ? dictionary.pages.politics.labels.marriedStatus
                   : dictionary.pages.politics.labels.notMarriedStatus}
               </p>
             </div>
@@ -103,10 +119,9 @@ export function PoliticianCard({ politician, locale, dictionary }: PoliticianCar
                 {dictionary.pages.politics.labels.children}
               </span>
               <p className="text-sm font-semibold text-foreground">
-                {locale === "ru" 
+                {locale === "ru"
                   ? formatChildren(politician.children, locale)
-                  : politician.children
-                }
+                  : politician.children}
               </p>
             </div>
           )}
@@ -119,16 +134,17 @@ export function PoliticianCard({ politician, locale, dictionary }: PoliticianCar
               {dictionary.pages.politics.labels.politicalParty}:
             </p>
             <div className="flex flex-wrap gap-1">
-              {politician.parties.slice(0, 2).map((member) => (
-                member.political_party && (
-                  <span
-                    key={member.uuid}
-                    className="inline-flex items-center rounded-md bg-muted/40 px-2 py-1 text-xs font-medium text-foreground"
-                  >
-                    {member.political_party.name}
-                  </span>
-                )
-              ))}
+              {politician.parties.slice(0, 2).map(
+                (member) =>
+                  member.political_party && (
+                    <span
+                      key={member.uuid}
+                      className="inline-flex items-center rounded-md bg-muted/40 px-2 py-1 text-xs font-medium text-foreground"
+                    >
+                      {member.political_party.name}
+                    </span>
+                  ),
+              )}
             </div>
           </div>
         )}
@@ -136,4 +152,3 @@ export function PoliticianCard({ politician, locale, dictionary }: PoliticianCar
     </Link>
   );
 }
-

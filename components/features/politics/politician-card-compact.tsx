@@ -1,6 +1,8 @@
 "use client";
+import { genderLabel } from "@/lib/registry-label";
 import { useListSuffix } from "@/hooks/use-list-filters";
 
+import Image from "next/image";
 import Link from "next/link";
 import type { Politician } from "@/app/[lang]/(dashboard)/politics/model/types";
 import type { Locale } from "@/app/[lang]/dictionaries";
@@ -63,7 +65,10 @@ export function PoliticianCardCompact({
       {/* Аватар */}
       <div className="flex-shrink-0">
         {politician.avatar_path ? (
-          <img
+          <Image
+            unoptimized
+            width={48}
+            height={48}
             src={politician.avatar_path}
             alt=""
             loading="lazy"
@@ -88,7 +93,7 @@ export function PoliticianCardCompact({
           </p>
           {politician.gender && (
             <p className="text-xs text-muted-foreground">
-              {politician.gender.name}
+              {genderLabel(politician.gender.name, locale)}
             </p>
           )}
         </div>

@@ -22,13 +22,16 @@
 | Задача | С чего начать |
 | --- | --- |
 | Установить Катариум в вузе | [Подготовка сервера](docs/infrastructure.pdf) · [Команды установки](#установка-на-сервере) · [Чек-лист приёмки](docs/checklist.pdf) |
+| Поручить установку Codex | [Инструкция для агента](AGENTS.md) · Передайте файл вместе с задачей «Разверни Катариум на этом сервере и проверь установку». Агенту нужен доступ к репозиторию и серверу. |
 | Провести занятие | [Руководство преподавателя, PDF](output/pdf/catarium-teacher-guide.pdf) · [Свои новости и таблицы](docs/teacher/exchange.md) |
 | Перенести действующий курс | [Копия базы и восстановление](#сопровождение) · [Обновление схемы](deploy/upgrades.md) |
 | Разобраться в коде | [Локальный запуск](docs/local.md) · [Руководство разработчика, PDF](output/pdf/catarium-developer-guide.pdf) · [Справочник API](docs/technical/routes.tsv) |
 
+Интерфейс доступен [на русском, английском и китайском языках](#проверка-языков). Для контрольных работ сохраняются имена и названия из реестров, названия полей исходных таблиц и тексты, введённые преподавателем или студентом.
+
 ## Установка на сервере
 
-**Для нового курса достаточно материалов из ветки `main`.** Установщик создаст схему 035 и загрузит учебную страну. В новой базе нет пользователей. Первые учётные записи создаёт оператор вуза на шаге 5.
+**Для нового курса достаточно материалов из ветки `main`.** Установщик сам подготовит базу и загрузит учебную страну. В новой базе нет пользователей. Первые учётные записи создаёт оператор вуза на шаге 5.
 
 > [!IMPORTANT]
 > Если у вас уже есть группы, работы и оценки, сохраните действующую базу. Для перехода на новый сервер используйте [восстановление из копии](deploy/README.md#резервное-копирование). Первичную установку выполняют только на пустой базе.
@@ -62,9 +65,9 @@ git rev-parse HEAD
 ```bash
 umask 022
 sudo install -d -m 0755 /opt/catarium/releases
-sudo install -d -m 0755 -o "$(id -un)" -g "$(id -gn)" /opt/catarium/releases/035
-git checkout-index -a --prefix=/opt/catarium/releases/035/
-cd /opt/catarium/releases/035
+sudo install -d -m 0755 -o "$(id -un)" -g "$(id -gn)" /opt/catarium/releases/initial
+git checkout-index -a --prefix=/opt/catarium/releases/initial/
+cd /opt/catarium/releases/initial
 sha256sum --check --quiet SHA256SUMS
 ```
 
@@ -79,7 +82,7 @@ pnpm exec jiti scripts/check-gradebook.ts
 pnpm build
 ```
 
-Дальше выполняйте команды из `/opt/catarium/releases/035`, в том числе после смены пользователя. Оставьте `.next` и `node_modules` в каталоге сборки.
+Дальше выполняйте команды из `/opt/catarium/releases/initial`, в том числе после смены пользователя. Оставьте `.next` и `node_modules` в каталоге сборки.
 
 </details>
 
@@ -131,7 +134,7 @@ SELECT (SELECT count(*) FROM users) AS accounts,
 
 ```sh
 useradd --system --user-group --no-create-home --shell /usr/sbin/nologin catarium
-ln -s /opt/catarium/releases/035 /opt/catarium/current
+ln -s /opt/catarium/releases/initial /opt/catarium/current
 install -d -m 0700 /etc/catarium
 install -m 0600 deploy/production.env.example /etc/catarium/app.env
 openssl rand -hex 32
@@ -255,6 +258,10 @@ unset OPERATOR_DATABASE_URL
 В отдельном тесте 200 из 200 пользователей одновременно начали вход и получили свои варианты. На виртуальной машине с 4 vCPU и 6 ГБ памяти 95% входов заняли до 17,3 секунды. Приложение, БД и клиент проверки работали на одной машине. Для писем использовали локальный SMTP с STARTTLS. Перед занятиями повторите проверку доставки и нагрузки в сети вуза.
 
 </details>
+
+### Проверка языков
+
+Откройте на своём сайте `/ru/login`, `/en/login` и `/zh/login`. Проверьте вход, письмо с кодом, выдачу одной и той же задачи и экспорт журнала. В журнале должны совпасть оценки, номера вариантов и сроки. Список автоматических проверок есть в [руководстве разработчика](docs/local.md#проверки).
 
 ## Работа с группой
 

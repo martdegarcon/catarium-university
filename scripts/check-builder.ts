@@ -1,6 +1,6 @@
 // pnpm exec jiti scripts/check-builder.ts
 import assert from "node:assert/strict";
-import { Client } from "pg";
+import { Pool } from "pg";
 import { mixedDefinition } from "../lib/homework-builder";
 import { prepare } from "../lib/server/mixed";
 import { compile } from "../lib/server/builder";
@@ -12,7 +12,7 @@ import {
 } from "../lib/homework-builder";
 import { generator } from "../lib/server/variants.mjs";
 import { variantPeople } from "../lib/server/tasks";
-import type { Country } from "../lib/server/politics-snapshot";
+import { snapshot, type Country } from "../lib/server/politics-snapshot";
 
 const metric = (op: Metric["op"], field = "Число детей"): Metric => ({
   op,
@@ -79,15 +79,16 @@ assert.throws(() =>
   compile({ ...d, metrics: [share, share] }, columns(sample)),
 );
 async function main() {
-  process.loadEnvFile(".env.local");
-  const client = new Client({ connectionString: process.env.DATABASE_URL });
-  await client.connect();
+  if (!process.env.DATABASE_URL) process.loadEnvFile(".env.local");
+  const client = new Pool({ connectionString: process.env.DATABASE_URL });
+
   try {
-    const country: Country = (
-      await client.query(
-        "select snapshot from study_terms order by id desc limit 1",
-      )
-    ).rows[0].snapshot;
+    const country: Country =
+      (
+        await client.query(
+          "select snapshot from study_terms order by id desc limit 1",
+        )
+      ).rows[0]?.snapshot ?? (await snapshot(client));
     const task = compile(
       d,
       columns(project(country, country.people, "people")),

@@ -1,4 +1,5 @@
 "use client";
+import { useUiText } from "@/hooks/use-ui-text";
 
 import type { Vacancy } from "@/app/[lang]/(dashboard)/labor-market/model/types";
 import type { Locale } from "@/app/[lang]/dictionaries";
@@ -22,6 +23,8 @@ export function VacancyCard({
   onClick,
   selected,
 }: VacancyCardProps) {
+  const ui = useUiText();
+
   const salary = formatCurrencyRange(
     vacancy.salary_min,
     vacancy.salary_max,
@@ -86,7 +89,7 @@ export function VacancyCard({
           {salary && (
             <div className="flex-shrink-0 rounded-xl border border-border/50 bg-muted/40 backdrop-blur-md px-5 py-4 text-foreground shadow-lg min-w-[140px]">
               <div className="text-xs opacity-90 font-medium mb-1">
-                Зарплата
+                {ui("Зарплата", "Pay", "薪资")}
               </div>
               <div className="text-lg font-bold leading-tight">{salary}</div>
             </div>

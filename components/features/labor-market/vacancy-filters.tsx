@@ -1,4 +1,6 @@
 "use client";
+import { useUiText } from "@/hooks/use-ui-text";
+
 import { useTextFilter, useMultipleFilter } from "@/hooks/use-list-filters";
 
 import { useMemo, useEffect } from "react";
@@ -25,8 +27,9 @@ export function VacancyFilters({
   vacancies,
   onFiltered,
   dictionary,
-  locale,
 }: VacancyFiltersProps) {
+  const ui = useUiText();
+
   const [searchQuery, setSearchQuery] = useTextFilter("q");
   const [selectedLocations, setSelectedLocations] =
     useMultipleFilter("location");
@@ -155,7 +158,11 @@ export function VacancyFilters({
       <div className="relative">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground z-10" />
         <Input
-          placeholder="Поиск по названию, компании, описанию, типу занятости..."
+          placeholder={ui(
+            "Поиск по названию, компании, описанию, типу занятости...",
+            "Search by job, company, description or employment type…",
+            "搜索职位、公司、描述或用工类型…",
+          )}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="pl-10 pr-10 border-border/50 bg-muted/40 backdrop-blur-xl"
@@ -221,7 +228,7 @@ export function VacancyFilters({
       {hasActiveFilters && (
         <Button variant="outline" onClick={clearFilters} size="sm">
           <X className="mr-2 h-4 w-4" />
-          Очистить фильтры
+          {ui("Очистить фильтры", "Clear filters", "清除筛选")}
         </Button>
       )}
     </div>

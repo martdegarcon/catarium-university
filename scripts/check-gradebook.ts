@@ -86,6 +86,19 @@ async function main() {
   assert.equal(sheet.getCell("A5").value, "=2+2");
   assert.equal(book.worksheets[1].rowCount, 24);
   assert.equal(book.worksheets[0].getCell("H4").value, 14);
+  for (const [lang, summary, detail, tab, yes] of [
+    ["en", "Summary", "Submissions", "Group 1", "Yes"],
+    ["zh", "汇总", "作业明细", "小组 1", "是"],
+  ]) {
+    const translated = new ExcelJS.Workbook();
+    await translated.xlsx.load(await workbook([g], lang));
+    assert.deepEqual(
+      translated.worksheets.map((s) => s.name),
+      [summary, detail, tab],
+    );
+    assert.equal(translated.worksheets[2].getCell("C4").result, 5);
+    assert.equal(translated.worksheets[1].getCell("J7").value, yes);
+  }
   console.log(
     "Gradebook OK: 3 groups, zeros, debts, ungraded, empty groups, Excel round trip",
   );

@@ -31,6 +31,7 @@ pnpm dev
 
 ```sh
 export JITI_ALIAS="$(node -p 'JSON.stringify({"@": process.cwd()})')"
+pnpm exec jiti scripts/check-locales.ts
 pnpm exec jiti scripts/check-curriculum.ts
 pnpm exec jiti scripts/check-gradebook.ts
 pnpm exec jiti scripts/check-press.mjs

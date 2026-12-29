@@ -1,4 +1,7 @@
 "use client";
+import { courseLabel } from "@/lib/course-labels";
+import { useUiText } from "@/hooks/use-ui-text";
+
 import { CourseDateInput } from "@/components/features/course-date-input";
 import { courseDate, calendarLabel } from "@/lib/course-calendar";
 import { answerText } from "./answer-guide";
@@ -51,13 +54,16 @@ function Filters({
   set: (v: Filter[]) => void;
   label: string;
 }) {
+  const ui = useUiText();
+  const { locale } = useDictionary();
+
   const id = useId();
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm font-medium">
           {label}
-          {!list.length && " · все записи"}
+          {!list.length && ui(" · все записи", " · all records", " · 全部记录")}
         </span>
         <Button
           type="button"
@@ -67,7 +73,7 @@ function Filters({
           onClick={() => set([...list, condition(cols[0])])}
         >
           <Plus />
-          Условие
+          {ui("Условие", "Condition", "条件")}
         </Button>
       </div>
       {list.map((f, i) => {
@@ -81,7 +87,7 @@ function Filters({
             className="grid @xl/editor:grid-cols-[minmax(0,1fr)_135px_minmax(0,1fr)_auto] items-center gap-2"
           >
             <select
-              aria-label="Поле условия"
+              aria-label={ui("Поле условия", "Filter field", "筛选字段")}
               className={input}
               value={f.field}
               onChange={(e) =>
@@ -93,7 +99,7 @@ function Filters({
               ))}
             </select>
             <select
-              aria-label="Сравнение"
+              aria-label={ui("Сравнение", "Comparison", "比较")}
               className={input}
               value={f.op}
               onChange={(e) => update({ op: e.target.value as Filter["op"] })}
@@ -106,7 +112,7 @@ function Filters({
                 )
                 .map(([k, v]) => (
                   <option key={k} value={k}>
-                    {v}
+                    {courseLabel(v, locale)}
                   </option>
                 ))}
             </select>
@@ -116,7 +122,7 @@ function Filters({
               col.values.length < 60 &&
               f.op !== "contains" ? (
               <select
-                aria-label="Значение"
+                aria-label={ui("Значение", "Value", "值")}
                 className={input}
                 value={f.value}
                 onChange={(e) => update({ value: e.target.value })}
@@ -128,11 +134,15 @@ function Filters({
             ) : (
               <div>
                 <input
-                  aria-label="Значение"
+                  aria-label={ui("Значение", "Value", "值")}
                   className={input}
                   list={listId}
                   maxLength={500}
-                  placeholder={col.numeric ? "Число" : "Введите значение"}
+                  placeholder={
+                    col.numeric
+                      ? ui("Число", "Number", "数字")
+                      : ui("Введите значение", "Enter a value", "输入值")
+                  }
                   value={f.value}
                   onChange={(e) => update({ value: e.target.value })}
                 />
@@ -145,7 +155,7 @@ function Filters({
             )}
             <Button
               type="button"
-              aria-label="Удалить условие"
+              aria-label={ui("Удалить условие", "Remove condition", "删除条件")}
               variant="ghost"
               size="icon"
               onClick={() => set(list.filter((_, j) => j !== i))}
@@ -165,6 +175,9 @@ export function Results({
   data: Preview;
   fields?: { flag?: boolean }[];
 }) {
+  const ui = useUiText();
+  const { locale } = useDictionary();
+
   const [index, pick] = useState(-1);
   const answers = data.variants[index]?.answers ?? data.reference;
   const reasons = data.variants[index]?.reasons ?? data.reasons;
@@ -172,44 +185,74 @@ export function Results({
   return (
     <section className="space-y-3 rounded-xl border p-5">
       <div className="flex flex-wrap gap-3 items-center justify-between">
-        <h3 className="font-semibold">Предпросмотр ответов</h3>
+        <h3 className="font-semibold">
+          {ui("Предпросмотр ответов", "Answer preview", "答案预览")}
+        </h3>
         <select
-          aria-label="Вариант для проверки"
+          aria-label={ui(
+            "Вариант для проверки",
+            "Variant to check",
+            "待核对的版本",
+          )}
           className={input + " max-w-56"}
           value={index}
           onChange={(e) => pick(Number(e.target.value))}
         >
-          <option value={-1}>Базовая страна</option>
+          <option value={-1}>
+            {ui("Базовая страна", "Reference data", "基准数据")}
+          </option>
           {data.variants.map((v, i) => (
             <option key={v.no} value={i}>
-              Вариант № {v.no}
+              {ui("Вариант №", "Variant", "版本")} {v.no}
             </option>
           ))}
         </select>
       </div>
       <p className="text-sm">
         {count
-          ? "Разных наборов ответов в группе — " +
+          ? ui(
+              "Разных наборов ответов в группе — ",
+              "Distinct answer sets in this group · ",
+              "本组不同的答案组合 · ",
+            ) +
             data.unique +
-            " из " +
+            ui(" из ", " of ", " / ") +
             count +
             "."
-          : "Группа пока пуста. Показан расчёт по общей базе."}{" "}
+          : ui(
+              "Группа пока пуста. Показан расчёт по общей базе.",
+              "This group is empty. The preview uses the reference data.",
+              "小组暂无学生。预览使用基准数据。",
+            )}{" "}
         {data.unique < count &&
-          "Есть совпадения. Добавьте контрольные вопросы или измените условия."}
+          ui(
+            "Есть совпадения. Добавьте контрольные вопросы или измените условия.",
+            "Some answers match. Add cross-checks or change the conditions.",
+            "部分答案相同。请添加核对题或修改条件。",
+          )}
       </p>
       {data.variants.some((v) => v.answers.includes("н/д")) && (
         <p className="text-sm text-amber-700">
-          В некоторых вариантах есть пустые выборки. Правильный ответ для
-          неопределённых значений — «н/д».
+          {ui(
+            "В некоторых вариантах есть пустые выборки. Правильный ответ для неопределённых значений — «н/д».",
+            "Some samples are empty. The correct entry for undefined values is “н/д”.",
+            "部分版本的样本为空。未定义值应填“н/д”。",
+          )}
         </p>
       )}
       {fields && (
         <p className="text-sm text-muted-foreground">
-          Ноль означает, что в выборке нет совпадений. Если делить нельзя,
-          показано «н/д».{" "}
+          {ui(
+            "Ноль означает, что в выборке нет совпадений. Если делить нельзя, показано «н/д».",
+            "Zero means no records matched. An undefined ratio is shown as “н/д”.",
+            "零表示没有匹配记录。无法计算的比例显示为“н/д”。",
+          )}{" "}
           {fields.some((f) => f.flag) &&
-            "«Да» отмечает все организации с искомым значением."}
+            ui(
+              "«Да» отмечает все организации с искомым значением.",
+              "Yes marks every organization that meets the condition.",
+              "“是”表示该机构符合条件。",
+            )}
         </p>
       )}
       {data.labels.map((l, i) => (
@@ -219,7 +262,7 @@ export function Results({
         >
           <span className="break-words min-w-0">{l}</span>
           <strong>
-            {answerText(answers[i], fields?.[i]?.flag)}
+            {answerText(answers[i], fields?.[i]?.flag, locale)}
             {reasons?.[i] ? " · " + reasons[i] : ""}
           </strong>
         </div>
@@ -250,6 +293,8 @@ export function Builder({
   saved: (id: string) => Promise<void>;
   template?: CatalogSpec;
 }) {
+  const ui = useUiText();
+
   const { locale } = useDictionary();
   const origin = (groups.find((g) => g.id === group) ?? groups[0]).origin;
   const dataDate = (n?: number) =>
@@ -352,7 +397,11 @@ export function Builder({
     } catch (e) {
       show(undefined);
       if (action === "save") load({});
-      fail(e instanceof Error ? e.message : "Ошибка соединения");
+      fail(
+        e instanceof Error
+          ? e.message
+          : ui("Ошибка соединения", "Connection failed", "连接失败"),
+      );
     } finally {
       wait(false);
     }
@@ -365,14 +414,23 @@ export function Builder({
     >
       <div className="space-y-4 rounded-2xl border bg-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-semibold">Конструктор заданий</h2>
+          <h2 className="text-xl font-semibold">
+            {ui("Конструктор заданий", "Assignment builder", "作业编辑器")}
+          </h2>
           <Button variant="outline" size="sm" onClick={cancel}>
-            К выбранному заданию
+            {ui(
+              "К выбранному заданию",
+              "Back to selected assignment",
+              "返回所选作业",
+            )}
           </Button>
         </div>
         {template && (
           <p className="break-words text-sm text-muted-foreground">
-            {template.draft ? "Черновик" : "Копия"} · {template.title}
+            {template.draft
+              ? ui("Черновик", "Draft", "草稿")
+              : ui("Копия", "Copy", "副本")}{" "}
+            · {template.title}
           </p>
         )}
         <div className="flex flex-wrap gap-2 border-b pb-3">
@@ -381,14 +439,14 @@ export function Builder({
             aria-pressed={!review}
             onClick={() => setReview(false)}
           >
-            Условие
+            {ui("Условие", "Condition", "条件")}
           </Button>
           <Button
             variant={review ? "secondary" : "ghost"}
             aria-pressed={review}
             onClick={() => setReview(true)}
           >
-            Проверка преподавателя
+            {ui("Проверка преподавателя", "Instructor review", "教师核对")}
           </Button>
         </div>
         <div hidden={review} className="space-y-4">
@@ -398,15 +456,28 @@ export function Builder({
             !d.metrics.length &&
             !d.formulas.length && (
               <div className="flex flex-wrap gap-2 items-center">
-                <span className="text-sm">Начать с примера</span>
+                <span className="text-sm">
+                  {ui(
+                    "Начать с примера",
+                    "Start from an example",
+                    "从示例开始",
+                  )}
+                </span>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() =>
                     edit({
-                      title: "От заявления к вакансии",
-                      prompt:
+                      title: ui(
+                        "От заявления к вакансии",
+                        "From a statement to a job opening",
+                        "从声明到招聘",
+                      ),
+                      prompt: ui(
                         "Посчитайте число инициаторов и среднюю нижнюю границу оплаты вакансий из новостей. Выберите сюжет, назовите политика, партию и компанию. Сопоставьте даты открытия набора и выступления. Есть ли отдельный набор по закону? Подкрепите вывод строкой выгрузки.",
+                        "Count the sponsors and calculate the average lower pay bound for jobs in the news. Choose a story and identify the politician, party and company. Compare the hiring and statement dates. Is there separate hiring under the law? Cite a row from the export.",
+                        "统计发起人数并计算新闻中职位的平均薪资下限。选择一个专题，指出政治人物、政党和公司。比较招聘与声明日期。是否依据该法律单独招聘？请引用导出表中的记录支持结论。",
+                      ),
                       metrics: [
                         {
                           ...empty(),
@@ -430,16 +501,27 @@ export function Builder({
                     })
                   }
                 >
-                  Политики и вакансии
+                  {ui(
+                    "Политики и вакансии",
+                    "Politicians and vacancies",
+                    "政治人物与职位",
+                  )}
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() =>
                     edit({
-                      title: "Карьера до политики",
-                      prompt:
+                      title: ui(
+                        "Карьера до политики",
+                        "Careers before politics",
+                        "从政前的职业",
+                      ),
+                      prompt: ui(
                         "Сравните продолжительность работы аналитиком с другими этапами карьеры. Подкрепите выводы записями двух политиков. Объясните границы модели.",
+                        "Compare time spent as an analyst with other career stages. Use records from two politicians and explain the limits of the model.",
+                        "比较担任分析师与其他职业阶段的时长。引用两位政治人物的记录，说明模型的局限。",
+                      ),
                       metrics: [
                         {
                           ...empty(),
@@ -467,16 +549,23 @@ export function Builder({
                     })
                   }
                 >
-                  Карьеры
+                  {ui("Карьеры", "Careers", "职业经历")}
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() =>
                     edit({
-                      title: "Связи и публичные решения",
-                      prompt:
+                      title: ui(
+                        "Связи и публичные решения",
+                        "Connections and public decisions",
+                        "人际关系与公共决策",
+                      ),
+                      prompt: ui(
                         "Сопоставьте протокол с выступлениями обоих участников и их карьерными путями. Подтвердите выводы строками выгрузок. Объясните, что можно заключить о личном знакомстве по совпадению вузов.",
+                        "Compare the minutes with both participants’ statements and careers. Cite exported records. Explain what attending the same university tells you about whether they knew each other.",
+                        "将会议纪要与两位参与者的发言及职业经历进行比较。引用导出记录，说明仅凭就读同一所大学可以对两人是否相识作出哪些判断。",
+                      ),
                       metrics: [
                         {
                           ...empty(),
@@ -522,16 +611,27 @@ export function Builder({
                     })
                   }
                 >
-                  Политические связи · с дня 4
+                  {ui(
+                    "Политические связи · с дня 4",
+                    "Political connections · from day 4",
+                    "政治关系 · 第 4 天起",
+                  )}
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() =>
                     edit({
-                      title: "Перестановки в правительстве",
-                      prompt:
+                      title: ui(
+                        "Перестановки в правительстве",
+                        "Cabinet reshuffle",
+                        "政府改组",
+                      ),
+                      prompt: ui(
                         "Сравните биографии прежнего и нового министров по одному из кадровых решений. Проверьте по новостям, можно ли установить причину отставки.",
+                        "Choose a personnel decision. Compare the former and new ministers’ biographies. Check whether news reports establish the reason for the resignation.",
+                        "选择一项人事决定，比较前任与新任部长的履历。核查新闻能否说明辞职原因。",
+                      ),
                       metrics: [
                         {
                           ...empty(),
@@ -563,13 +663,17 @@ export function Builder({
                     })
                   }
                 >
-                  Смена министров · с дня 8
+                  {ui(
+                    "Смена министров · с дня 8",
+                    "Ministerial changes · from day 8",
+                    "部长变更 · 第 8 天起",
+                  )}
                 </Button>
               </div>
             )}
           <div className="grid @lg/editor:grid-cols-[minmax(0,1fr)_auto] gap-3 text-sm">
             <label>
-              Группа для проверки
+              {ui("Группа для проверки", "Group to check", "核对小组")}
               <select
                 className={input}
                 value={group}
@@ -590,31 +694,50 @@ export function Builder({
             <div className="self-center text-muted-foreground">
               {!!d.metrics.length && metadata[d.metrics[0].source] && (
                 <span className="block">
-                  Данные на {dataDate(metadata[d.metrics[0].source]?.day)}
+                  {ui("Данные на", "Data as of", "数据截至")}{" "}
+                  {dataDate(metadata[d.metrics[0].source]?.day)}
                 </span>
               )}
-              Таблиц · {tablesFor(d).length} &nbsp; Показателей ·{" "}
-              {d.metrics.length + d.formulas.length} из 21
+              {ui("Таблиц ·", "Tables ·", "数据表 ·")} {tablesFor(d).length}{" "}
+              {ui("  Показателей ·", "  Metrics ·", "  指标 ·")}{" "}
+              {d.metrics.length + d.formulas.length}{" "}
+              {ui("из 21", "of 21", "/ 21")}
             </div>
           </div>
           <label className="block text-sm">
-            Название задания
+            {ui("Название задания", "Assignment title", "作业标题")}
             <textarea
               rows={2}
               className={input + " mt-1.5 [field-sizing:content]"}
-              aria-label="Название задания"
-              placeholder="Например, Сравнение вакансий"
+              aria-label={ui(
+                "Название задания",
+                "Assignment title",
+                "作业标题",
+              )}
+              placeholder={ui(
+                "Например, Сравнение вакансий",
+                "For example, Job comparison",
+                "例如，职位比较",
+              )}
               maxLength={160}
               value={d.title}
               onChange={(e) => edit({ title: e.target.value })}
             />
           </label>
           <label className="block text-sm">
-            Задание для анализа
+            {ui("Задание для анализа", "Analysis task", "分析任务")}
             <textarea
               className={input + " mt-1.5 min-h-28 [field-sizing:content]"}
-              aria-label="Задание для анализа"
-              placeholder="Что нужно проанализировать и какие выводы обосновать?"
+              aria-label={ui(
+                "Задание для анализа",
+                "Analysis task",
+                "分析任务",
+              )}
+              placeholder={ui(
+                "Что нужно проанализировать и какие выводы обосновать?",
+                "What should students analyze and which conclusions should they support?",
+                "学生应分析什么？需要论证哪些结论？",
+              )}
               rows={3}
               maxLength={12000}
               value={d.prompt}
@@ -623,7 +746,7 @@ export function Builder({
           </label>
           <div className="grid @sm/editor:grid-cols-2 gap-4 text-sm">
             <label>
-              Формат сдачи
+              {ui("Формат сдачи", "Submission format", "提交格式")}
               <select
                 className={input}
                 value={meta.submissionMode}
@@ -634,12 +757,16 @@ export function Builder({
                   })
                 }
               >
-                <option value="fields">Поля ответа</option>
-                <option value="single_pdf">Один PDF</option>
+                <option value="fields">
+                  {ui("Поля ответа", "Answer fields", "答题栏")}
+                </option>
+                <option value="single_pdf">
+                  {ui("Один PDF", "One PDF", "一个 PDF 文件")}
+                </option>
               </select>
             </label>
             <label>
-              Язык оригинала
+              {ui("Язык оригинала", "Original language", "原文语言")}
               <select
                 className={input}
                 value={meta.originalLanguage}
@@ -650,14 +777,16 @@ export function Builder({
                   })
                 }
               >
-                <option value="ru">Русский</option>
+                <option value="ru">{ui("Русский", "Russian", "俄语")}</option>
                 <option value="en">English</option>
                 <option value="zh">中文</option>
               </select>
             </label>
             {(["firstDay", "lastDay"] as const).map((k) => (
               <label key={k}>
-                {k === "firstDay" ? "Данные с" : "Данные по"}
+                {k === "firstDay"
+                  ? ui("Данные с", "Data from", "数据起始日期")
+                  : ui("Данные по", "Data through", "数据截止日期")}
                 <CourseDateInput
                   origin={origin}
                   className={input}
@@ -671,7 +800,11 @@ export function Builder({
         </div>
         {review && (
           <p className="text-sm text-muted-foreground">
-            Показатели и факты для проверки видны только преподавателю.
+            {ui(
+              "Показатели и факты для проверки видны только преподавателю.",
+              "Only the instructor sees the metrics and facts used for review.",
+              "仅教师可以查看核对用的指标和事实。",
+            )}
           </p>
         )}
       </div>
@@ -680,7 +813,13 @@ export function Builder({
           <section className="space-y-3 rounded-2xl border bg-card p-5">
             {meta.systemCheck && (
               <div className="space-y-2 border-b pb-4">
-                <h3 className="font-semibold">Показатели исходного задания</h3>
+                <h3 className="font-semibold">
+                  {ui(
+                    "Показатели исходного задания",
+                    "Original assignment metrics",
+                    "原作业指标",
+                  )}
+                </h3>
                 {template?.fields.map((f, i) => (
                   <p key={i} className="text-sm">
                     {f.label}
@@ -690,17 +829,29 @@ export function Builder({
                   variant="outline"
                   onClick={() => configure({ systemCheck: undefined })}
                 >
-                  Убрать показатели исходного задания
+                  {ui(
+                    "Убрать показатели исходного задания",
+                    "Remove original metrics",
+                    "移除原作业指标",
+                  )}
                 </Button>
               </div>
             )}
-            <h3 className="font-semibold">Факты для проверки</h3>
+            <h3 className="font-semibold">
+              {ui("Факты для проверки", "Facts to check", "待核对的事实")}
+            </h3>
             {meta.facts.map((f, i) => (
               <div className="space-y-2 rounded-xl bg-muted/40 p-3" key={i}>
                 {(["statement", "source", "explanation"] as const).map(
                   (key, j) => (
                     <label className="block text-sm" key={key}>
-                      {["Утверждение", "Источник", "Пояснение"][j]}
+                      {
+                        [
+                          ui("Утверждение", "Statement", "陈述"),
+                          ui("Источник", "Source", "来源"),
+                          ui("Пояснение", "Explanation", "说明"),
+                        ][j]
+                      }
                       <textarea
                         className={input}
                         rows={2}
@@ -722,7 +873,7 @@ export function Builder({
                     configure({ facts: meta.facts.filter((_, n) => i !== n) })
                   }
                 >
-                  Удалить факт
+                  {ui("Удалить факт", "Remove fact", "删除事实")}
                 </Button>
               </div>
             ))}
@@ -738,13 +889,16 @@ export function Builder({
               }
             >
               <Plus />
-              Добавить факт
+              {ui("Добавить факт", "Add fact", "添加事实")}
             </Button>
           </section>
           {!!d.metrics.length && (
             <p className="text-sm text-muted-foreground">
-              Все условия в одном блоке действуют одновременно. Для списков знак
-              «=» проверяет наличие выбранного значения.
+              {ui(
+                "Все условия в одном блоке действуют одновременно. Для списков знак «=» проверяет наличие выбранного значения.",
+                "All conditions in a block must hold. For lists, “=” checks whether the selected value is present.",
+                "同一组内的所有条件需同时满足。对于列表，“=”表示包含所选值。",
+              )}
             </p>
           )}
           {d.metrics.map((m, i) => {
@@ -765,7 +919,9 @@ export function Builder({
             return (
               <div key={i} className="space-y-3 rounded-2xl border bg-card p-5">
                 <div className="flex items-center gap-2">
-                  <h3 className="mr-auto font-semibold">Показатель {i + 1}</h3>
+                  <h3 className="mr-auto font-semibold">
+                    {ui("Показатель", "Metric", "指标")} {i + 1}
+                  </h3>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -773,16 +929,24 @@ export function Builder({
                     onClick={() => edit({ metrics: [...d.metrics, m] })}
                   >
                     <Copy />
-                    Копировать
+                    {ui("Копировать", "Copy", "复制")}
                   </Button>
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="Удалить показатель"
+                    aria-label={ui(
+                      "Удалить показатель",
+                      "Remove metric",
+                      "删除指标",
+                    )}
                     title={
                       linked
-                        ? "Сначала удалите или измените связанную формулу"
-                        : "Удалить показатель"
+                        ? ui(
+                            "Сначала удалите или измените связанную формулу",
+                            "Change or delete the linked formula first",
+                            "请先修改或删除关联公式",
+                          )
+                        : ui("Удалить показатель", "Remove metric", "删除指标")
                     }
                     disabled={linked}
                     onClick={() => remove(i)}
@@ -792,10 +956,14 @@ export function Builder({
                 </div>
                 <div className="grid grid-cols-2 gap-3 items-center">
                   <label className="text-sm">
-                    Таблица
+                    {ui("Таблица", "Table", "数据表")}
                     <select
                       className={input}
-                      aria-label="Таблица показателя"
+                      aria-label={ui(
+                        "Таблица показателя",
+                        "Source table",
+                        "指标数据表",
+                      )}
                       value={m.source}
                       onChange={(e) =>
                         update({ ...empty(), source: e.target.value as Table })
@@ -803,7 +971,7 @@ export function Builder({
                     >
                       {Object.entries(tables).map(([k, v]) => (
                         <option key={k} value={k}>
-                          {v}
+                          {courseLabel(v, locale)}
                         </option>
                       ))}
                     </select>
@@ -811,10 +979,12 @@ export function Builder({
                   <p className="text-xs text-muted-foreground">
                     {meta ? (
                       meta.size +
-                      " строк · " +
+                      ui(" строк · ", " rows · ", " 行 · ") +
                       meta.cols.length +
-                      " полей · " +
-                      (meta.shared ? "Общая выборка" : "Личный вариант")
+                      ui(" полей · ", " fields · ", " 字段 · ") +
+                      (meta.shared
+                        ? ui("Общая выборка", "Shared data", "公共数据")
+                        : ui("Личный вариант", "Student variant", "学生版本"))
                     ) : columnError?.source === m.source &&
                       missing === m.source ? (
                       <span role="alert" className="text-destructive">
@@ -827,38 +997,70 @@ export function Builder({
                             reload((n) => n + 1);
                           }}
                         >
-                          Проверить ещё раз
+                          {ui("Проверить ещё раз", "Check again", "重新检查")}
                         </button>
                       </span>
                     ) : (
-                      "Загрузка полей…"
+                      ui("Загрузка полей…", "Loading fields…", "正在加载字段…")
                     )}
                     <br />
                     {isResearch(m.source)
                       ? researchHints[m.source]
                       : m.source === "partyMembers" ||
                           m.source === "ministryMembers"
-                        ? "Одна строка на членство. Для подсчёта людей выберите разные имена."
+                        ? ui(
+                            "Одна строка на членство. Для подсчёта людей выберите разные имена.",
+                            "One row per membership. Count distinct names to count people.",
+                            "每条成员关系占一行。统计人数时，请按姓名去重。",
+                          )
                         : m.source === "results"
-                          ? "Одна строка на завершённый проект. Изменения в KAT, включая расходы на оплату труда."
+                          ? ui(
+                              "Одна строка на завершённый проект. Изменения в KAT, включая расходы на оплату труда.",
+                              "One row per completed project. Changes in KAT include payroll costs.",
+                              "每个已完成项目占一行。金额变动以 KAT 计，包含人工成本。",
+                            )
                           : m.source === "responses"
-                            ? "Одна строка на опубликованное заявление партии."
+                            ? ui(
+                                "Одна строка на опубликованное заявление партии.",
+                                "One row per published party statement.",
+                                "每条已发布政党声明占一行。",
+                              )
                             : m.source === "coverage"
-                              ? "Одна строка на новость с текстом публикации."
+                              ? ui(
+                                  "Одна строка на новость с текстом публикации.",
+                                  "One row per article, including the text.",
+                                  "每篇新闻占一行，含正文。",
+                                )
                               : m.source === "news"
-                                ? "Одна строка на новость."
+                                ? ui(
+                                    "Одна строка на новость.",
+                                    "One row per article.",
+                                    "每篇新闻占一行。",
+                                  )
                                 : m.source === "vacancies"
-                                  ? "Одна строка на вакансию с данными работодателя."
+                                  ? ui(
+                                      "Одна строка на вакансию с данными работодателя.",
+                                      "One row per job with employer details.",
+                                      "每个职位占一行，含雇主信息。",
+                                    )
                                   : m.source === "companies"
-                                    ? "Одна строка на компанию с данными о вакансиях."
-                                    : "Смена таблицы сбросит только этот показатель."}
+                                    ? ui(
+                                        "Одна строка на компанию с данными о вакансиях.",
+                                        "One row per company with job details.",
+                                        "每家公司占一行，含职位信息。",
+                                      )
+                                    : ui(
+                                        "Смена таблицы сбросит только этот показатель.",
+                                        "Switching tables resets only this metric.",
+                                        "切换数据表仅重置该指标。",
+                                      )}
                   </p>
                 </div>
                 {meta && (
                   <>
                     <div className="flex gap-2">
                       <select
-                        aria-label="Расчёт"
+                        aria-label={ui("Расчёт", "Calculation", "计算")}
                         className={input}
                         value={m.op}
                         onChange={(e) => {
@@ -886,7 +1088,7 @@ export function Builder({
                           )
                           .map(([k, v]) => (
                             <option key={k} value={k}>
-                              {v}
+                              {courseLabel(v, locale)}
                             </option>
                           ))}
                       </select>
@@ -894,7 +1096,11 @@ export function Builder({
                         m.op === "countDistinct" ||
                         m.op === "leaders") && (
                         <select
-                          aria-label="Поле расчёта"
+                          aria-label={ui(
+                            "Поле расчёта",
+                            "Calculation field",
+                            "计算字段",
+                          )}
                           className={input}
                           value={m.field}
                           onChange={(e) => update({ field: e.target.value })}
@@ -907,7 +1113,11 @@ export function Builder({
                     </div>
                     <Filters
                       cols={cols}
-                      label={m.op === "share" ? "Знаменатель" : "Выборка"}
+                      label={
+                        m.op === "share"
+                          ? ui("Знаменатель", "Denominator", "分母")
+                          : ui("Выборка", "Sample", "样本")
+                      }
                       list={m.base}
                       set={(base) => update({ base })}
                     />
@@ -916,8 +1126,16 @@ export function Builder({
                         cols={cols}
                         label={
                           m.op === "rank"
-                            ? "Запись для определения места"
-                            : "Числитель внутри выборки"
+                            ? ui(
+                                "Запись для определения места",
+                                "Record to rank",
+                                "待排名记录",
+                              )
+                            : ui(
+                                "Числитель внутри выборки",
+                                "Numerator within the sample",
+                                "样本内的分子",
+                              )
                         }
                         list={m.target}
                         set={(target) => update({ target })}
@@ -944,7 +1162,7 @@ export function Builder({
             }
           >
             <Plus />
-            Добавить показатель
+            {ui("Добавить показатель", "Add metric", "添加指标")}
           </Button>
           {d.formulas.map((f, i) => {
             function patch(change: Partial<typeof f>) {
@@ -961,12 +1179,18 @@ export function Builder({
               >
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold">
-                    Показатель {d.metrics.length + i + 1} · Формула
+                    {ui("Показатель", "Metric", "指标")}{" "}
+                    {d.metrics.length + i + 1}{" "}
+                    {ui("· Формула", "· Formula", "· 公式")}
                   </h3>
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="Удалить формулу"
+                    aria-label={ui(
+                      "Удалить формулу",
+                      "Remove formula",
+                      "删除公式",
+                    )}
                     onClick={() =>
                       edit({ formulas: d.formulas.filter((_, j) => j !== i) })
                     }
@@ -975,7 +1199,7 @@ export function Builder({
                   </Button>
                 </div>
                 <select
-                  aria-label="Операция"
+                  aria-label={ui("Операция", "Operation", "运算")}
                   className={input}
                   value={f.op}
                   onChange={(e) => patch({ op: e.target.value as typeof f.op })}
@@ -984,7 +1208,7 @@ export function Builder({
                     .filter(([op]) => op === "sum" || op === "difference")
                     .map(([k, v]) => (
                       <option value={k} key={k}>
-                        {v}
+                        {courseLabel(v, locale)}
                       </option>
                     ))}
                 </select>
@@ -1006,8 +1230,16 @@ export function Builder({
                       <select
                         aria-label={
                           key === "left"
-                            ? "Первый показатель"
-                            : "Второй показатель"
+                            ? ui(
+                                "Первый показатель",
+                                "First metric",
+                                "第一个指标",
+                              )
+                            : ui(
+                                "Второй показатель",
+                                "Second metric",
+                                "第二个指标",
+                              )
                         }
                         className={input}
                         value={f[key]}
@@ -1017,8 +1249,8 @@ export function Builder({
                       >
                         {d.metrics.map((m, j) => (
                           <option value={j} key={j}>
-                            № {j + 1} · {tables[m.source]} · {ops[m.op]}{" "}
-                            {m.field}
+                            № {j + 1} · {courseLabel(tables[m.source], locale)}{" "}
+                            · {courseLabel(ops[m.op], locale)} {m.field}
                           </option>
                         ))}
                       </select>
@@ -1028,12 +1260,19 @@ export function Builder({
                 </div>
                 {f.left === f.right && (
                   <p className="text-destructive text-sm">
-                    Выберите два разных показателя.
+                    {ui(
+                      "Выберите два разных показателя.",
+                      "Choose two different metrics.",
+                      "请选择两个不同的指标。",
+                    )}
                   </p>
                 )}
                 <p className="text-xs text-muted-foreground">
-                  Расчёт по ответам, округлённым до сотых. При делении на ноль
-                  правильный ответ — «н/д».
+                  {ui(
+                    "Расчёт по ответам, округлённым до сотых. При делении на ноль правильный ответ — «н/д».",
+                    "Use answers rounded to two decimal places. For division by zero the correct answer is “н/д”.",
+                    "使用保留两位小数的答案计算。除数为零时，正确答案是“н/д”。",
+                  )}
                 </p>
               </section>
             );
@@ -1053,7 +1292,7 @@ export function Builder({
               }
             >
               <Calculator />
-              Добавить формулу
+              {ui("Добавить формулу", "Add formula", "添加公式")}
             </Button>
           )}
           {!!d.metrics.length && (
@@ -1065,11 +1304,18 @@ export function Builder({
                 onChange={(e) => edit({ controls: e.target.checked })}
               />
               <span>
-                Добавить три вопроса по личному Катариуму
+                {ui(
+                  "Добавить три вопроса по личному Катариуму",
+                  "Add three questions on each student’s variant",
+                  "添加三道针对个人版本的问题",
+                )}
                 <br />
                 <span className="text-muted-foreground">
-                  Число состоящих в браке, число родителей и сумма детей
-                  помогают различать ответы студентов.
+                  {ui(
+                    "Число состоящих в браке, число родителей и сумма детей помогают различать ответы студентов.",
+                    "The number of married people, parents and children helps distinguish students’ answers.",
+                    "已婚人数、父母人数和子女总数可帮助区分学生的答案。",
+                  )}
                 </span>
               </span>
             </label>
@@ -1077,7 +1323,12 @@ export function Builder({
           {preview && !!d.metrics.length && (
             <>
               <p className="text-sm font-medium">
-                Проверено по данным на {dataDate(preview.day)}
+                {ui(
+                  "Проверено по данным на",
+                  "Checked using data as of",
+                  "已按此日期的数据核对",
+                )}{" "}
+                {dataDate(preview.day)}
               </p>
               <Results data={preview} />
             </>
@@ -1091,7 +1342,7 @@ export function Builder({
       )}
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="outline" onClick={() => submit("draft")}>
-          Сохранить черновик
+          {ui("Сохранить черновик", "Save draft", "保存草稿")}
         </Button>
         {!!d.metrics.length && (
           <Button
@@ -1102,7 +1353,7 @@ export function Builder({
             onClick={() => submit("preview")}
           >
             <Calculator />
-            Проверить расчёты
+            {ui("Проверить расчёты", "Check calculations", "核对计算结果")}
           </Button>
         )}
         <Button
@@ -1110,12 +1361,22 @@ export function Builder({
           onClick={() => submit("save")}
         >
           <Save />
-          Сохранить в банк
+          {ui("Сохранить в банк", "Save to assignment bank", "保存到题库")}
         </Button>
       </div>
       <p className="text-sm text-muted-foreground">
-        {d.metrics.length ? "Проверьте расчёты перед сохранением. " : ""}Группа
-        получит задание только после выдачи.
+        {d.metrics.length
+          ? ui(
+              "Проверьте расчёты перед сохранением. ",
+              "Check the calculations before saving. ",
+              "保存前请核对计算结果。 ",
+            )
+          : ""}
+        {ui(
+          "Группа получит задание только после выдачи.",
+          "The group will see the assignment only when you release it.",
+          "布置后小组才能看到作业。",
+        )}
       </p>
     </fieldset>
   );

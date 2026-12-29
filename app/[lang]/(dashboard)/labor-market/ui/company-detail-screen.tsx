@@ -1,4 +1,6 @@
 "use client";
+import { useUiText } from "@/hooks/use-ui-text";
+
 import { CatalogImage } from "@/components/features/catalog-image";
 import { CourseDate } from "@/components/features/course-date";
 import { useListSuffix } from "@/hooks/use-list-filters";
@@ -57,6 +59,8 @@ export function CompanyDetailScreen({
   dictionary,
   companyId,
 }: CompanyDetailScreenProps) {
+  const ui = useUiText();
+
   const suffix = useListSuffix();
   const router = useRouter();
   const params = useParams();
@@ -82,10 +86,16 @@ export function CompanyDetailScreen({
           className="mb-4"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          {dictionary.pages.laborMarket.labels?.back || "Назад"}
+          {dictionary.pages.laborMarket.labels?.back ||
+            ui("Назад", "Back", "返回")}
         </Button>
         <div className="rounded-lg border border-destructive p-6 text-center text-sm text-destructive">
-          {dictionary.pages.laborMarket.error || "Ошибка при загрузке компании"}
+          {dictionary.pages.laborMarket.error ||
+            ui(
+              "Ошибка при загрузке компании",
+              "Could not load company",
+              "无法加载公司",
+            )}
         </div>
       </div>
     );
@@ -103,7 +113,8 @@ export function CompanyDetailScreen({
         <Link href={`/${lang}/labor-market?tab=companies${suffix}`}>
           <Button variant="outline" className="mb-4">
             <ArrowLeft className="w-4 h-4 mr-2" />
-            {dictionary.pages.laborMarket.labels?.back || "Назад к компаниям"}
+            {dictionary.pages.laborMarket.labels?.back ||
+              ui("Назад к компаниям", "Back to companies", "返回公司列表")}
           </Button>
         </Link>
       </PublicationReturn>
@@ -278,13 +289,17 @@ export function CompanyDetailScreen({
       <div className="space-y-4">
         <h2 className="text-2xl font-bold">
           {dictionary.pages.laborMarket.labels?.viewVacancies ||
-            "Вакансии компании"}
+            ui("Вакансии компании", "Open positions", "公司职位")}
         </h2>
 
         {vacancies.length === 0 ? (
           <div className="rounded-lg border border-border/50 bg-muted/50 backdrop-blur-xl p-6 text-center text-sm text-muted-foreground">
             {dictionary.pages.laborMarket.labels?.noVacancies ||
-              "У компании пока нет вакансий"}
+              ui(
+                "У компании пока нет вакансий",
+                "This company has no openings yet",
+                "该公司暂无空缺职位",
+              )}
           </div>
         ) : (
           <div className="grid gap-4">

@@ -1,8 +1,8 @@
 # Установка Катариума на сервере вуза
 
-[К проекту](../README.md) · [База данных](#база-данных) · [Настройки](#настройка-приложения) · [Первый вход](#первый-вход) · [Диагностика](#диагностика)
+[К проекту](../README.md) · [Установка через Codex](../AGENTS.md) · [База данных](#база-данных) · [Настройки](#настройка-приложения) · [Первый вход](#первый-вход) · [Диагностика](#диагностика)
 
-Инструкция для первой установки схемы **035**. Команды рассчитаны на Linux с Bash, systemd и Nginx. PostgreSQL и SMTP могут работать на других серверах. Для действующей базы используйте [порядок обновления](upgrades.md).
+Инструкция для первой установки. Команды рассчитаны на Linux с Bash, systemd и Nginx. PostgreSQL и SMTP могут работать на других серверах. Для действующей базы используйте [порядок обновления](upgrades.md).
 
 ## Перед началом
 
@@ -37,9 +37,9 @@ git rev-parse HEAD
 ```bash
 umask 022
 sudo install -d -m 0755 /opt/catarium/releases
-sudo install -d -m 0755 -o "$(id -un)" -g "$(id -gn)" /opt/catarium/releases/035
-git checkout-index -a --prefix=/opt/catarium/releases/035/
-cd /opt/catarium/releases/035
+sudo install -d -m 0755 -o "$(id -un)" -g "$(id -gn)" /opt/catarium/releases/initial
+git checkout-index -a --prefix=/opt/catarium/releases/initial/
+cd /opt/catarium/releases/initial
 sha256sum --check --quiet SHA256SUMS
 ```
 
@@ -54,7 +54,7 @@ pnpm exec jiti scripts/check-gradebook.ts
 pnpm build
 ```
 
-Все дальнейшие команды с относительными путями выполняйте из `/opt/catarium/releases/035`, в том числе при смене пользователя. Каталоги `.next` и `node_modules` должны остаться на месте. Ссылку `current` создадим после установки базы.
+Все дальнейшие команды с относительными путями выполняйте из `/opt/catarium/releases/initial`, в том числе при смене пользователя. Каталоги `.next` и `node_modules` должны остаться на месте. Ссылку `current` создадим после установки базы.
 
 ## База данных
 
@@ -79,7 +79,7 @@ node db/catarium/install.mjs verify
 unset SEED_DATABASE_URL
 ```
 
-Дождитесь `Teaching database installed. No user accounts.` и `verify OK`. Установщик применяет схему, права и миграции до 035, загружает справочники, учебные публикации, вакансии и сценарии. Скрипты 013 и 014 для этого набора не нужны. Импортировать таблицы вручную не требуется.
+Дождитесь `Teaching database installed. No user accounts.` и `verify OK`. Установщик применяет схему, права и миграции, загружает справочники, учебные публикации, вакансии и сценарии. Импортировать таблицы вручную не требуется.
 
 В той же базе в psql проверьте начальные значения. Ожидается одна строка с числами **0, 361, 25, 103**.
 
@@ -98,7 +98,7 @@ SELECT (SELECT count(*) FROM users) AS accounts,
 
 ```sh
 useradd --system --user-group --no-create-home --shell /usr/sbin/nologin catarium
-ln -s /opt/catarium/releases/035 /opt/catarium/current
+ln -s /opt/catarium/releases/initial /opt/catarium/current
 install -d -m 0700 /etc/catarium
 install -m 0600 deploy/production.env.example /etc/catarium/app.env
 openssl rand -hex 32
@@ -132,7 +132,7 @@ node --env-file=/etc/catarium/app.env deploy/runtime-check.mjs
 node --env-file=/etc/catarium/app.env deploy/preflight.mjs
 ```
 
-Первая проверка сверяет роль и доступ к таблицам, включая 034 и 035. Вторая проверяет состав учебной базы, настройки и соединение с SMTP. Для проверки доставки потребуется регистрация со входом в почтовый ящик.
+Первая проверка сверяет роль и доступ ко всем необходимым таблицам. Вторая проверяет состав учебной базы, настройки и соединение с SMTP. Для проверки доставки потребуется регистрация со входом в почтовый ящик.
 
 ## Службы и HTTPS
 

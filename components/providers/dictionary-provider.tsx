@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext } from "react";
+import { createContext, useEffect } from "react";
 import type { ReactNode } from "react";
 import type { Dictionary } from "@/types/dictionary";
 import type { Locale } from "@/app/[lang]/dictionaries";
@@ -23,10 +23,12 @@ export function DictionaryProvider({
   locale: Locale;
   dictionary: Dictionary;
 }) {
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
   return (
     <DictionaryContext.Provider value={{ locale, dictionary }}>
       {children}
     </DictionaryContext.Provider>
   );
 }
-

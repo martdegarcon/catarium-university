@@ -12,12 +12,14 @@ export async function GET(req: Request) {
   const group = params.get("group");
   if (group !== null && !z.uuid().safeParse(group).success)
     return new Response(null, { status: 400, headers });
-  const groups = await gradebook(user, group);
+  const lang = params.get("locale");
+  const locale = lang === "en" || lang === "zh" ? lang : "ru";
+  const groups = await gradebook(user, group, locale);
   if (group && !groups.length)
     return new Response(null, { status: 403, headers });
   if (params.get("format") === "xlsx") {
     const { workbook } = await import("@/lib/server/gradebook-excel");
-    const bytes = await workbook(groups);
+    const bytes = await workbook(groups, locale);
     const day = new Date().toLocaleDateString("sv-SE", {
       timeZone: "Europe/Moscow",
     });

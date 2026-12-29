@@ -1,4 +1,6 @@
 "use client";
+import { useUiText } from "@/hooks/use-ui-text";
+
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,7 +14,7 @@ import { useDictionary } from "@/hooks/use-dictionary";
 import {
   dateMSK,
   gradeStatus,
-  states,
+  statusText,
   summarize,
   termLabel,
 } from "@/lib/gradebook";
@@ -26,27 +28,6 @@ export type Enrollment = {
   variant_no: number;
 };
 export const defaults = { period: "", query: "", status: "all" };
-export function statusText(state: keyof typeof states, lang: string) {
-  if (lang === "en")
-    return {
-      locked: "Locked",
-      missing: "Not submitted",
-      draft: "Draft",
-      returned: "Revision requested",
-      submitted: "Under review",
-      graded: "Graded",
-    }[state];
-  if (lang === "zh")
-    return {
-      locked: "未开放",
-      missing: "未提交",
-      draft: "草稿",
-      returned: "需修改",
-      submitted: "待批阅",
-      graded: "已评分",
-    }[state];
-  return states[state];
-}
 const options = {
   all: "Все задания",
   todo: "К сдаче",
@@ -76,6 +57,8 @@ export function StudentDashboard({
   update: (next: typeof defaults) => void;
   open: (id: string) => void;
 }) {
+  const ui = useUiText();
+
   const { locale } = useDictionary();
   const t = (ru: string, en: string, zh: string) => ({ ru, en, zh })[locale];
   const filters: Record<string, string> = {
@@ -139,7 +122,7 @@ export function StudentDashboard({
     {
       label: statusText("graded", locale),
       value: summary.graded,
-      caption: t("из ", "of ", "/ ") + rows.length,
+      caption: t(ui("из ", "of ", "/ "), "of ", "/ ") + rows.length,
       key: "graded",
     },
     {
@@ -165,7 +148,7 @@ export function StudentDashboard({
               <p className="text-sm text-muted-foreground">
                 {period !== active &&
                   enrollment.name +
-                    " · Вариант № " +
+                    ui(" · Вариант № ", " · Variant ", " · 版本 ") +
                     enrollment.variant_no +
                     " · "}
                 {t("Преподаватель", "Teacher", "教师")} {enrollment.teacher}
@@ -176,23 +159,27 @@ export function StudentDashboard({
         <div className="flex max-w-full flex-wrap items-center gap-2">
           {(enrollments.length > 1 || (!active && enrollments.length > 0)) && (
             <select
-              aria-label="Семестр"
+              aria-label={ui("Семестр", "Semester", "学期")}
               className={input}
               value={period}
               onChange={(e) => update({ ...defaults, period: e.target.value })}
             >
-              <option value="all">Все семестры</option>
+              <option value="all">
+                {ui("Все семестры", "All semesters", "全部学期")}
+              </option>
               {enrollments.map((a) => (
                 <option value={a.id} key={a.id}>
-                  {termLabel(a.term)}
-                  {a.id === active ? " · активный" : ""}
+                  {termLabel(a.term, locale)}
+                  {a.id === active
+                    ? ui(" · активный", " · active", " · 当前")
+                    : ""}
                 </option>
               ))}
             </select>
           )}
           {!active && (
             <Link className="text-sm underline" href={"/" + locale + "/study"}>
-              Вступить в группу
+              {ui("Вступить в группу", "Join a group", "加入小组")}
             </Link>
           )}
         </div>
@@ -246,11 +233,13 @@ export function StudentDashboard({
             </span>
             <p className="font-semibold break-words">
               {next.w.spec.title}
-              {next.w.optional ? " · Дополнительное" : ""}
+              {next.w.optional
+                ? ui(" · Дополнительное", " · Optional", " · 选交")
+                : ""}
             </p>
           </div>
           <span className="col-start-2 text-sm font-medium @2xl:col-start-auto @2xl:text-base">
-            {dateMSK(next.w.due_at)} {zone}
+            {dateMSK(next.w.due_at, locale)} {zone}
           </span>
           <ArrowRight
             size={18}
@@ -266,7 +255,9 @@ export function StudentDashboard({
               " · " +
                 (show.length === rows.length
                   ? rows.length
-                  : show.length + t(" из ", " of ", " / ") + rows.length)}
+                  : show.length +
+                    t(ui(" из ", " of ", " / "), " of ", " / ") +
+                    rows.length)}
           </h2>
           {rows.length > 0 && (
             <>
@@ -307,17 +298,21 @@ export function StudentDashboard({
         {!show.length && (
           <div className="border-t px-5 py-10 text-center text-muted-foreground">
             {!rows.length ? (
-              "Пока нет заданий."
+              ui("Пока нет заданий.", "No assignments yet.", "暂无作业。")
             ) : (
               <>
                 {view.status === "debt" && !summary.debts
-                  ? "Долгов нет."
-                  : "Нет подходящих заданий."}{" "}
+                  ? ui("Долгов нет.", "No overdue work.", "没有逾期作业。")
+                  : ui(
+                      "Нет подходящих заданий.",
+                      "No matching assignments.",
+                      "无匹配的作业。",
+                    )}{" "}
                 <button
                   className="underline"
                   onClick={() => update({ ...defaults, period })}
                 >
-                  Сбросить фильтры
+                  {ui("Сбросить фильтры", "Clear filters", "清除筛选")}
                 </button>
               </>
             )}
@@ -332,11 +327,13 @@ export function StudentDashboard({
               <span className="col-span-2 min-w-0 @3xl:col-span-1">
                 <span className="block font-medium break-words group-hover:underline">
                   {w.spec.title}
-                  {w.optional ? " · Дополнительное" : ""}
+                  {w.optional
+                    ? ui(" · Дополнительное", " · Optional", " · 选交")
+                    : ""}
                 </span>
                 {period === "all" && (
                   <span className="text-xs text-muted-foreground">
-                    {w.name} · {termLabel(w.term)}
+                    {w.name} · {termLabel(w.term, locale)}
                   </span>
                 )}
               </span>
@@ -344,7 +341,7 @@ export function StudentDashboard({
                 <span className="block text-xs text-muted-foreground">
                   {t("Срок сдачи", "Due", "截止日期")} · {zone}
                 </span>
-                {dateMSK(w.due_at)}
+                {dateMSK(w.due_at, locale)}
               </span>
               <span
                 className={
@@ -356,12 +353,18 @@ export function StudentDashboard({
                       : "text-muted-foreground")
                 }
               >
-                {debt ? "Долг · " : ""}
+                {debt ? ui("Долг · ", "Overdue · ", "逾期未交 · ") : ""}
                 {w.students[0]?.unavailable
-                  ? "Временно недоступно"
+                  ? ui(
+                      "Временно недоступно",
+                      "Temporarily unavailable",
+                      "暂时不可用",
+                    )
                   : statusText(state, locale)}
                 {late && (
-                  <span className="block text-xs">Сдано позже срока</span>
+                  <span className="block text-xs">
+                    {ui("Сдано позже срока", "Submitted late", "逾期提交")}
+                  </span>
                 )}
               </span>
               <strong className="tabular-nums @3xl:text-center">
@@ -389,7 +392,10 @@ export function StudentDashboard({
                   )}{" "}
                   {comments[0].attempt}
                   {comments[0].reviewed_at &&
-                    " · " + dateMSK(comments[0].reviewed_at) + " " + zone}
+                    " · " +
+                      dateMSK(comments[0].reviewed_at, locale) +
+                      " " +
+                      zone}
                 </div>
                 <p className="whitespace-pre-wrap break-words">
                   {comments[0].comment}
@@ -409,7 +415,8 @@ export function StudentDashboard({
                         key={a.attempt}
                         className="mt-2 whitespace-pre-wrap break-words"
                       >
-                        Попытка {a.attempt} · {a.comment}
+                        {ui("Попытка", "Attempt", "提交次数")} {a.attempt} ·{" "}
+                        {a.comment}
                       </p>
                     ))}
                   </details>

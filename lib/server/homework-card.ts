@@ -1,3 +1,4 @@
+import { exerciseText } from "./exercise-text";
 import { rounded } from "./measure";
 import { db } from "./db";
 import { countryTask, energyId, productionMonth } from "./country-task";
@@ -124,7 +125,7 @@ export async function homeworkCard(
     variant: row.pinned ?? row.variant_no,
     due_at: row.due_at,
     note: row.note,
-    spec: row.condition ?? row.spec,
+    spec: exerciseText(row.condition ?? row.spec, lang),
     attempts: row.attempts,
     version: row.versions?.input,
     country,

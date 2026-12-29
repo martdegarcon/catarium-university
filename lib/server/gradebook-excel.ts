@@ -2,9 +2,9 @@ import ExcelJS from "exceljs";
 import {
   type GroupReport,
   dateMSK,
-  states,
+  statusText,
   display,
-  rules,
+  gradeRules,
   termLabel,
 } from "../gradebook";
 
@@ -69,58 +69,71 @@ function filter(sheet: ExcelJS.Worksheet) {
       to: { row: sheet.rowCount, column: sheet.columnCount },
     };
 }
-export async function workbook(groups: GroupReport[]) {
+export async function workbook(groups: GroupReport[], locale = "ru") {
+  const t = (ru: string, en: string, zh: string) =>
+    locale === "en" ? en : locale === "zh" ? zh : ru;
   const book = new ExcelJS.Workbook();
-  book.creator = "Катариум";
+  book.creator = t("Катариум", "Catarium", "Catarium");
   book.calcProperties.fullCalcOnLoad = true;
-  const timestamp = dateMSK(new Date().toISOString()) + " МСК";
+  const timestamp =
+    dateMSK(new Date().toISOString(), locale) +
+    t(" МСК", " MSK", " 莫斯科时间");
   const summary = tab(
     book,
-    "Сводка",
-    "Катариум   /   Успеваемость   ·   " + timestamp,
-    rules,
+    t("Сводка", "Summary", "汇总"),
+    t(
+      "Катариум   /   Успеваемость   ·   ",
+      "Catarium   /   Gradebook   ·   ",
+      "Catarium   /   成绩册   ·   ",
+    ) + timestamp,
+    gradeRules(locale),
     [
-      "Лист",
-      "Группа",
-      "Семестр",
-      "Студенты",
-      "Задания",
-      "Оценено",
-      "Средний балл",
-      "Долги",
-      "На проверке",
+      t("Лист", "Sheet", "工作表"),
+      t("Группа", "Group", "小组"),
+      t("Семестр", "Semester", "学期"),
+      t("Студенты", "Students", "学生"),
+      t("Задания", "Assignments", "作业"),
+      t("Оценено", "Graded", "已评分"),
+      t("Средний балл", "Average grade", "平均分"),
+      t("Долги", "Overdue", "逾期未交"),
+      t("На проверке", "Under review", "待批阅"),
     ],
     [15, 32, 23, 14, 14, 14, 16, 13, 18],
     2,
   );
   const detail = tab(
     book,
-    "Работы",
-    "Все работы   /   " + timestamp,
-    "Используйте фильтры по группе, статусу и долгу. Время указано по Москве. Для каждого задания показана последняя попытка.",
+    t("Работы", "Submissions", "作业明细"),
+    t("Все работы   /   ", "All submissions   /   ", "全部作业   /   ") +
+      timestamp,
+    t(
+      "Используйте фильтры по группе, статусу и долгу. Время указано по Москве. Для каждого задания показана последняя попытка.",
+      "Filter by group, status or overdue work. All times are Moscow time. Only the latest attempt is shown.",
+      "可按小组、状态或逾期情况筛选。时间为莫斯科时间。每份作业仅显示最近一次提交。",
+    ),
     [
-      "Группа",
-      "Семестр",
-      "Студент",
-      "Вариант",
+      t("Группа", "Group", "小组"),
+      t("Семестр", "Semester", "学期"),
+      t("Студент", "Student", "学生"),
+      t("Вариант", "Variant", "版本"),
       "№",
-      "Задание",
-      "Срок",
-      "Статус",
-      "Оценка",
-      "Долг",
-      "Попытка",
-      "Сдано",
-      "С опозданием",
-      "Проверено",
-      "Комментарий",
+      t("Задание", "Assignment", "作业"),
+      t("Срок", "Due", "截止"),
+      t("Статус", "Status", "状态"),
+      t("Оценка", "Grade", "成绩"),
+      t("Долг", "Overdue", "逾期"),
+      t("Попытка", "Attempt", "提交次数"),
+      t("Сдано", "Submitted", "已提交"),
+      t("С опозданием", "Late", "迟交"),
+      t("Проверено", "Reviewed", "已批阅"),
+      t("Комментарий", "Feedback", "评语"),
     ],
     [28, 21, 26, 12, 8, 48, 22, 21, 12, 11, 12, 22, 15, 22, 50],
     3,
   );
   for (const [index, g] of groups.entries()) {
-    const name = "Группа " + (index + 1),
-      term = termLabel(g.term);
+    const name = t("Группа ", "Group ", "小组 ") + (index + 1),
+      term = termLabel(g.term, locale);
     const overview = summary.addRow([
       name,
       g.name,
@@ -138,15 +151,22 @@ export async function workbook(groups: GroupReport[]) {
       book,
       name,
       g.name + "   /   " + term,
-      rules,
+      gradeRules(locale),
       [
-        "Студент",
-        "Вариант",
-        "Средний балл",
-        "Долги",
-        "На проверке",
+        t("Студент", "Student", "学生"),
+        t("Вариант", "Variant", "版本"),
+        t("Средний балл", "Average grade", "平均分"),
+        t("Долги", "Overdue", "逾期未交"),
+        t("На проверке", "Under review", "待批阅"),
         ...g.works.map(
-          (w, i) => i + 1 + ". " + w.title + "\n" + dateMSK(w.due) + " МСК",
+          (w, i) =>
+            i +
+            1 +
+            ". " +
+            w.title +
+            "\n" +
+            dateMSK(w.due, locale) +
+            t(" МСК", " MSK", " 莫斯科时间"),
         ),
       ],
       [30, 13, 17, 13, 15, ...g.works.map(() => 29)],
@@ -160,7 +180,7 @@ export async function workbook(groups: GroupReport[]) {
         s.average,
         s.debts,
         s.pending,
-        ...s.cells.map(display),
+        ...s.cells.map((c) => display(c, locale)),
       ]);
       stripe(row);
       if (s.graded) {
@@ -200,14 +220,18 @@ export async function workbook(groups: GroupReport[]) {
           s.variant,
           i + 1,
           w.title,
-          dateMSK(w.due),
-          states[c.state],
+          dateMSK(w.due, locale),
+          statusText(c.state, locale),
           c.grade,
-          c.debt ? "Да" : "Нет",
+          c.debt ? t("Да", "Yes", "是") : t("Нет", "No", "否"),
           c.attempt,
-          c.submitted ? dateMSK(c.submitted) : null,
-          c.submitted ? (c.late ? "Да" : "Нет") : null,
-          c.reviewed ? dateMSK(c.reviewed) : null,
+          c.submitted ? dateMSK(c.submitted, locale) : null,
+          c.submitted
+            ? c.late
+              ? t("Да", "Yes", "是")
+              : t("Нет", "No", "否")
+            : null,
+          c.reviewed ? dateMSK(c.reviewed, locale) : null,
           c.comment,
         ]);
         stripe(line);
@@ -217,7 +241,7 @@ export async function workbook(groups: GroupReport[]) {
     filter(sheet);
     if (g.students.length) {
       const footer = sheet.addRow([
-        "По группе",
+        t("По группе", "Group total", "小组合计"),
         g.students.length,
         g.average,
         g.debts,

@@ -1,4 +1,5 @@
 "use client";
+import { useUiText } from "@/hooks/use-ui-text";
 
 import { useState } from "react";
 import { useCompanies } from "../model/useCompanies";
@@ -15,10 +16,11 @@ type CompaniesTabProps = {
 };
 
 export function CompaniesTab({ locale, dictionary }: CompaniesTabProps) {
+  const ui = useUiText();
+
   const { companies, isLoading, error } = useCompanies(locale);
-  const [filteredCompanies, setFilteredCompanies] = useState<Company[]>(companies);
-
-
+  const [filteredCompanies, setFilteredCompanies] =
+    useState<Company[]>(companies);
 
   if (isLoading) {
     return <CompaniesTabSkeleton />;
@@ -52,13 +54,16 @@ export function CompaniesTab({ locale, dictionary }: CompaniesTabProps) {
       {/* Результаты */}
       {filteredCompanies.length === 0 ? (
         <div className="w-full rounded-lg border p-6 text-center text-sm text-muted-foreground">
-          Компании не найдены
+          {ui("Компании не найдены", "No companies found", "未找到公司")}
         </div>
       ) : (
         <>
           <div className="flex items-center justify-between">
             <p className="text-sm font-medium text-muted-foreground">
-              Найдено компаний: <span className="font-bold text-foreground">{filteredCompanies.length}</span>
+              {ui("Найдено компаний:", "Companies found", "找到的公司")}{" "}
+              <span className="font-bold text-foreground">
+                {filteredCompanies.length}
+              </span>
             </p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

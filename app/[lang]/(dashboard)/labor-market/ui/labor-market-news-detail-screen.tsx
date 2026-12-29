@@ -1,4 +1,6 @@
 "use client";
+import { useUiText } from "@/hooks/use-ui-text";
+
 import { CatalogImage } from "@/components/features/catalog-image";
 import { useListSuffix } from "@/hooks/use-list-filters";
 import { Story } from "@/components/features/news/story";
@@ -35,6 +37,8 @@ export function LaborMarketNewsDetailScreen({
   dictionary,
   newsId,
 }: LaborMarketNewsDetailScreenProps) {
+  const ui = useUiText();
+
   const suffix = useListSuffix();
   const router = useRouter();
   const params = useParams();
@@ -70,10 +74,15 @@ export function LaborMarketNewsDetailScreen({
           className="mb-4"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          {dictionary.pages.news.labels?.back || "Назад"}
+          {dictionary.pages.news.labels?.back || ui("Назад", "Back", "返回")}
         </Button>
         <div className="rounded-lg border border-destructive p-6 text-center text-sm text-destructive">
-          {dictionary.pages.laborMarket.error || "Ошибка при загрузке новости"}
+          {dictionary.pages.laborMarket.error ||
+            ui(
+              "Ошибка при загрузке новости",
+              "Could not load article",
+              "无法加载新闻",
+            )}
         </div>
       </div>
     );
@@ -85,7 +94,8 @@ export function LaborMarketNewsDetailScreen({
       <Link href={`/${lang}/labor-market?tab=news${suffix}`}>
         <Button variant="outline" className="mb-4">
           <ArrowLeft className="w-4 h-4 mr-2" />
-          {dictionary.pages.news.labels?.back || "Назад к новостям"}
+          {dictionary.pages.news.labels?.back ||
+            ui("Назад к новостям", "Back to news", "返回新闻")}
         </Button>
       </Link>
 
@@ -114,13 +124,16 @@ export function LaborMarketNewsDetailScreen({
         </span>
         {news.author && (
           <span>
-            {dictionary.pages.news.labels?.author || "Автор"}: {news.author}
+            {dictionary.pages.news.labels?.author ||
+              ui("Автор", "Author", "作者")}
+            : {news.author}
           </span>
         )}
         {news.reading_time && (
           <span>
-            {dictionary.pages.news.labels?.readingTime || "Время чтения"}:{" "}
-            {news.reading_time}
+            {dictionary.pages.news.labels?.readingTime ||
+              ui("Время чтения", "Reading time", "阅读时间")}
+            : {news.reading_time}
           </span>
         )}
       </div>

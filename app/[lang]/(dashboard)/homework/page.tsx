@@ -1,8 +1,11 @@
 "use client";
+import { courseLabel } from "@/lib/course-labels";
+import { useUiText } from "@/hooks/use-ui-text";
+
 import { calendarLabel, courseDate } from "@/lib/course-calendar";
 import { ReviewSources, type Archive, type ReviewData } from "./review-sources";
 import { CourseDate } from "@/components/features/course-date";
-import { workState } from "@/lib/gradebook";
+import { workState, statusText } from "@/lib/gradebook";
 import { formats, maxBytes, type HomeworkFile } from "@/lib/homework-files";
 import { isSourceTable } from "@/lib/my-data";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -14,7 +17,6 @@ import {
 } from "@/lib/homework-builder";
 import {
   StudentDashboard,
-  statusText,
   defaults,
   type Enrollment,
 } from "./student-dashboard";
@@ -251,8 +253,8 @@ type Execute = (data: object, message: string, files?: File[]) => Promise<void>;
 const panel = "rounded-2xl border bg-card p-6 space-y-5";
 const control =
   "block mt-2 w-full rounded-lg bg-background border px-3 py-2 text-sm";
-const date = (s: string) =>
-  new Date(s).toLocaleString("ru-RU", {
+const date = (s: string, locale: string) =>
+  new Date(s).toLocaleString(locale, {
     dateStyle: "short",
     timeStyle: "short",
     timeZone: "Europe/Moscow",
@@ -265,7 +267,7 @@ const names = {
 };
 function Status({ s, w }: { s: Student; w: Work }) {
   const { locale } = useDictionary();
-  const tr = useWorkCopy(w);
+  const tr = useUiText();
   if (s.unavailable) return <span>Временно недоступно</span>;
   if (s.locked) return <span>Не открыто</span>;
   const last = s.history[0],
@@ -309,6 +311,8 @@ function Instructions({
   note?: string;
   edit?: () => void;
 }) {
+  const ui = useUiText();
+
   const { locale } = useDictionary();
   return (
     <div className="space-y-3">
@@ -319,7 +323,9 @@ function Instructions({
         {edit && (
           <Button type="button" size="sm" variant="outline" onClick={edit}>
             <Pencil />
-            {spec.draft ? "Продолжить черновик" : "Изменить копию"}
+            {spec.draft
+              ? ui("Продолжить черновик", "Continue draft", "继续编辑草稿")
+              : ui("Изменить копию", "Edit a copy", "编辑副本")}
           </Button>
         )}
       </div>
@@ -365,50 +371,83 @@ function Instructions({
       )}
       {spec.intro && (
         <div className="rounded-lg bg-muted/50 p-3 text-sm space-y-1">
-          <b>Задача по реестру политиков № {spec.intro}</b>
+          <b>
+            {ui(
+              "Задача по реестру политиков №",
+              "Politicians register exercise No.",
+              "政治人物名册练习编号",
+            )}{" "}
+            {spec.intro}
+          </b>
           <p>
-            Одна строка CSV соответствует человеку. В списках разделитель «|». В
-            пределах каждой выборки считайте человека один раз. Для пустого
-            знаменателя введите «н/д».
+            {ui(
+              "Одна строка CSV соответствует человеку. В списках разделитель «|». В пределах каждой выборки считайте человека один раз. Для пустого знаменателя введите «н/д».",
+              "Each CSV row represents one person. Lists use the vertical bar as a separator. Count each person only once per sample. If the denominator is zero, enter “н/д”.",
+              "CSV 每行代表一人。列表使用竖线分隔。每个样本中每人只计算一次。分母为零时输入“н/д”。",
+            )}
           </p>
           {spec.fields.some((f) => f.flag) && (
             <p>
-              Выберите «Да» для каждой организации, которая подходит под
-              условие, и «Нет» для остальных. При равенстве отметьте всех
-              лидеров.
+              {ui(
+                "Выберите «Да» для каждой организации, которая подходит под условие, и «Нет» для остальных. При равенстве отметьте всех лидеров.",
+                "Select Yes for every organization that meets the condition and No for the rest. Include all tied leaders.",
+                "符合条件的机构选“是”，其余选“否”。如有并列，请选出所有并列第一的机构。",
+              )}
             </p>
           )}
           <p>
-            Последние три показателя рассчитайте по всем политикам своего
-            варианта.
+            {ui(
+              "Последние три показателя рассчитайте по всем политикам своего варианта.",
+              "Calculate the last three metrics using all politicians in your variant.",
+              "请用您版本中的所有政治人物计算最后三项指标。",
+            )}
           </p>
         </div>
       )}
       {spec.researchVersion === 1 && (
         <section className="space-y-1 rounded-xl bg-muted/50 p-4 text-sm">
           <h3 className="font-semibold">
-            Данные исследования ·{" "}
-            <CourseDate day={spec.worldDay!} lang="ru" prefix="учебный день" />
+            {ui("Данные исследования ·", "Research data ·", "研究数据 ·")}{" "}
+            <CourseDate
+              day={spec.worldDay!}
+              lang="ru"
+              prefix={ui("учебный день", "course day", "课程日")}
+            />
           </h3>
           {spec.tables
             ?.filter(isSourceTable)
             .filter(isResearch)
             .map((t) => (
               <p key={t}>
-                <b>{tables[t]}.</b> {researchHints[t]}
+                <b>{courseLabel(tables[t], locale)}.</b> {researchHints[t]}
               </p>
             ))}
           <p>
-            Используйте источники своего варианта на указанную дату. Сопоставьте
-            записи самостоятельно.
+            {ui(
+              "Используйте источники своего варианта на указанную дату. Сопоставьте записи самостоятельно.",
+              "Use the sources for your variant on the specified date. Compare the records yourself.",
+              "请使用指定日期您版本中的资料，独立对照记录。",
+            )}
           </p>
         </section>
       )}
       {spec.personnelVersion === 1 && !spec.researchVersion && (
         <p className="text-sm font-medium">
-          Состав правительства зафиксирован на{" "}
-          <CourseDate day={spec.worldDay!} lang="ru" prefix="учебный день" />.
-          Для расчётов используйте выгрузку этого задания.
+          {ui(
+            "Состав правительства зафиксирован на",
+            "Government composition as of",
+            "政府成员名单截至",
+          )}{" "}
+          <CourseDate
+            day={spec.worldDay!}
+            lang="ru"
+            prefix={ui("учебный день", "course day", "课程日")}
+          />
+          {ui(
+            ". Для расчётов используйте выгрузку этого задания.",
+            ". Use this assignment’s export for calculations.",
+            "。请使用本作业导出的数据进行计算。",
+          )}
         </p>
       )}
       <TaskGuide spec={spec} />
@@ -420,25 +459,45 @@ function Instructions({
       <p className="text-sm text-muted-foreground">
         {spec.submissionMode === "single_pdf" ? null : spec.source ? (
           <>
-            {spec.source} · Используйте данные задания.{" "}
+            {spec.source}{" "}
+            {ui(
+              "· Используйте данные задания.",
+              "· Use the assignment data.",
+              "· 请使用本作业数据。",
+            )}{" "}
             {!!spec.formulas &&
-              "В формулах используйте ответы на указанные вопросы, округлённые до сотых. При делении на ноль или пропуске в формуле укажите «н/д»."}{" "}
+              ui(
+                "В формулах используйте ответы на указанные вопросы, округлённые до сотых. При делении на ноль или пропуске в формуле укажите «н/д».",
+                "Use the specified answers rounded to two decimal places in formulas. For division by zero or missing values enter “н/д”.",
+                "公式中使用指定答案并保留两位小数。除数为零或数值缺失时输入“н/д”。",
+              )}{" "}
             {spec.tables?.some(
               (t) => t === "partyMembers" || t === "ministryMembers",
             ) &&
-              "В таблицах со знаком × одна строка соответствует одному действующему членству."}{" "}
-            Условия объединяются по «и». В списках «=» означает наличие
-            значения. Пропуски исключайте из числовых расчётов. При пустой
-            выборке количество равно 0, для неопределённых долей и числовых
-            расчётов введите «н/д». Округляйте итог до сотых.{" "}
+              ui(
+                "В таблицах со знаком × одна строка соответствует одному действующему членству.",
+                "In tables marked ×, each row represents one active membership.",
+                "标有 × 的表格中，每行代表一条有效成员关系。",
+              )}{" "}
+            {ui(
+              "Условия объединяются по «и». В списках «=» означает наличие значения. Пропуски исключайте из числовых расчётов. При пустой выборке количество равно 0, для неопределённых долей и числовых расчётов введите «н/д». Округляйте итог до сотых.",
+              "All conditions must hold. In lists, “=” means the list contains the value. Exclude missing numeric values. An empty sample has a count of 0. For undefined shares and numeric results, enter “н/д”. Round to two decimal places.",
+              "所有条件需同时满足。列表中“=”表示包含该值。数值计算忽略缺失值。空样本的计数为 0。比例或数值无法计算时输入“н/д”。结果保留两位小数。",
+            )}{" "}
             {spec.controls &&
-              "Контрольные вопросы относятся ко всем политикам личного Катариума."}
+              ui(
+                "Контрольные вопросы относятся ко всем политикам личного Катариума.",
+                "Check questions cover all politicians in your version of Catarium.",
+                "核对题涵盖您版本中的所有政治人物。",
+              )}
           </>
         ) : (
           <>
-            Используйте всех политиков своего варианта. Для каждой доли делите
-            на размер соответствующей группы. Округляйте проценты и среднее в
-            конце до двух знаков.
+            {ui(
+              "Используйте всех политиков своего варианта. Для каждой доли делите на размер соответствующей группы. Округляйте проценты и среднее в конце до двух знаков.",
+              "Include all politicians in your variant. Divide each count by its group size. Round final percentages and averages to two decimal places.",
+              "请使用您版本中的所有政治人物。计算占比时除以相应组的人数。最终百分比和平均值保留两位小数。",
+            )}
           </>
         )}{" "}
       </p>
@@ -446,6 +505,8 @@ function Instructions({
   );
 }
 function IntroPreview({ task, group }: { task: Spec; group: string }) {
+  const ui = useUiText();
+
   const [data, show] = useState<Preview>();
   const [busy, wait] = useState(false);
   const [error, fail] = useState(false);
@@ -473,12 +534,24 @@ function IntroPreview({ task, group }: { task: Spec; group: string }) {
         onClick={() => (data ? show(undefined) : preview())}
       >
         {data
-          ? "Скрыть ответы"
+          ? ui("Скрыть ответы", "Hide answers", "隐藏答案")
           : busy
-            ? "Вычисление…"
-            : "Проверить варианты группы"}
+            ? ui("Вычисление…", "Calculating…", "正在计算…")
+            : ui(
+                "Проверить варианты группы",
+                "Check group variants",
+                "检查小组版本",
+              )}
       </Button>
-      {error && <p role="alert">Не удалось рассчитать ответы для группы</p>}
+      {error && (
+        <p role="alert">
+          {ui(
+            "Не удалось рассчитать ответы для группы",
+            "Could not calculate answers for this group",
+            "无法计算该小组的答案",
+          )}
+        </p>
+      )}
       {data && <Results data={data} fields={task.fields} />}
     </div>
   );
@@ -512,6 +585,8 @@ function Publish({
   group: string;
   busy: boolean;
 }) {
+  const ui = useUiText();
+
   const panel = useRef<HTMLDivElement>(null);
   const [bankVersion, refreshBank] = useState(0);
   const [choice, chooseItem] = useState(info.bank[0]),
@@ -527,6 +602,7 @@ function Publish({
     current.day,
     current.version,
     current.origin,
+    locale,
   )[0];
   function choose(item: Spec) {
     if (mode === "bank" && item.id === choice.id) return;
@@ -682,7 +758,8 @@ function Publish({
               })
             }
           >
-            <ArrowLeft />К банку заданий
+            <ArrowLeft />
+            {ui("К банку заданий", "Back to assignment bank", "返回题库")}
           </Button>
           {mode !== "bank" ? (
             <Builder
@@ -695,7 +772,14 @@ function Publish({
               saved={async (id) => {
                 const next = await load();
                 const item = next.bank.find((t) => t.id === id);
-                if (!item) throw Error("Обновите банк заданий");
+                if (!item)
+                  throw Error(
+                    ui(
+                      "Обновите банк заданий",
+                      "Refresh assignment bank",
+                      "刷新题库",
+                    ),
+                  );
                 reload(next);
                 choose(item);
                 modeSet("bank");
@@ -706,7 +790,7 @@ function Publish({
             <form
               key={selection}
               className="min-w-0 overflow-hidden rounded-2xl border bg-card"
-              aria-label="Выдача задания"
+              aria-label={ui("Выдача задания", "Assign work", "布置作业")}
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!pending && !blocked) void preview(e.currentTarget);
@@ -715,7 +799,11 @@ function Publish({
               <div className="space-y-4 p-4 @3xl:p-6">
                 {choice.intro === 3 && (
                   <label className="text-sm block">
-                    Партия для задачи № 3
+                    {ui(
+                      "Партия для задачи № 3",
+                      "Party for exercise 3",
+                      "第 3 题的政党",
+                    )}
                     <select
                       value={choice.id}
                       className={control}
@@ -750,7 +838,11 @@ function Publish({
                     !!choice.fields.length)) && (
                   <details className="text-sm">
                     <summary className="cursor-pointer font-medium">
-                      Проверка преподавателя
+                      {ui(
+                        "Проверка преподавателя",
+                        "Instructor review",
+                        "教师核对",
+                      )}
                     </summary>
                     {choice.submissionMode === "single_pdf" &&
                       choice.fields.map((f, i) => (
@@ -775,7 +867,11 @@ function Publish({
                     <details className="group rounded-lg border text-sm">
                       <summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2.5 hover:bg-muted/60">
                         <ListChecks className="size-4 text-muted-foreground" />
-                        Поля ответа студента
+                        {ui(
+                          "Поля ответа студента",
+                          "Student answer fields",
+                          "学生答题栏",
+                        )}
                         <span className="rounded-md bg-muted px-2 text-xs leading-5 tabular-nums">
                           {choice.fields.length}
                         </span>
@@ -794,11 +890,15 @@ function Publish({
               <div className="space-y-4 border-t p-4 @3xl:p-6">
                 <h3 className="flex items-center gap-2 font-semibold">
                   <Users className="size-4 text-muted-foreground" />
-                  Группа и срок сдачи
+                  {ui(
+                    "Группа и срок сдачи",
+                    "Group and deadline",
+                    "小组与截止日期",
+                  )}
                 </h3>
                 <div className="grid items-end gap-3 text-sm @2xl:grid-cols-[minmax(0,1.6fr)_minmax(9.5rem,1fr)] @3xl:gap-4">
                   <label className="min-w-0">
-                    Группа
+                    {ui("Группа", "Group", "小组")}
                     <select
                       className={control + " h-11 py-2"}
                       title={current.name + " · " + current.term}
@@ -818,7 +918,11 @@ function Publish({
                     </select>
                   </label>
                   <label className="min-w-0">
-                    Сдать до 23:59 МСК
+                    {ui(
+                      "Сдать до 23:59 МСК",
+                      "Due by 23:59 MSK",
+                      "截止时间为莫斯科时间 23:59",
+                    )}
                     <input
                       type="date"
                       key={current.id + choice.id}
@@ -843,8 +947,14 @@ function Publish({
                   />
                 )}
                 <label className="block text-sm">
-                  Дополнительные указания{" "}
-                  <span className="text-muted-foreground">· необязательно</span>
+                  {ui(
+                    "Дополнительные указания",
+                    "Additional instructions",
+                    "补充说明",
+                  )}{" "}
+                  <span className="text-muted-foreground">
+                    {ui("· необязательно", "· optional", "· 可选")}
+                  </span>
                   <textarea
                     className={control}
                     maxLength={2000}
@@ -852,11 +962,17 @@ function Publish({
                     name="note"
                     onChange={invalidate}
                     key={choice.id}
-                    placeholder="Например, сравните результаты с предыдущей работой"
+                    placeholder={ui(
+                      "Например, сравните результаты с предыдущей работой",
+                      "For example, compare results with your previous assignment",
+                      "例如，与上一次作业结果对比",
+                    )}
                   />
                 </label>
                 {blocked && (
-                  <p className="text-sm text-muted-foreground">{blocked}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {courseLabel(blocked, locale)}
+                  </p>
                 )}
               </div>
               <div className="space-y-4 border-t bg-muted/20 px-4 py-4 @3xl:px-6">
@@ -962,10 +1078,22 @@ function Publish({
                         className="mr-auto min-w-0 flex-1 basis-48 text-sm text-muted-foreground"
                       >
                         {pending
-                          ? "Готовим предпросмотр…"
+                          ? ui(
+                              "Готовим предпросмотр…",
+                              "Preparing preview…",
+                              "正在准备预览…",
+                            )
                           : due
-                            ? "Перед выдачей проверьте задание в предпросмотре."
-                            : "Укажите срок сдачи и откройте предпросмотр."}
+                            ? ui(
+                                "Перед выдачей проверьте задание в предпросмотре.",
+                                "Check the preview before assigning this work.",
+                                "布置前请检查预览。",
+                              )
+                            : ui(
+                                "Укажите срок сдачи и откройте предпросмотр.",
+                                "Set a deadline and open the preview.",
+                                "请设置截止日期并打开预览。",
+                              )}
                       </p>
                     )}
                   <div className="flex flex-wrap items-center gap-3 max-[420px]:w-full max-[420px]:[&>button]:w-full">
@@ -1032,26 +1160,18 @@ function Attachment({ file }: { file: HomeworkFile }) {
     </a>
   );
 }
-function useWorkCopy(w: Work) {
+function TextAnswer({ a }: { a: Attempt }) {
   const { locale } = useDictionary();
-  const tr = (ru: string, en: string, zh: string) =>
-    w.spec.submissionMode !== "single_pdf" || locale === "ru"
-      ? ru
-      : locale === "zh"
-        ? zh
-        : en;
-  return tr;
-}
-function TextAnswer({ a, w }: { a: Attempt; w: Work }) {
-  const tr = useWorkCopy(w);
+  const ui = useUiText();
+
   return (
     <div className="space-y-3 break-words">
       <h3 className="font-semibold">
-        {tr("Метод расчёта", "Method", "计算方法")}
+        {ui("Метод расчёта", "Method", "计算方法")}
       </h3>
       <p className="whitespace-pre-wrap">{a.method}</p>
       <h3 className="font-semibold">
-        {tr("Анализ и выводы", "Analysis and conclusions", "分析与结论")}
+        {ui("Анализ и выводы", "Analysis and conclusions", "分析与结论")}
       </h3>
       <p className="whitespace-pre-wrap">{a.analysis}</p>
       {a.files?.map((file) => (
@@ -1065,7 +1185,8 @@ function TextAnswer({ a, w }: { a: Attempt; w: Work }) {
           className="border rounded-lg p-3 text-sm"
         >
           <summary className="cursor-pointer font-medium">
-            {tables[e.table]} · строка {e.row}
+            {courseLabel(tables[e.table], locale)}{" "}
+            {ui("· строка", "· row", "· 行")} {e.row}
           </summary>
           <dl className="mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-2">
             {Object.entries(e.record).map(([k, v]) => (
@@ -1080,8 +1201,8 @@ function TextAnswer({ a, w }: { a: Attempt; w: Work }) {
     </div>
   );
 }
-function Feedback({ a, w }: { a: Attempt; w: Work }) {
-  const tr = useWorkCopy(w);
+function Feedback({ a }: { a: Attempt }) {
+  const tr = useUiText();
   return (
     <div className="rounded-xl bg-muted/60 p-4 space-y-2">
       {a.state === "graded" && (
@@ -1111,7 +1232,7 @@ function Solution({
   result?: Key;
   historical?: boolean;
 }) {
-  const tr = useWorkCopy(w);
+  const tr = useUiText();
   const { locale } = useDictionary();
   const report =
     w.spec.submissionMode === "single_pdf" &&
@@ -1122,7 +1243,7 @@ function Solution({
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
         {tr("Попытка", "Attempt", "提交次数")} {a.attempt} ·{" "}
-        {date(a.submitted_at)} {tr("МСК", "MSK", "莫斯科时间")}
+        {date(a.submitted_at, locale)} {tr("МСК", "MSK", "莫斯科时间")}
         {historical &&
           a.late &&
           " · " + tr("Сдано позже срока", "Submitted late", "逾期提交")}
@@ -1161,15 +1282,15 @@ function Solution({
               ))}
             </tbody>
           </table>
-          <TextAnswer w={w} a={a} />
+          <TextAnswer a={a} />
         </>
       )}
-      {["graded", "returned"].includes(a.state) && <Feedback w={w} a={a} />}
+      {["graded", "returned"].includes(a.state) && <Feedback a={a} />}
     </div>
   );
 }
-function DraftNotice({ w, s }: { w: Work; s: Student }) {
-  const tr = useWorkCopy(w);
+function DraftNotice({ s }: { s: Student }) {
+  const tr = useUiText();
   const draft = s.history[0];
   if (
     draft?.state !== "draft" ||
@@ -1198,7 +1319,7 @@ function ReportUpload({
   busy: boolean;
   run: Execute;
 }) {
-  const tr = useWorkCopy(w);
+  const tr = useUiText();
   const [file, setFile] = useState<File>();
   const last = s.history[0];
   const saved = last?.state === "draft" ? last.files?.[0] : undefined;
@@ -1245,8 +1366,8 @@ function ReportUpload({
       }}
       className="space-y-3 border-t pt-5"
     >
-      <DraftNotice w={w} s={s} />
-      {feedback?.state === "returned" && <Feedback w={w} a={feedback} />}
+      <DraftNotice s={s} />
+      {feedback?.state === "returned" && <Feedback a={feedback} />}
       {saved && (
         <div className="text-sm space-y-1">
           <p>{tr("Сохранённый черновик", "Saved draft", "已保存的草稿")}</p>
@@ -1324,7 +1445,9 @@ function Editor({
   busy: boolean;
   run: Execute;
 }) {
-  const tr = useWorkCopy(w);
+  const { locale } = useDictionary();
+  const ui = useUiText();
+
   const a = s.history[0];
   const [saved, setSaved] = useState(a?.files ?? []);
   const [files, setFiles] = useState<File[]>([]);
@@ -1359,25 +1482,31 @@ function Editor({
               : [],
           ),
       },
-      submit ? "Работа отправлена преподавателю" : "Черновик сохранён",
+      submit
+        ? ui(
+            "Работа отправлена преподавателю",
+            "Submitted to the instructor",
+            "已提交给教师",
+          )
+        : ui("Черновик сохранён", "Draft saved", "草稿已保存"),
       files,
     );
   }
   return (
     <form onSubmit={send} className="space-y-5">
-      <DraftNotice w={w} s={s} />
+      <DraftNotice s={s} />
       {returned?.state === "returned" && (
         <div className="space-y-2">
           <h4 className="font-semibold">
-            {tr("Замечания к попытке", "Feedback on attempt", "反馈")}{" "}
+            {ui("Замечания к попытке", "Feedback on attempt", "反馈")}{" "}
             {returned.attempt}
           </h4>
-          <Feedback w={w} a={returned} />
+          <Feedback a={returned} />
         </div>
       )}
       <h4 className="font-semibold">
-        {tr("Попытка", "Attempt", "提交次数")} {number}
-        {a?.state === "draft" ? tr(" · Черновик", " · Draft", " · 草稿") : ""}
+        {ui("Попытка", "Attempt", "提交次数")} {number}
+        {a?.state === "draft" ? ui(" · Черновик", " · Draft", " · 草稿") : ""}
       </h4>
       <div className="grid items-end gap-4 sm:grid-cols-2">
         {w.spec.fields.map((f, i) => (
@@ -1390,9 +1519,9 @@ function Editor({
                 className={control + " h-9 dark:bg-input/30 border-input"}
                 defaultValue={a?.answers[i] ?? ""}
               >
-                <option value="">Выберите</option>
-                <option value="1">Да</option>
-                <option value="0">Нет</option>
+                <option value="">{ui("Выберите", "Select", "请选择")}</option>
+                <option value="1">{ui("Да", "Yes", "是")}</option>
+                <option value="0">{ui("Нет", "No", "否")}</option>
               </select>
             ) : (
               <Input
@@ -1401,7 +1530,7 @@ function Editor({
                 name="answer"
                 required
                 maxLength={20}
-                placeholder={tr(
+                placeholder={ui(
                   "Введите значение",
                   "Enter a value",
                   "输入数值",
@@ -1413,14 +1542,14 @@ function Editor({
         ))}
       </div>
       <label className="block font-medium">
-        {tr("Метод расчёта", "Method", "计算方法")}
+        {ui("Метод расчёта", "Method", "计算方法")}
         <textarea
           className={control}
           name="method"
           rows={3}
           maxLength={4000}
           required
-          placeholder={tr(
+          placeholder={ui(
             "Опишите отбор, формулу и знаменатель",
             "Describe your selection, formula and denominator",
             "说明筛选标准、公式和分母",
@@ -1429,14 +1558,14 @@ function Editor({
         />
       </label>
       <label className="block font-medium">
-        {tr("Анализ и выводы", "Analysis and conclusions", "分析与结论")}
+        {ui("Анализ и выводы", "Analysis and conclusions", "分析与结论")}
         <textarea
           name="analysis"
           className={control}
           rows={6}
           maxLength={12000}
           required
-          placeholder={tr(
+          placeholder={ui(
             "Приведите два численных аргумента и укажите ограничение интерпретации",
             "Give two numerical arguments and explain a limitation",
             "给出两条数值依据并说明局限性",
@@ -1451,12 +1580,18 @@ function Editor({
             open={!!a?.evidence?.length}
           >
             <summary className="font-semibold cursor-pointer">
-              Источники для выводов
+              {ui(
+                "Источники для выводов",
+                "Sources for your conclusions",
+                "结论依据",
+              )}
             </summary>
             <p className="text-sm text-muted-foreground my-3">
-              Укажите до шести записей. Номер берите из столбца «Номер строки» в
-              CSV. Оставьте лишние поля пустыми. Преподаватель увидит выбранные
-              записи вашего варианта.
+              {ui(
+                "Укажите до шести записей. Номер берите из столбца «Номер строки» в CSV. Оставьте лишние поля пустыми. Преподаватель увидит выбранные записи вашего варианта.",
+                "Cite up to six records using the row number column in the CSV. Leave unused fields blank. The instructor will see those records from your variant.",
+                "可引用最多六条记录。请使用 CSV 中的行号列，未用的栏位留空。教师将看到您版本中所选的记录。",
+              )}
             </p>
             <div className="grid grid-cols-2 gap-3">
               {Array.from({ length: 6 }, (_, i) => (
@@ -1464,7 +1599,7 @@ function Editor({
                   <select
                     className="min-w-0 grow border rounded-md bg-background p-2 text-sm"
                     name="evidenceTable"
-                    aria-label={"Источник " + (i + 1)}
+                    aria-label={ui("Источник ", "Source ", "来源 ") + (i + 1)}
                     defaultValue={a?.evidence?.[i]?.table}
                   >
                     {w.spec.tables
@@ -1472,14 +1607,16 @@ function Editor({
                       .filter(isResearch)
                       .map((t) => (
                         <option value={t} key={t}>
-                          {tables[t]}
+                          {courseLabel(tables[t], locale)}
                         </option>
                       ))}
                   </select>
                   <Input
                     name="evidenceRow"
-                    aria-label={"Номер строки " + (i + 1)}
-                    placeholder="№ строки"
+                    aria-label={
+                      ui("Номер строки ", "Row number ", "行号 ") + (i + 1)
+                    }
+                    placeholder={ui("№ строки", "Row No.", "行号")}
                     type="number"
                     min={1}
                     max={100000}
@@ -1493,20 +1630,20 @@ function Editor({
         )}
       <fieldset disabled={busy} className="space-y-2 min-w-0">
         <legend className="font-medium">
-          {tr("Файлы к работе", "Report files", "报告附件")}
+          {ui("Файлы к работе", "Report files", "报告附件")}
         </legend>
         <p className="text-sm text-muted-foreground">
           PDF, DOCX, XLSX, PPTX, ODT, ODS, ODP, CSV, PNG, JPG ·{" "}
-          {tr("до 20 МБ в сумме", "20 MB total", "总计不超过 20 MB")}
+          {ui("до 20 МБ в сумме", "20 MB total", "总计不超过 20 MB")}
         </p>
         <label className="inline-flex cursor-pointer rounded-md border px-3 py-2 text-sm font-medium focus-within:ring-2">
-          {tr("Прикрепить файлы", "Attach files", "上传文件")}
+          {ui("Прикрепить файлы", "Attach files", "上传文件")}
           <input
             className="sr-only"
             type="file"
             multiple
             accept={formats}
-            aria-label={tr("Прикрепить файлы", "Attach files", "上传文件")}
+            aria-label={ui("Прикрепить файлы", "Attach files", "上传文件")}
             onChange={(e) => {
               const added = Array.from(e.currentTarget.files ?? []);
               setFiles((prev) => [...prev, ...added]);
@@ -1523,7 +1660,7 @@ function Editor({
               size="sm"
               onClick={() => setSaved(saved.filter((f) => f.id !== file.id))}
             >
-              {tr("Убрать", "Remove", "移除")}
+              {ui("Убрать", "Remove", "移除")}
             </Button>
           </div>
         ))}
@@ -1536,18 +1673,22 @@ function Editor({
               size="sm"
               onClick={() => setFiles(files.filter((_, j) => j !== i))}
             >
-              {tr("Убрать", "Remove", "移除")}
+              {ui("Убрать", "Remove", "移除")}
             </Button>
           </div>
         ))}
         {oversized && (
           <p role="alert" className="text-destructive">
-            Общий размер файлов превышает 20 МБ.
+            {ui(
+              "Общий размер файлов превышает 20 МБ.",
+              "Files exceed the 20 MB total limit.",
+              "文件总大小超过 20 MB。",
+            )}
           </p>
         )}
       </fieldset>
       <p className="text-sm text-muted-foreground">
-        {tr(
+        {ui(
           "После отправки работу можно изменить только по запросу преподавателя.",
           "Once submitted, you can revise your work if the teacher returns it.",
           "提交后，仅可在教师退回后修改。",
@@ -1561,13 +1702,13 @@ function Editor({
           variant="outline"
         >
           <Save />
-          {tr("Сохранить черновик", "Save draft", "保存草稿")}
+          {ui("Сохранить черновик", "Save draft", "保存草稿")}
         </Button>
         <Button value="submit" disabled={busy || oversized}>
           <Send />
           {number > 1
-            ? tr("Сдать повторно", "Resubmit", "重新提交")
-            : tr("Сдать работу", "Submit", "提交作业")}
+            ? ui("Сдать повторно", "Resubmit", "重新提交")
+            : ui("Сдать работу", "Submit", "提交作业")}
         </Button>
       </div>
     </form>
@@ -1584,8 +1725,10 @@ function Review({
   run: Execute;
   busy: boolean;
 }) {
+  const ui = useUiText();
+
   const a = s.history[0];
-  const tr = useWorkCopy(w);
+
   const [grade, setGrade] = useState(""),
     [comment, set] = useState("");
   const receipt = useRef<{ signature: string; id: string } | null>(null);
@@ -1605,20 +1748,26 @@ function Review({
         ...(!back && { grade: Number(grade) }),
         comment,
       },
-      back ? "Работа возвращена на доработку" : "Оценка опубликована",
+      back
+        ? ui(
+            "Работа возвращена на доработку",
+            "Returned for revision",
+            "已退回修改",
+          )
+        : ui("Оценка опубликована", "Grade published", "成绩已发布"),
     );
   }
   return (
     <div className="space-y-4 border-t pt-5">
       <label className="block max-w-xs font-medium">
-        {tr("Оценка из 10", "Grade out of 10", "评分（满分10分）")}
+        {ui("Оценка из 10", "Grade out of 10", "评分（满分10分）")}
         <select
           className={control}
           value={grade}
           onChange={(e) => setGrade(e.target.value)}
         >
           <option value="">
-            {tr("Выберите оценку", "Select grade", "选择成绩")}
+            {ui("Выберите оценку", "Select grade", "选择成绩")}
           </option>
           {Array.from({ length: 11 }, (_, k) => (
             <option key={k} value={k}>
@@ -1629,10 +1778,10 @@ function Review({
       </label>
       <textarea
         className={control}
-        aria-label={tr("Комментарий", "Feedback", "评语")}
+        aria-label={ui("Комментарий", "Feedback", "评语")}
         rows={3}
         maxLength={4000}
-        placeholder={tr(
+        placeholder={ui(
           "Комментарий студенту. Для возврата объясните, что исправить.",
           "Give feedback. Explain what to change if returning the work.",
           "请填写评语。退回时请说明修改要求。",
@@ -1643,14 +1792,14 @@ function Review({
       <div className="flex gap-3">
         <Button disabled={busy || grade === ""} onClick={() => send(false)}>
           <ClipboardCheck />
-          {tr("Выставить оценку", "Publish grade", "发布成绩")}
+          {ui("Выставить оценку", "Publish grade", "发布成绩")}
         </Button>
         <Button
           disabled={busy || !comment.trim()}
           variant="outline"
           onClick={() => send(true)}
         >
-          {tr("На доработку", "Return for revision", "退回修改")}
+          {ui("На доработку", "Return for revision", "退回修改")}
         </Button>
       </div>
     </div>
@@ -1670,6 +1819,8 @@ function Detail({
   run: Execute;
   busy: boolean;
 }) {
+  const ui = useUiText();
+
   const [result, setResult] = useState<Key>();
   const [error, fail] = useState(false);
   const { locale } = useDictionary();
@@ -1686,7 +1837,7 @@ function Detail({
   const s = card
     ? { ...student, variant: card.variant, history: card.attempts }
     : student;
-  const tr = useWorkCopy(w);
+
   const a = s.history[0];
   useEffect(() => {
     if (!teacher || student.unavailable) return;
@@ -1718,7 +1869,7 @@ function Detail({
   if (error)
     return (
       <p role="alert">
-        {tr(
+        {ui(
           "Не удалось загрузить работу. Обновите журнал.",
           "Could not load the assignment. Refresh the gradebook.",
           "无法加载作业，请刷新成绩册。",
@@ -1728,7 +1879,7 @@ function Detail({
   if (teacher && !student.unavailable && !card)
     return (
       <p role="status">
-        {tr("Загрузка работы…", "Loading assignment…", "正在加载作业…")}
+        {ui("Загрузка работы…", "Loading assignment…", "正在加载作业…")}
       </p>
     );
   const sources =
@@ -1742,18 +1893,18 @@ function Detail({
     <section className={panel}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-semibold">
-          {s.login} · {tr("Вариант №", "Variant", "版本")} {s.variant}
+          {s.login} · {ui("Вариант №", "Variant", "版本")} {s.variant}
         </h3>
         <Status s={s} w={w} />
       </div>
       <Instructions origin={w.archive?.origin} spec={w.spec} note={w.note} />
       <p className="text-sm text-muted-foreground">
-        {w.name} · {tr("Срок сдачи", "Due", "截止日期")} {date(w.due_at)}{" "}
-        {tr("МСК", "MSK", "莫斯科时间")}
+        {w.name} · {ui("Срок сдачи", "Due", "截止日期")}{" "}
+        {date(w.due_at, locale)} {ui("МСК", "MSK", "莫斯科时间")}
       </p>
       {!w.archive && (
         <p className="text-sm text-muted-foreground">
-          {tr(
+          {ui(
             "Прежний формат. Исходные данные могли измениться.",
             "Legacy assignment. Source data may have changed.",
             "旧版作业，原始数据可能已更改。",
@@ -1762,7 +1913,7 @@ function Detail({
       )}
       {s.unavailable ? (
         <p role="status">
-          {tr(
+          {ui(
             "Данные работы временно недоступны. Долг не начисляется.",
             "Assignment data temporarily unavailable. No debt is counted.",
             "作业数据暂不可用，暂不计入欠交。",
@@ -1801,7 +1952,10 @@ function Detail({
               download
             >
               <Download />
-              {w.spec.intro ? "Реестр варианта" : "Данные задания"} · CSV
+              {w.spec.intro
+                ? ui("Реестр варианта", "Variant register", "本版本名册")
+                : ui("Данные задания", "Assignment data", "作业数据")}{" "}
+              · CSV
             </a>
           </Button>
         )}
@@ -1814,7 +1968,7 @@ function Detail({
                 download
               >
                 <Download />
-                {tables[t]} · CSV
+                {courseLabel(tables[t], locale)} · CSV
               </a>
             </Button>
           ))}
@@ -1825,7 +1979,7 @@ function Detail({
           <Button asChild variant="outline" size="sm">
             <Link target="_blank" href={"/" + locale + "/politics?tab=persons"}>
               <BookOpen />
-              {tr("Мой Катариум", "My Catarium", "我的卡塔里乌姆")}
+              {ui("Мой Катариум", "My Catarium", "我的卡塔里乌姆")}
             </Link>
           </Button>
           {w.spec.tables?.filter(isSourceTable).map((t) => (
@@ -1835,7 +1989,7 @@ function Detail({
                 download
               >
                 <Download />
-                {tables[t]} · CSV
+                {courseLabel(tables[t], locale)} · CSV
               </a>
             </Button>
           ))}
@@ -1843,7 +1997,11 @@ function Detail({
             <Button asChild size="sm">
               <a href={"/api/homework/export?work=" + w.id} download>
                 <Download />
-                Данные задания · CSV
+                {ui(
+                  "Данные задания · CSV",
+                  "Assignment data · CSV",
+                  "作业数据 · CSV",
+                )}
               </a>
             </Button>
           )}
@@ -1851,11 +2009,18 @@ function Detail({
             ((!w.spec.source && !w.spec.intro) ||
               (w.spec.controls &&
                 !w.spec.tables?.includes("people") &&
-                w.spec.source !== "Политики")) && (
+                w.spec.source !==
+                  ui("Политики", "Politicians", "政治人物"))) && (
               <Button asChild variant="outline" size="sm">
                 <a href="/api/homework/export" download>
                   <Download />
-                  {w.spec.source ? "Политики для контроля" : "Данные для Excel"}
+                  {w.spec.source
+                    ? ui(
+                        "Политики для контроля",
+                        "Politicians for cross-checks",
+                        "核对用政治人物",
+                      )
+                    : ui("Данные для Excel", "Data for Excel", "Excel 数据")}
                 </a>
               </Button>
             )}
@@ -1871,8 +2036,12 @@ function Detail({
       {!editable && !a?.submitted_at && (
         <p className="text-muted-foreground">
           {teacher
-            ? "Работа ещё не сдана."
-            : "Для сдачи нужен активный вариант этого семестра."}
+            ? ui("Работа ещё не сдана.", "Not submitted yet.", "尚未提交。")
+            : ui(
+                "Для сдачи нужен активный вариант этого семестра.",
+                "An active variant for this semester is required to submit.",
+                "需使用本学期的有效版本才能提交。",
+              )}
         </p>
       )}
       {teacher && result && a?.state === "submitted" && (
@@ -1885,7 +2054,7 @@ function Detail({
         (w.spec.submissionMode === "single_pdf" || !a?.submitted_at) && (
           <details>
             <summary className="cursor-pointer font-medium">
-              {tr(
+              {ui(
                 "Контрольные значения варианта",
                 "Variant reference values",
                 "版本参考值",
@@ -1899,7 +2068,7 @@ function Detail({
         .map((old) => (
           <details key={old.attempt} className="border-t pt-4">
             <summary className="cursor-pointer mb-3">
-              {tr("Попытка", "Attempt", "提交次数")} {old.attempt} ·{" "}
+              {ui("Попытка", "Attempt", "提交次数")} {old.attempt} ·{" "}
               {locale === "ru"
                 ? names[old.state]
                 : statusText(old.state, locale)}
@@ -1919,6 +2088,8 @@ async function load(): Promise<Info> {
   return r.json();
 }
 export default function Homework() {
+  const ui = useUiText();
+
   const { locale } = useDictionary();
   const [info, setInfo] = useState<Info>(),
     [error, fail] = useState(""),
@@ -1990,7 +2161,11 @@ export default function Homework() {
       } catch {
         if (live)
           fail(
-            "Не удалось обновить кабинет. Показаны последние загруженные данные.",
+            ui(
+              "Не удалось обновить кабинет. Показаны последние загруженные данные.",
+              "Could not refresh. Showing the last available data.",
+              "刷新失败。当前显示上次加载的数据。",
+            ),
           );
       } finally {
         refreshing = false;
@@ -2003,7 +2178,7 @@ export default function Homework() {
       window.clearInterval(timer);
       window.removeEventListener("focus", refresh);
     };
-  }, [dashboard]);
+  }, [dashboard, ui]);
   const [unsent, keepUnsent] = useState("");
   const [needsRefresh, requireRefresh] = useState(false);
   async function run(data: object, message: string, files?: File[]) {
@@ -2133,40 +2308,50 @@ export default function Homework() {
         (st.login.toLowerCase().includes(search.trim().toLowerCase()) ||
           String(st.variant) === search.trim()),
     ) ?? [];
-  if (!info) return <p>{error || "Загрузка заданий…"}</p>;
+  if (!info)
+    return (
+      <p>
+        {error ||
+          ui("Загрузка заданий…", "Loading assignments…", "正在加载作业…")}
+      </p>
+    );
   const teacher = info.teacher;
   return (
     <div className="mx-auto max-w-6xl space-y-5 pb-12">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           {teacher && (
-            <p className="text-sm text-muted-foreground">Преподаватель</p>
+            <p className="text-sm text-muted-foreground">
+              {ui("Преподаватель", "Instructor", "教师")}
+            </p>
           )}
           <h1 className="text-3xl font-bold">
             {teacher
               ? publishing
                 ? publishMode === "new"
-                  ? "Создать задание"
+                  ? ui("Создать задание", "Create assignment", "创建作业")
                   : publishMode === "copy"
-                    ? "Редактировать задание"
-                    : "Выдать задание"
-                : "Журнал заданий"
+                    ? ui("Редактировать задание", "Edit assignment", "编辑作业")
+                    : ui("Выдать задание", "Assign work", "布置作业")
+                : ui("Журнал заданий", "Assignment log", "作业记录")
               : work
-                ? "Мои задания"
-                : "Личный кабинет"}
+                ? ui("Мои задания", "My assignments", "我的作业")
+                : ui("Личный кабинет", "My dashboard", "个人中心")}
           </h1>
         </div>
         <div className="flex flex-wrap gap-2">
           {teacher && !work && !publishing && (
             <Button asChild variant="outline">
-              <Link href={"/" + locale + "/homework/plan"}>Учебный план</Link>
+              <Link href={"/" + locale + "/homework/plan"}>
+                {ui("Учебный план", "Course plan", "教学计划")}
+              </Link>
             </Button>
           )}
           {teacher && !work && !publishing && (
             <Button asChild variant="outline">
               <Link href={"/" + locale + "/homework/grades"}>
                 <Table2 />
-                Успеваемость
+                {ui("Успеваемость", "Gradebook", "成绩册")}
               </Link>
             </Button>
           )}
@@ -2175,7 +2360,8 @@ export default function Homework() {
               <Link
                 href={"/" + locale + "/homework/grades?group=" + returnGroup}
               >
-                <ArrowLeft />К успеваемости
+                <ArrowLeft />
+                {ui("К успеваемости", "Back to gradebook", "返回成绩册")}
               </Link>
             </Button>
           ) : work || publishing ? (
@@ -2185,14 +2371,18 @@ export default function Homework() {
               onClick={() => go(teacher && person ? work : "")}
             >
               <ArrowLeft />
-              {!teacher ? "В кабинет" : person ? "К группе" : "К списку"}
+              {!teacher
+                ? ui("В кабинет", "My dashboard", "个人中心")
+                : person
+                  ? ui("К группе", "Back to group", "返回小组")
+                  : ui("К списку", "Back to list", "返回列表")}
             </Button>
           ) : (
             <>
               {teacher && (
                 <Button variant="outline" onClick={() => location.reload()}>
                   <RefreshCw />
-                  Обновить
+                  {ui("Обновить", "Refresh", "刷新")}
                 </Button>
               )}
               {teacher && info.groups.length > 0 && (
@@ -2205,7 +2395,7 @@ export default function Homework() {
                   }}
                 >
                   <Plus />
-                  Конструктор
+                  {ui("Конструктор", "Assignment builder", "作业编辑器")}
                 </Button>
               )}
               {teacher && info.groups.length > 0 && (
@@ -2216,7 +2406,7 @@ export default function Homework() {
                   }}
                 >
                   <Plus />
-                  Выдать задание
+                  {ui("Выдать задание", "Assign work", "布置作业")}
                 </Button>
               )}
             </>
@@ -2281,44 +2471,69 @@ export default function Homework() {
             note={w.note}
           />
           <p className="text-sm text-muted-foreground">
-            {w.name} · {w.term} · Срок сдачи {date(w.due_at)} МСК
+            {w.name} · {w.term} {ui("· Срок сдачи", "· Due", "· 截止")}{" "}
+            {date(w.due_at, locale)} {ui("МСК", "MSK", "莫斯科时间")}
           </p>
           <h3 className="text-xl font-semibold">
-            Группа · {visible.length} из {w.students.length}
+            {ui("Группа ·", "Group ·", "小组 ·")} {visible.length}{" "}
+            {ui("из", "of", "/")} {w.students.length}
           </h3>
           {!w.students.length && (
             <p>
-              В группе пока нет студентов. Задание появится у них при
-              зачислении.
+              {ui(
+                "В группе пока нет студентов. Задание появится у них при зачислении.",
+                "This group has no students yet. They will see this assignment when they join.",
+                "该小组暂无学生。加入后即可看到此作业。",
+              )}
             </p>
           )}
           {w.students.length > 0 && (
             <div className="flex gap-3">
               <Input
                 type="search"
-                aria-label="Поиск студента"
-                placeholder="Логин или номер варианта"
+                aria-label={ui("Поиск студента", "Find a student", "查找学生")}
+                placeholder={ui(
+                  "Логин или номер варианта",
+                  "Username or variant number",
+                  "用户名或版本号",
+                )}
                 value={search}
                 onChange={(e) => searchFor(e.target.value)}
               />
               <select
                 className="bg-background rounded-md border px-3 text-sm"
-                aria-label="Статус работы"
+                aria-label={ui(
+                  "Статус работы",
+                  "Submission status",
+                  "作业状态",
+                )}
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
               >
-                <option value="">Все статусы</option>
-                <option value="empty">Не сдано</option>
+                <option value="">
+                  {ui("Все статусы", "All statuses", "全部状态")}
+                </option>
+                <option value="empty">
+                  {ui("Не сдано", "Not submitted", "未提交")}
+                </option>
                 {Object.entries(names).map(([k, v]) => (
                   <option key={k} value={k}>
-                    {v}
+                    {locale === "ru"
+                      ? v
+                      : statusText(k as keyof typeof names, locale)}
                   </option>
                 ))}
               </select>
             </div>
           )}
           {!!w.students.length && !visible.length && (
-            <p>Нет работ по выбранным условиям</p>
+            <p>
+              {ui(
+                "Нет работ по выбранным условиям",
+                "No matching submissions",
+                "无匹配的作业",
+              )}
+            </p>
           )}
           {visible.map((st) => (
             <button
@@ -2327,12 +2542,14 @@ export default function Homework() {
               className="grid w-full items-center grid-cols-[1fr_1fr_1fr_auto] text-left gap-3 rounded-xl border p-4 hover:bg-muted"
             >
               <strong className="break-all">{st.login}</strong>
-              <span className="text-sm">Вариант № {st.variant}</span>
+              <span className="text-sm">
+                {ui("Вариант №", "Variant", "版本")} {st.variant}
+              </span>
               <Status s={st} w={w} />
               <span className="text-sm">
                 {st.history[0]?.state === "submitted"
-                  ? "Проверить →"
-                  : "Открыть →"}
+                  ? ui("Проверить →", "Review →", "批改 →")
+                  : ui("Открыть →", "Open →", "打开 →")}
               </span>
             </button>
           ))}
@@ -2363,15 +2580,29 @@ export default function Homework() {
           {!info.works.length && (
             <div className={panel}>
               <h2 className="text-xl font-semibold">
-                Пока нет выданных заданий
+                {ui(
+                  "Пока нет выданных заданий",
+                  "No assignments yet",
+                  "尚未布置作业",
+                )}
               </h2>
               <p className="text-muted-foreground">
                 {info.groups.length
-                  ? "Выберите шаблон в банке заданий и назначьте срок сдачи."
-                  : "Создайте учебную группу, чтобы выдать первую работу."}
+                  ? ui(
+                      "Выберите шаблон в банке заданий и назначьте срок сдачи.",
+                      "Choose a template from the assignment bank and set a due date.",
+                      "请从题库选择模板并设置截止日期。",
+                    )
+                  : ui(
+                      "Создайте учебную группу, чтобы выдать первую работу.",
+                      "Create a group to assign the first exercise.",
+                      "请先创建小组再布置第一份作业。",
+                    )}
               </p>
               <Button variant="outline" asChild>
-                <Link href={"/" + locale + "/study"}>Учебные группы</Link>
+                <Link href={"/" + locale + "/study"}>
+                  {ui("Учебные группы", "Study groups", "教学小组")}
+                </Link>
               </Button>
             </div>
           )}
@@ -2387,10 +2618,13 @@ export default function Homework() {
                 </p>
                 <h2 className="font-semibold text-lg">
                   {item.spec.title}
-                  {item.optional ? " · Дополнительное" : ""}
+                  {item.optional
+                    ? ui(" · Дополнительное", " · Optional", " · 选交")
+                    : ""}
                 </h2>
                 <p className="text-sm text-muted-foreground">
-                  До {date(item.due_at)} МСК
+                  {ui("До", "Due", "截止")} {date(item.due_at, locale)}{" "}
+                  {ui("МСК", "MSK", "莫斯科时间")}
                 </p>
               </div>
               <div className="text-sm text-right">
@@ -2400,7 +2634,7 @@ export default function Homework() {
                       (st) => st.history[0]?.state === "submitted",
                     ).length
                   }{" "}
-                  на проверке
+                  {ui("на проверке", "awaiting review", "待批改")}
                 </strong>
                 <p className="text-muted-foreground">
                   {
@@ -2408,7 +2642,8 @@ export default function Homework() {
                       (st) => st.history[0]?.state === "graded",
                     ).length
                   }{" "}
-                  из {item.students.length} проверено
+                  {ui("из", "of", "/")} {item.students.length}{" "}
+                  {ui("проверено", "reviewed", "已批改")}
                 </p>
               </div>
             </button>

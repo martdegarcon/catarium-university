@@ -1,4 +1,6 @@
 "use client";
+import { useUiText } from "@/hooks/use-ui-text";
+
 import { useTextFilter } from "@/hooks/use-list-filters";
 
 import { useMemo, useEffect } from "react";
@@ -14,11 +16,9 @@ type CompanyFiltersProps = {
   dictionary: Dictionary;
 };
 
-export function CompanyFilters({
-  companies,
-  onFiltered,
-  dictionary,
-}: CompanyFiltersProps) {
+export function CompanyFilters({ companies, onFiltered }: CompanyFiltersProps) {
+  const ui = useUiText();
+
   const [searchQuery, setSearchQuery] = useTextFilter("q");
   const [sortOrder, setSortOrder] = useTextFilter("sort");
 
@@ -77,7 +77,11 @@ export function CompanyFilters({
       <div className="relative">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground z-10" />
         <Input
-          placeholder="Поиск по названию компании..."
+          placeholder={ui(
+            "Поиск по названию компании...",
+            "Search by company name…",
+            "按公司名称搜索…",
+          )}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="pl-10 pr-10 border-border/50 bg-muted/40 backdrop-blur-xl"
@@ -96,7 +100,11 @@ export function CompanyFilters({
       <div className="flex items-center gap-2">
         <ArrowUpDown className="h-4 w-4 text-muted-foreground" />
         <span className="text-sm font-medium">
-          Сортировка по средней зарплате:
+          {ui(
+            "Сортировка по средней зарплате:",
+            "Sort by average pay",
+            "按平均薪资排序",
+          )}
         </span>
         <div className="flex gap-2">
           <Button
@@ -106,7 +114,7 @@ export function CompanyFilters({
               setSortOrder(sortOrder === "lowest" ? null : "lowest")
             }
           >
-            От самой низкой
+            {ui("От самой низкой", "Lowest first", "从低到高")}
           </Button>
           <Button
             variant={sortOrder === "highest" ? "default" : "outline"}
@@ -115,7 +123,7 @@ export function CompanyFilters({
               setSortOrder(sortOrder === "highest" ? null : "highest")
             }
           >
-            От самой высокой
+            {ui("От самой высокой", "Highest first", "从高到低")}
           </Button>
         </div>
       </div>
@@ -124,7 +132,7 @@ export function CompanyFilters({
       {hasActiveFilters && (
         <Button variant="outline" onClick={clearFilters} size="sm">
           <X className="mr-2 h-4 w-4" />
-          Очистить фильтры
+          {ui("Очистить фильтры", "Clear filters", "清除筛选")}
         </Button>
       )}
     </div>

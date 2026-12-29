@@ -18,7 +18,12 @@ try {
     const people = variantPeople(country, changes);
     bank.forEach((t, index) => {
       const expected = t.compute(people);
-      assert.equal(expected.length, 12);
+      assert.equal(
+        t.spec.fields.length,
+        t.spec.id === "property-v2" ? 10 : 12,
+        t.spec.id,
+      );
+      assert.equal(expected.length, t.spec.fields.length, t.spec.id);
       assert(expected.every(Number.isFinite));
       results[index].add(JSON.stringify(expected));
     });

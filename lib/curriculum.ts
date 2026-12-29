@@ -46,6 +46,7 @@ export function checkPlan(
   bank: Template[],
   steps: Entry[],
   taken: string[],
+  locale = "ru",
 ) {
   const keys = new Set<string>(),
     slots = new Set(taken);
@@ -65,7 +66,9 @@ export function checkPlan(
       if (!template) errors.push("Задание недоступно");
       if (template) {
         if (issue)
-          errors.push(...eligibility(template, s.day, group.version, origin));
+          errors.push(
+            ...eligibility(template, s.day, group.version, origin, locale),
+          );
         if (template.pendingRelease) errors.push(releaseGate);
       }
       if (!s.due) errors.push("Выберите срок сдачи");

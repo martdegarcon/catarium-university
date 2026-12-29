@@ -1,4 +1,6 @@
 "use client";
+import { useUiText } from "@/hooks/use-ui-text";
+
 import { useListSuffix, usePageNumber } from "@/hooks/use-list-filters";
 
 import { useState, useCallback } from "react";
@@ -22,6 +24,8 @@ type VacanciesTabProps = {
 const VACANCIES_PER_PAGE = 10;
 
 export function VacanciesTab({ locale, dictionary }: VacanciesTabProps) {
+  const ui = useUiText();
+
   const { vacancies, isLoading, error, archive } = useVacancies(locale);
   const [selectedVacancyId, setSelectedVacancyId] = useState<string | null>(
     null,
@@ -92,19 +96,20 @@ export function VacanciesTab({ locale, dictionary }: VacanciesTabProps) {
         <div className="lg:col-span-2 space-y-4">
           {filteredVacancies.length === 0 ? (
             <div className="rounded-lg border p-6 text-center text-sm text-muted-foreground">
-              Вакансии не найдены
+              {ui("Вакансии не найдены", "No vacancies found", "未找到职位")}
             </div>
           ) : (
             <>
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-muted-foreground">
-                  Найдено вакансий:{" "}
+                  {ui("Найдено вакансий:", "Vacancies found", "找到的职位")}{" "}
                   <span className="font-bold text-foreground">
                     {filteredVacancies.length}
                   </span>
                   {filteredVacancies.length !== vacancies.length && (
                     <span className="ml-2 text-muted-foreground">
-                      (из {vacancies.length} всего)
+                      {ui("(из", "(out of", "（共")} {vacancies.length}{" "}
+                      {ui("всего)", "total)", "个）")}
                     </span>
                   )}
                 </p>
@@ -137,7 +142,7 @@ export function VacanciesTab({ locale, dictionary }: VacanciesTabProps) {
                     onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                     disabled={currentPage === 1}
                   >
-                    Назад
+                    {ui("Назад", "Previous", "上一页")}
                   </Button>
 
                   <div className="flex items-center gap-1">
@@ -180,7 +185,7 @@ export function VacanciesTab({ locale, dictionary }: VacanciesTabProps) {
                     }
                     disabled={currentPage === totalPages}
                   >
-                    Вперед
+                    {ui("Вперед", "Next", "下一页")}
                   </Button>
                 </div>
               )}
