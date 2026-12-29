@@ -58,6 +58,7 @@ export function PoliticianDetailScreen({
   dictionary,
   politicianId,
 }: PoliticianDetailScreenProps) {
+  const t = (ru: string, en: string, zh: string) => ({ ru, en, zh })[locale];
   const teacher = useSession().data?.user.role === "teacher";
   const suffix = useListSuffix();
   const origin = useSearchParams().get("ministry");
@@ -161,7 +162,7 @@ export function PoliticianDetailScreen({
           <div className="grid grid-cols-2 gap-6">
             <div className="rounded-2xl border border-border/50 bg-muted/50 backdrop-blur-xl p-6 space-y-4">
               <h2 className="text-2xl font-semibold mb-4">
-                Основная информация
+                {t("Основная информация", "Personal details", "基本信息")}
               </h2>
 
               <div className="grid grid-cols-2 gap-4">
@@ -253,8 +254,13 @@ export function PoliticianDetailScreen({
                 <div className="space-y-3">
                   {politician.degree_field && (
                     <p>
-                      Учёная степень · {politician.degree_field.toLowerCase()}{" "}
-                      науки
+                      {t(
+                        "Учёная степень · " +
+                          politician.degree_field.toLowerCase() +
+                          " науки",
+                        "Academic degree · " + politician.degree_field,
+                        "学位领域 · " + politician.degree_field,
+                      )}
                     </p>
                   )}
                   {politician.education.map((edu) => (
@@ -281,7 +287,9 @@ export function PoliticianDetailScreen({
                             edu.university.name
                           )}
                           {edu.university.is_foreign && (
-                            <span className="ml-2 text-xs">(зарубежное)</span>
+                            <span className="ml-2 text-xs">
+                              {t("(зарубежное)", "(abroad)", "（境外）")}
+                            </span>
                           )}
                         </p>
                       )}
@@ -293,10 +301,16 @@ export function PoliticianDetailScreen({
 
             {politician.property_types && (
               <section className="rounded-2xl border border-border/50 bg-muted/50 p-6 space-y-3">
-                <h2 className="text-2xl font-semibold">Имущество</h2>
+                <h2 className="text-2xl font-semibold">
+                  {t("Имущество", "Property", "财产")}
+                </h2>
                 <p>
                   {politician.property_types.join(", ") ||
-                    "Нет зарегистрированного имущества"}
+                    t(
+                      "Нет зарегистрированного имущества",
+                      "No registered property",
+                      "无登记财产",
+                    )}
                 </p>
               </section>
             )}
@@ -334,7 +348,7 @@ export function PoliticianDetailScreen({
                         <p className="text-xs text-muted-foreground mt-1">
                           {member.is_active
                             ? dictionary.pages.politics.labels.isActive
-                            : "Неактивен"}
+                            : t("Неактивен", "Inactive", "非在任")}
                         </p>
                       )}
                     </div>

@@ -1,4 +1,5 @@
 "use client";
+import { registryLabel } from "@/lib/registry-label";
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -92,7 +93,7 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
   );
   useEffect(() => {
     let live = true;
-    fetch(api, { cache: "no-store" })
+    fetch(api + "?locale=" + locale, { cache: "no-store" })
       .then(async (r) => {
         if (!r.ok) throw Error();
         const data = await r.json();
@@ -104,7 +105,7 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
     return () => {
       live = false;
     };
-  }, [failure]);
+  }, [failure, locale]);
   const reset = () => {
     preview(undefined);
     go(0);
@@ -137,10 +138,13 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
       body.set("action", apply ? "apply" : "preview");
       if (apply) body.set("digest", report!.digest);
       for (const image of images) body.append("images", image);
-      const r = await fetch(api + "?section=" + selected, {
-        method: "POST",
-        body,
-      });
+      const r = await fetch(
+        api + "?section=" + selected + "&locale=" + locale,
+        {
+          method: "POST",
+          body,
+        },
+      );
       const result = await r.json();
       if (!r.ok) {
         preview(undefined);
@@ -163,9 +167,9 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
         );
         onChange();
         if (adding) {
-          const summary = await fetch(api, { cache: "no-store" }).catch(
-            () => null,
-          );
+          const summary = await fetch(api + "?locale=" + locale, {
+            cache: "no-store",
+          }).catch(() => null);
           if (summary?.ok) {
             const latest = await summary.json();
             setData(latest);
@@ -206,7 +210,13 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
     "所有当前栏目",
   );
   const visible = items.filter((i) =>
-    (i.title + " " + i.group + " " + i.name)
+    (
+      registryLabel(i.title, locale) +
+      " " +
+      registryLabel(i.group, locale) +
+      " " +
+      i.name
+    )
       .toLowerCase()
       .includes(search.trim().toLowerCase()),
   );
@@ -260,12 +270,12 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
                 {all} · {live.length}
               </option>
               {[...new Set(items.map((i) => i.group))].map((g) => (
-                <optgroup label={g} key={g}>
+                <optgroup label={registryLabel(g, locale)} key={g}>
                   {items
                     .filter((i) => i.group === g)
                     .map((i) => (
                       <option key={i.name} value={i.name}>
-                        {i.title} · {i.count}
+                        {registryLabel(i.title, locale)} · {i.count}
                       </option>
                     ))}
                 </optgroup>
@@ -430,7 +440,9 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
               className={link + " bg-primary text-primary-foreground"}
               href={
                 api +
-                "?format=xlsx&section=" +
+                "?locale=" +
+                locale +
+                "&format=xlsx&section=" +
                 selected +
                 (adding ? "&mode=add" : "")
               }
@@ -451,7 +463,7 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
               !items.some((i) => i.needsMigration) && (
                 <a
                   className={link + " border"}
-                  href={api + "?format=templates"}
+                  href={api + "?format=templates&locale=" + locale}
                   download
                 >
                   <Archive size={17} />
@@ -476,7 +488,7 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
           {data.installed && !active && (
             <div className="text-sm">
               <a
-                href={api + "?format=bundle"}
+                href={api + "?format=bundle&locale=" + locale}
                 className="inline-flex items-center gap-2 underline underline-offset-4"
                 download
               >
@@ -530,7 +542,7 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
           {active && (
             <div className="rounded-lg bg-muted p-3 text-sm space-y-1">
               <p className="font-medium">
-                {active.title} · {active.name}
+                {registryLabel(active.title, locale)} · {active.name}
               </p>
               {adding
                 ? t(
@@ -636,7 +648,9 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
             <a
               className="ml-2 underline underline-offset-4"
               download
-              href={api + "?format=xlsx&section=" + selected}
+              href={
+                api + "?locale=" + locale + "&format=xlsx&section=" + selected
+              }
             >
               {t(
                 "Скачать раздел с новыми записями",
@@ -785,7 +799,9 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
         )}
         {[...new Set(visible.map((i) => i.group))].map((g) => (
           <div key={g} className="rounded-lg border overflow-hidden">
-            <h4 className="bg-muted px-4 py-2 text-sm font-medium">{g}</h4>
+            <h4 className="bg-muted px-4 py-2 text-sm font-medium">
+              {registryLabel(g, locale)}
+            </h4>
             {visible
               .filter((i) => i.group === g)
               .map((i) => (
@@ -798,7 +814,7 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
                   aria-pressed={i.name === selected}
                 >
                   <span className="flex-1">
-                    {i.title}
+                    {registryLabel(i.title, locale)}
                     <span className="block text-xs text-muted-foreground">
                       {i.name}
                     </span>

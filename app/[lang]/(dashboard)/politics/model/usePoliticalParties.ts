@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedRegistry } from "@/lib/registry-label";
+import { useDictionary } from "@/hooks/use-dictionary";
 import { useQuery } from "@tanstack/react-query";
 import type { PoliticalParty, PoliticalPartyMember } from "./types";
 
@@ -29,7 +31,9 @@ async function fetchParty(id: string): Promise<PartyResponse> {
 }
 
 export function usePoliticalParties() {
+  const { locale } = useDictionary();
   const query = useQuery<PartiesResponse, Error>({
+    select: (data) => localizedRegistry(data, locale),
     queryKey: ["politics", "parties"],
     queryFn: fetchParties,
     staleTime: 5 * 60 * 1000, // 5 минут
@@ -44,7 +48,9 @@ export function usePoliticalParties() {
 }
 
 export function usePoliticalParty(id: string | null) {
+  const { locale } = useDictionary();
   const query = useQuery<PartyResponse, Error>({
+    select: (data) => localizedRegistry(data, locale),
     queryKey: ["politics", "party", id],
     queryFn: () => fetchParty(id!),
     enabled: !!id,
@@ -59,4 +65,3 @@ export function usePoliticalParty(id: string | null) {
     error: query.error,
   };
 }
-

@@ -1,3 +1,4 @@
+import { registryLabel } from "@/lib/registry-label";
 import type { Spec } from "./tasks";
 
 // Translate only the built-in, immutable exercise IDs. Keep ordering, precision,
@@ -185,7 +186,7 @@ export function exerciseText<
   if (!Object.hasOwn(exercises, key)) return spec;
   const i = lang === "en" ? 0 : 1;
   const [title, prompt] = exercises[key];
-  // Registry names stay identical to the student's source records.
+  const party = registryLabel(spec.party ?? "", lang);
   function label(text: string) {
     return (
       parts[text]?.[i] ??
@@ -194,15 +195,18 @@ export function exerciseText<
         .map((part) => {
           const percent = part.endsWith(", %");
           const root = percent ? part.slice(0, -3) : part;
-          return (parts[root]?.[i] ?? root) + (percent ? ", %" : "");
+          return (
+            (parts[root]?.[i] ?? registryLabel(root, lang)) +
+            (percent ? ", %" : "")
+          );
         })
         .join(" · ")
     );
   }
   return {
     ...spec,
-    title: title[i] + (spec.party ? " · " + spec.party : ""),
-    prompt: prompt[i].replace("{party}", spec.party ?? ""),
+    title: title[i] + (spec.party ? " · " + party : ""),
+    prompt: prompt[i].replace("{party}", party),
     fields: spec.fields.map((f) => ({ ...f, label: label(f.label) })),
   };
 }

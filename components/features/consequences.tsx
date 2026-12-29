@@ -1,4 +1,5 @@
 "use client";
+import { localizedRegistry } from "@/lib/registry-label";
 import { CourseDate } from "@/components/features/course-date";
 import { useSession } from "next-auth/react";
 import { RecordCard } from "./journal";
@@ -102,6 +103,7 @@ function Details({ locale, scope, id }: Props) {
     day: number;
   }>({
     queryKey: ["consequences", scope, id, locale],
+    select: (data) => localizedRegistry(data, locale),
     queryFn: async () => {
       const r = await fetch(
         "/api/consequences?" +

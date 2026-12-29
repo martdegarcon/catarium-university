@@ -1,3 +1,4 @@
+import { registryLabel } from "@/lib/registry-label";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { notFound } from "next/navigation";
@@ -29,7 +30,7 @@ export default async function Universities({
   for (const p of country.people)
     for (const e of p.education)
       if (e.university_uuid && e.university?.is_foreign === false)
-        names.set(e.university_uuid, e.university.name);
+        names.set(e.university_uuid, registryLabel(e.university.name, lang));
   const title = t("Университеты", "Universities", "高校");
   const root = "/" + lang + "/universities";
   if (!id.length)
@@ -38,7 +39,7 @@ export default async function Universities({
         <h1 className="text-3xl font-bold">{title}</h1>
         <div className="grid grid-cols-2 gap-3">
           {[...names]
-            .sort((a, b) => a[1].localeCompare(b[1], "ru"))
+            .sort((a, b) => a[1].localeCompare(b[1], lang))
             .map(([key, name]) => (
               <Link
                 className="flex items-center rounded-xl border bg-card p-5 font-medium hover:bg-muted"
@@ -55,7 +56,12 @@ export default async function Universities({
   if (!name) notFound();
   const people = country.people
     .filter((p) => p.education.some((e) => e.university_uuid === id[0]))
-    .sort((a, b) => a.name.localeCompare(b.name, "ru"));
+    .sort((a, b) =>
+      registryLabel(a.name, lang).localeCompare(
+        registryLabel(b.name, lang),
+        lang,
+      ),
+    );
   return (
     <section className="space-y-6">
       <Link className="text-sm underline" href={root}>
@@ -76,7 +82,7 @@ export default async function Universities({
             className="rounded-xl border bg-card p-4 hover:bg-muted"
             href={"/" + lang + "/politics/persons/" + p.uuid}
           >
-            {p.name}
+            {registryLabel(p.name, lang)}
           </Link>
         ))}
       </div>

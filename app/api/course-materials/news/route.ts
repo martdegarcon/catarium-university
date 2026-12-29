@@ -46,14 +46,17 @@ export async function GET(req: Request) {
     !(await teacherNews(user.id, group!))
   )
     return fail("denied", 403);
-  return new Response(await exampleNews(), {
-    headers: {
-      ...headers,
-      "Content-Type":
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "Content-Disposition": 'attachment; filename="news.xlsx"',
+  return new Response(
+    await exampleNews(new URL(req.url).searchParams.get("locale") ?? "ru"),
+    {
+      headers: {
+        ...headers,
+        "Content-Type":
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "Content-Disposition": 'attachment; filename="news.xlsx"',
+      },
     },
-  });
+  );
 }
 export async function POST(req: Request) {
   const user = (await getServerSession(authOptions))?.user;

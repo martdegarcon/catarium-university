@@ -12,12 +12,12 @@ export default async function Page({
   params,
   searchParams,
 }: {
-  params: Promise<{ group: string }>;
+  params: Promise<{ group: string; lang: string }>;
   searchParams: Promise<Record<string, string>>;
 }) {
   const user = (await getServerSession(authOptions))?.user;
   if (user?.role !== "teacher") notFound();
-  const { group } = await params;
+  const { group, lang } = await params;
   if (!z.uuid().safeParse(group).success) notFound();
   const query = await searchParams;
   if (!query.section && !query.from_day && !query.to_day) {
@@ -42,7 +42,7 @@ export default async function Page({
   const politicians =
     scope.data.section === "References"
       ? initial.rows.References.filter((r) => r.type === "politician").map(
-          (r) => ({ id: r.id, name: r.label_ru }),
+          (r) => ({ id: r.id, name: r["label_" + lang] || r.label_ru }),
         )
       : [];
   // Only the single-row editor needs data. The variable picker uses roles and facts.

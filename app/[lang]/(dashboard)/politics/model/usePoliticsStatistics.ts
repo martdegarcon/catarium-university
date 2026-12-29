@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedRegistry } from "@/lib/registry-label";
+import { useDictionary } from "@/hooks/use-dictionary";
 import { useQuery } from "@tanstack/react-query";
 
 type PartyCount = {
@@ -41,7 +43,9 @@ async function fetchStatistics(): Promise<StatisticsResponse> {
 }
 
 export function usePoliticsStatistics() {
+  const { locale } = useDictionary();
   const query = useQuery<StatisticsResponse, Error>({
+    select: (data) => localizedRegistry(data, locale),
     queryKey: ["politics", "statistics"],
     queryFn: fetchStatistics,
     staleTime: 5 * 60 * 1000, // 5 минут
@@ -54,4 +58,3 @@ export function usePoliticsStatistics() {
     error: query.error,
   };
 }
-

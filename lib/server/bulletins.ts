@@ -1,3 +1,4 @@
+import { registryLabel } from "@/lib/registry-label";
 import {
   crises,
   crisisAt,
@@ -164,20 +165,20 @@ export function renderBulletins(
     );
     if (response?.speaker) {
       lines.push(
-        response.speaker.name +
+        registryLabel(response.speaker.name, lang) +
           " · " +
-          response.party +
+          registryLabel(response.party, lang) +
           " — " +
           response.statement,
       );
       links.push({
         path: "politics/persons/" + response.speaker.uuid,
-        label: response.speaker.name,
+        label: registryLabel(response.speaker.name, lang),
       });
       if (response.partyId)
         links.push({
           path: "politics/parties/" + response.partyId,
-          label: response.party,
+          label: registryLabel(response.party, lang),
         });
       const record = records.find((r) => r.closing?.reply.day === day);
       if (record?.closing)

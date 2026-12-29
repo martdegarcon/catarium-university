@@ -133,7 +133,13 @@ export function instructions(s: Source) {
   return lines;
 }
 
-export async function lookups(c: PoolClient, s: Source, loaded?: Settings) {
+export async function lookups(
+  c: PoolClient,
+  s: Source,
+  loaded?: Settings,
+  language = "ru",
+) {
+  const lang = language === "zh" ? "zh" : language === "en" ? "en" : "ru";
   const list: string[][] = [];
   async function refs(
     field: string,
@@ -182,8 +188,11 @@ export async function lookups(c: PoolClient, s: Source, loaded?: Settings) {
   const settings = loaded ?? (await readSettings(c));
   const ed = settings.editorial;
   const profiles = [
-    ...leaders.map((l) => [l.id, ed?.Leaders?.[l.id]?.name_ru ?? l.name.ru]),
-    ...extras(ed, "Leaders").map((l) => [l.id, l.name_ru]),
+    ...leaders.map((l) => [
+      l.id,
+      ed?.Leaders?.[l.id]?.["name_" + lang] ?? l.name[lang],
+    ]),
+    ...extras(ed, "Leaders").map((l) => [l.id, l["name_" + lang]]),
   ];
   if (s.name === "Bills") await refs("party_uuid", "political_party");
   for (const r of list) {
@@ -203,8 +212,14 @@ export async function lookups(c: PoolClient, s: Source, loaded?: Settings) {
       list.push([r.language, r.id, r.title]);
   if (s.name === "Comments") {
     for (const [id, n] of Object.entries(experts))
-      list.push(["comments", id, ed?.Experts?.[id]?.ru ?? n[0]]);
-    for (const r of extras(ed, "Experts")) list.push(["comments", r.id, r.ru]);
+      list.push([
+        "comments",
+        id,
+        ed?.Experts?.[id]?.[lang] ??
+          n[lang === "en" ? 1 : lang === "zh" ? 2 : 0],
+      ]);
+    for (const r of extras(ed, "Experts"))
+      list.push(["comments", r.id, r[lang]]);
     for (const [id, n] of profiles) list.push(["opinions", id, n]);
   }
   if (s.name === "Covers") {
@@ -216,7 +231,7 @@ export async function lookups(c: PoolClient, s: Source, loaded?: Settings) {
   if (s.name === "Press")
     for (const { sheet, fields: f } of settings.delivery?.changes ?? [])
       if (sheet === "News" && +f.id >= 1000000)
-        list.push(["id", f.id, f.title_ru]);
+        list.push(["id", f.id, f["title_" + lang]]);
   if (["Rates", "DocumentValues"].includes(s.name))
     for (const [id, title] of documents(ed)) list.push(["document", id, title]);
   if (publications.has(s.name)) {

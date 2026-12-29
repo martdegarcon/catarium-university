@@ -1,4 +1,5 @@
 "use client";
+import { localizedRegistry } from "@/lib/registry-label";
 import { CourseDate } from "@/components/features/course-date";
 import { useSession } from "next-auth/react";
 import { useState } from "react";
@@ -362,6 +363,7 @@ export function Journal({ locale }: { locale: Locale }) {
   const [limit, setLimit] = useState(5);
   const { data, error } = useQuery<{ day: number; records: Proceeding[] }>({
     queryKey: ["journal", locale],
+    select: (data) => localizedRegistry(data, locale),
     queryFn: async () => {
       const res = await fetch(
         "/api/consequences?scope=journal&locale=" + locale,

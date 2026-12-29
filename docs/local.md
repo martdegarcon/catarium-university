@@ -31,6 +31,7 @@ pnpm dev
 
 ```sh
 export JITI_ALIAS="$(node -p 'JSON.stringify({"@": process.cwd()})')"
+node scripts/check-config.mjs
 pnpm exec jiti scripts/check-locales.ts
 pnpm exec jiti scripts/check-curriculum.ts
 pnpm exec jiti scripts/check-gradebook.ts
@@ -48,3 +49,13 @@ pnpm start
 ```
 
 [Техническое руководство](../output/pdf/catarium-developer-guide.pdf) содержит описание API, порядок интеграционных проверок и пример запуска контейнера с внешней PostgreSQL.
+
+### Реестры и языки
+
+В отдельной учебной БД сразу после установки, до внесения собственных данных, проверьте выгрузки за 180 дней. Тест читает исходные таблицы и воспроизводит изменения для двух номеров вариантов без записи в базу. Он сверяет числовые значения, идентификаторы, количество полей и отсутствие кириллицы в стандартном английском и китайском наборе. Пользовательские материалы не входят в проверку.
+
+```bash
+export JITI_ALIAS="$(node -p 'JSON.stringify({"@": process.cwd()})')"
+node --env-file=.env.local node_modules/jiti/lib/jiti-cli.mjs scripts/check-registry.ts
+node --env-file=.env.local node_modules/jiti/lib/jiti-cli.mjs scripts/check-catalog-locales.ts
+```

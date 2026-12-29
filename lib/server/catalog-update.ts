@@ -356,6 +356,7 @@ async function checkPublications(
   c: PoolClient,
   settings: Settings,
   changes: Edit[],
+  lang: "ru" | "en" | "zh",
 ) {
   const rows = await publishedRows(c, settings);
   const entries = changes
@@ -375,7 +376,7 @@ async function checkPublications(
     { origin, groups: [], rows, revision: "base" },
     { group: "", from_day: 1, to_day: 180, section: "materials" },
     entries,
-    new Issues("ru"),
+    new Issues(lang),
     "catalog",
   );
   const err = report.errors[0];
@@ -409,6 +410,7 @@ export async function updateCatalogue(
   actor: string,
   scope: string,
   form: FormData,
+  lang: "ru" | "en" | "zh" = "ru",
 ) {
   const file = form.get("file");
   if (!(file instanceof File) || form.getAll("file").length !== 1)
@@ -557,7 +559,7 @@ export async function updateCatalogue(
             ].includes(e.source.name),
         )
       )
-        await checkPublications(c, settings, changes);
+        await checkPublications(c, settings, changes, lang);
       for (const [name, body] of Object.entries(settings))
         if (old.get(name) !== checksum(body))
           await c.query(

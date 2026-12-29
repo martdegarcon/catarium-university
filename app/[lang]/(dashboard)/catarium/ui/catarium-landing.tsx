@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 interface CatariumLandingProps {
+  lang: string;
   paragraphs: string[];
   gallery: { src: string; caption: string }[];
   images?: Record<string, Record<string, string>>;
@@ -29,6 +30,7 @@ interface CatariumLandingProps {
 
 export default function CatariumLanding({
   dict,
+  lang,
   images,
   paragraphs,
   gallery,
@@ -40,7 +42,7 @@ export default function CatariumLanding({
         <Image
           unoptimized={!!images?.hero?.image}
           src={images?.hero?.image ?? "/catarium/img/Katarium_start.png"}
-          alt="Катариум"
+          alt={lang === "ru" ? "Катариум" : "Catarium"}
           fill
           className="object-cover"
           priority
@@ -64,7 +66,7 @@ export default function CatariumLanding({
         <Image
           unoptimized={!!images?.waterfall?.image}
           src={images?.waterfall?.image ?? "/catarium/img/Waterfall.png"}
-          alt="Водопад"
+          alt={lang === "zh" ? "瀑布" : lang === "en" ? "Waterfall" : "Водопад"}
           fill
           className="object-cover"
         />

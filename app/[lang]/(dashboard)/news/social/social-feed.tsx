@@ -1,3 +1,4 @@
+import { registryLabel } from "@/lib/registry-label";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -140,7 +141,7 @@ export function SocialFeed({
     if (leader)
       return {
         id: leader.id,
-        name: p.by,
+        name: registryLabel(p.by, lang),
         role:
           editorial?.Leaders?.[leader.id]?.["role_" + lang] ??
           leader.role[lang],
@@ -153,11 +154,17 @@ export function SocialFeed({
         cover: leader.id === "vera-lanskaya" ? "rig" : "port",
       };
     if (!p.profile && !p.id.startsWith("local-"))
-      return { id: p.id, name: p.by, role: p.kind, bio: "", cover: "rig" };
+      return {
+        id: p.id,
+        name: registryLabel(p.by, lang),
+        role: p.kind,
+        bio: "",
+        cover: "rig",
+      };
     if (p.id.startsWith("local-"))
       return {
         id: "residents",
-        name: p.by,
+        name: registryLabel(p.by, lang),
         mark: 3,
         cover: "bay",
         role: t("Городское сообщество", "Local community", "城市社区"),
@@ -196,7 +203,7 @@ export function SocialFeed({
       ];
       return {
         id: "company-" + id,
-        name: p.by,
+        name: registryLabel(p.by, lang),
         mark: idx,
         cover,
         role: sectors[idx],
@@ -245,11 +252,11 @@ export function SocialFeed({
       party?.position?.name;
     return {
       id: "person-" + id,
-      name: p.by,
+      name: registryLabel(p.by, lang),
       portrait: person.avatar_path ?? undefined,
       cover,
       role: t("Политик", "Politician", "政治人物"),
-      bio: [office, party?.political_party?.name]
+      bio: [office, registryLabel(party?.political_party?.name ?? "", lang)]
         .flatMap((x) => (x ? [names[x] ?? x] : []))
         .join(" · "),
       directory: p.profile,

@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedRegistry } from "@/lib/registry-label";
+import { useDictionary } from "@/hooks/use-dictionary";
 import { useQuery } from "@tanstack/react-query";
 import type { Ministry, MinistryMember } from "./types";
 
@@ -29,7 +31,9 @@ async function fetchMinistry(id: string): Promise<MinistryResponse> {
 }
 
 export function useMinistries() {
+  const { locale } = useDictionary();
   const query = useQuery<MinistriesResponse, Error>({
+    select: (data) => localizedRegistry(data, locale),
     queryKey: ["politics", "ministries"],
     queryFn: fetchMinistries,
     staleTime: 0,
@@ -45,7 +49,9 @@ export function useMinistries() {
 }
 
 export function useMinistry(id: string | null) {
+  const { locale } = useDictionary();
   const query = useQuery<MinistryResponse, Error>({
+    select: (data) => localizedRegistry(data, locale),
     queryKey: ["politics", "ministry", id],
     queryFn: () => fetchMinistry(id!),
     enabled: !!id,

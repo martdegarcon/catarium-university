@@ -1,3 +1,5 @@
+import { registryLabel, localizedRegistry } from "../lib/registry-label";
+import people from "../lib/registry-people.json";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { bank, legacyProperty, type Spec } from "../lib/server/tasks";
@@ -41,6 +43,19 @@ function dictionary(locale: string) {
 const main = dictionary("ru");
 const exercises = [...bank, ...introCases, legacyProperty];
 for (const locale of ["en", "zh"]) {
+  const labels = Object.keys(people).map((name) => registryLabel(name, locale));
+  assert.equal(new Set(labels).size, 361);
+  const universities = JSON.parse(
+    readFileSync("db/catarium/source.json", "utf8"),
+  ).universities.map(([name]: [string]) => registryLabel(name, locale));
+  assert.equal(new Set(universities).size, 38);
+  assert(!/[А-Яа-яЁё]/.test(JSON.stringify([labels, universities])));
+  const custom = {
+    login: "Иван",
+    comment: "Мой текст",
+    name: "Имя пользователя",
+  };
+  assert.deepEqual(localizedRegistry(custom, locale), custom);
   const translations = dictionary(locale);
   assert.deepEqual([...translations.keys()].sort(), [...main.keys()].sort());
   for (const [key, text] of translations)
@@ -48,6 +63,16 @@ for (const locale of ["en", "zh"]) {
   for (const { spec } of exercises) {
     const snapshot = structuredClone(spec);
     const translated = exerciseText(spec, locale);
+    assert(
+      !/[А-Яа-яЁё]/.test(
+        [
+          translated.title,
+          translated.prompt,
+          ...translated.fields.map((f) => f.label),
+        ].join(" "),
+      ),
+      spec.id,
+    );
     assert.notEqual(translated.title, spec.title, spec.id);
     assert.notEqual(translated.prompt, spec.prompt, spec.id);
     assert.deepEqual(

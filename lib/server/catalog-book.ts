@@ -1,3 +1,5 @@
+import { registryLabel } from "@/lib/registry-label";
+import { guideText, addTips, lookupRows } from "./catalog-guide";
 import ExcelJS from "exceljs";
 import type { Fields } from "../course-exchange";
 import { checkedBook } from "./course-row-book";
@@ -36,9 +38,10 @@ const numbers = new Set(
     " ",
   ),
 );
-export async function workbook(scope: string, tables: Table[]) {
+export async function workbook(scope: string, tables: Table[], lang = "ru") {
+  const t = guideText(lang);
   const book = new ExcelJS.Workbook();
-  const guide = book.addWorksheet("Памятка");
+  const guide = book.addWorksheet(t("Памятка", "Instructions", "填写说明"));
   const meta = book.addWorksheet("Meta");
   style(meta.addRow(scope === "all" ? [...banner, "sections"] : banner), 4);
   const metaRow = meta.addRow([schema, scope, signature(tables)]);
@@ -49,11 +52,15 @@ export async function workbook(scope: string, tables: Table[]) {
   meta.columns.forEach((c, i) => (c.width = i === 2 ? 76 : 23));
   style(
     guide.addRow([
-      "Лист",
-      "Раздел",
-      "Строк",
-      "Поля связи и служебные поля · не менять",
-      "Файл изображения",
+      t("Лист", "Sheet", "工作表"),
+      t("Раздел", "Section", "分区"),
+      t("Строк", "Rows", "行数"),
+      t(
+        "Поля связи и служебные поля · не менять",
+        "Linked and system fields · keep unchanged",
+        "关联字段和系统字段 · 请勿修改",
+      ),
+      t("Файл изображения", "Image file", "图片文件"),
     ]),
     0,
   );
@@ -62,7 +69,7 @@ export async function workbook(scope: string, tables: Table[]) {
       locked = s.keys.length + s.locked.length;
     guide.addRow([
       s.name,
-      s.title,
+      registryLabel(s.title, lang),
       rows.length,
       cols.slice(0, locked).join(", "),
       s.picture ?? "",
@@ -95,15 +102,51 @@ export async function workbook(scope: string, tables: Table[]) {
   }
   guide.addRow([]);
   for (const line of [
-    "Для правки одного листа выберите его раздел при загрузке. Все остальные листы общей книги будут пропущены.",
-    "У дополнительных строк сохраните record_id. В CountryImages, DocumentValues и Rates подписи ru, en и zh заполняются только у них.",
-    "Для новых записей выберите нужный раздел и скачайте отдельный шаблон «Добавить новые».",
-    "Зелёные заголовки обозначают редактируемые поля. Серые и лист Meta сохраните без изменений.",
-    "Измените существующие строки. Пропуск строки сохраняет данные. Формулы и макросы запрещены.",
-    "Файлы JPG, PNG или WebP приложите при загрузке. В колонку изображения впишите имя файла с расширением.",
-    "Дата — ГГГГ-ММ-ДД. Логические поля — true или false. Списки — по одному значению на строку.",
-    "Для переименования партии или министерства служит label. Поле name связывает события семестра.",
-    "Данные страны входят в новый семестр. Общие источники распространяются на все группы.",
+    t(
+      "Для правки одного листа выберите его раздел при загрузке. Все остальные листы общей книги будут пропущены.",
+      "Select a section at upload to apply just that sheet. Other sheets will be skipped.",
+      "上传时选择分区，只处理对应的工作表，其余工作表将被跳过。",
+    ),
+    t(
+      "У дополнительных строк сохраните record_id. В CountryImages, DocumentValues и Rates подписи ru, en и zh заполняются только у них.",
+      "Retain record_id on additional rows. In CountryImages, DocumentValues and Rates, fill ru, en and zh only for those rows.",
+      "保留新增行的 record_id。在 CountryImages、DocumentValues 和 Rates 中，仅为新增行填写 ru、en、zh。",
+    ),
+    t(
+      "Для новых записей выберите нужный раздел и скачайте отдельный шаблон «Добавить новые».",
+      "For new entries download the Add new template for the relevant section.",
+      "新增记录时，请选择对应分区并下载新增模板。",
+    ),
+    t(
+      "Зелёные заголовки обозначают редактируемые поля. Серые и лист Meta сохраните без изменений.",
+      "Edit green columns only. Keep grey columns and Meta intact.",
+      "仅修改绿色列，保留灰色列和 Meta 工作表。",
+    ),
+    t(
+      "Измените существующие строки. Пропуск строки сохраняет данные. Формулы и макросы запрещены.",
+      "Edit existing rows. Omitting a row preserves it. Do not use formulas or macros.",
+      "直接编辑现有行。省略的行仍将保留。请勿使用公式或宏。",
+    ),
+    t(
+      "Файлы JPG, PNG или WebP приложите при загрузке. В колонку изображения впишите имя файла с расширением.",
+      "Attach JPG, PNG or WebP images and include their exact filenames with extensions in the image column.",
+      "上传时附上 JPG、PNG 或 WebP 图片，在图片列中填写含扩展名的文件名。",
+    ),
+    t(
+      "Дата — ГГГГ-ММ-ДД. Логические поля — true или false. Списки — по одному значению на строку.",
+      "Use YYYY-MM-DD for dates and true or false for logical values. Separate list items with line breaks.",
+      "日期使用 YYYY-MM-DD，布尔值为 true 或 false。列表每项单独一行。",
+    ),
+    t(
+      "Для переименования партии или министерства служит label. Поле name связывает события семестра.",
+      "Rename parties and ministries in label. The name field links semester events.",
+      "修改政党或部门名称请编辑 label，name 用于关联学期事件。",
+    ),
+    t(
+      "Данные страны входят в новый семестр. Общие источники распространяются на все группы.",
+      "Country records apply to a new semester. Shared sources affect all groups.",
+      "国家数据适用于新学期，共享资料会影响所有班级。",
+    ),
   ]) {
     const row = guide.addRow([line]);
     guide.mergeCells(row.number, 1, row.number, 5);
@@ -204,20 +247,32 @@ function exampleFields(name: string, refs: string[][]): Fields {
   };
   return samples[name] ?? {};
 }
-export async function addWorkbook(table: Table, refs: string[][]) {
+export async function addWorkbook(table: Table, refs: string[][], lang = "ru") {
+  const t = guideText(lang);
   const { source: s, rows } = table;
   const book = new ExcelJS.Workbook();
-  const guide = book.addWorksheet("Памятка");
-  style(guide.addRow(["Добавить новые · " + s.title]), 0);
-  for (const line of instructions(s)) guide.addRow([line]).height = 48;
+  const guide = book.addWorksheet(t("Памятка", "Instructions", "填写说明"));
+  style(
+    guide.addRow([
+      t("Добавить новые · ", "Add new · ", "新增 · ") +
+        registryLabel(s.title, lang),
+    ]),
+    0,
+  );
+  for (const line of lang === "ru" ? instructions(s) : addTips(s, lang))
+    guide.addRow([line]).height = 48;
   guide.getColumn(1).width = 118;
   guide.getColumn(1).alignment = { wrapText: true, vertical: "middle" };
   if (!refs.length && ["Coverage", "Press"].includes(s.name))
     guide.addRow([
-      "Сейчас подходящих записей нет. После добавления исходного материала скачайте шаблон повторно. Номер на листе «Пример» условный.",
+      t(
+        "Сейчас подходящих записей нет. После добавления исходного материала скачайте шаблон повторно. Номер на листе «Пример» условный.",
+        "No eligible records yet. Refresh this template after adding a source. The Example ID is illustrative.",
+        "暂无可选记录。添加资料后请重新下载模板。示例中的编号仅供参考。",
+      ),
     ]).height = 40;
   const cols = addColumns(s);
-  for (const title of [s.name, "Пример"]) {
+  for (const title of [s.name, t("Пример", "Example", "示例")]) {
     const sh = book.addWorksheet(title);
     style(sh.addRow(cols), 0);
     sh.views = [{ state: "frozen", ySplit: 1 }];
@@ -231,7 +286,7 @@ export async function addWorkbook(table: Table, refs: string[][]) {
       if (!numbers.has(k)) c.numFmt = "@";
       c.alignment = { wrapText: true, vertical: "top" };
     });
-    if (title === "Пример") {
+    if (title !== s.name) {
       const example =
         s.name === "News"
           ? rows.find((r) => r.kind === "background" && !r.object_id)
@@ -253,12 +308,16 @@ export async function addWorkbook(table: Table, refs: string[][]) {
     }
   }
   if (refs.length) {
-    const sh = book.addWorksheet("Справочник");
+    const sh = book.addWorksheet(t("Справочник", "Lookup", "对照表"));
     style(
-      sh.addRow(["Поле или тип объекта", "Код для копирования", "Название"]),
+      sh.addRow([
+        t("Поле или тип объекта", "Field or object type", "字段或对象类型"),
+        t("Код для копирования", "Code to copy", "复制此编号"),
+        t("Название", "Name", "名称"),
+      ]),
       3,
     );
-    sh.addRows(refs);
+    sh.addRows(lookupRows(refs, lang));
     sh.columns.forEach((c, i) => (c.width = [33, 47, 76][i]));
     sh.views = [{ state: "frozen", ySplit: 1 }];
   }
@@ -328,7 +387,11 @@ export function edits(
   const allowed = new Set([
     "Meta",
     "Памятка",
-    ...(add ? ["Пример", "Справочник"] : []),
+    "Instructions",
+    "填写说明",
+    ...(add
+      ? ["Пример", "Справочник", "Example", "示例", "Lookup", "对照表"]
+      : []),
     ...(singleFromAll
       ? sources.map((t) => t.name)
       : tables.map((t) => t.source.name)),

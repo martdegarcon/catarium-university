@@ -212,8 +212,8 @@ export function PoliticiansGuide({
       <p>
         {t(
           "Преподаватель может найти человека и скопировать код. Для правки нужна учётная запись администратора. Откройте «Администрирование → Обмен данными → Политики, семья, служба и имущество» (Politicians).",
-          "Sign in as an administrator. Open Administration → Data exchange and select Politicians (Политики, семья, служба и имущество).",
-          "以管理员身份登录，打开“管理 → 数据交换”，选择 Politicians（Политики, семья, служба и имущество）。",
+          "Sign in as an administrator. Open Administration → Data exchange and select Politicians, families, service and property (Politicians).",
+          "以管理员身份登录，打开“管理 → 数据交换”，选择 政治人物、家庭、服役与财产（Politicians）。",
         )}
       </p>
       <ul className="grid gap-3 md:grid-cols-2">

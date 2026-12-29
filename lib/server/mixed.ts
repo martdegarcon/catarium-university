@@ -216,6 +216,7 @@ export function resolver(
   data: Datasets,
   history: Transfer[] = [],
   variant = 0,
+  language = "ru",
 ) {
   const cache = { ...data };
   const personal = data.worldVersion === 2 ? variant : 0;
@@ -244,6 +245,7 @@ export function resolver(
           { ...country, people },
           personal,
           data.research?.publications ?? [],
+          language,
         )
       : null;
   const details =
@@ -252,7 +254,7 @@ export function resolver(
           { ...country, people },
           personal,
           data,
-          "ru",
+          language,
           !data.editorialVersion,
         )
       : null;
@@ -266,7 +268,7 @@ export function resolver(
             Number(r["Учебный день"]),
             Number(r["ID новости"]),
             personal,
-            "ru",
+            language,
           );
           if (article)
             return {
@@ -276,7 +278,12 @@ export function resolver(
               "Длина текста": Array.from(article.body).length,
             };
           const text =
-            pressText(Number(r["ID новости"]), String(r.Текст), personal) +
+            pressText(
+              Number(r["ID новости"]),
+              String(r.Текст),
+              personal,
+              language,
+            ) +
             (details && Number(r["ID новости"]) > 1040 && r.Компания
               ? "\n\n" + details(Number(r["Учебный день"]))
               : "");
@@ -284,7 +291,7 @@ export function resolver(
         }
         const day = Number(r["Учебный день"]);
         const dayEffects =
-          daily.get(day) ?? economyV1(frozen.rules, day, variant);
+          daily.get(day) ?? economyV1(frozen.rules, day, variant, language);
         daily.set(day, dayEffects);
         if (data.editorialVersion === 2 && deskCopy) {
           const body = deskCopy.article(
@@ -294,7 +301,7 @@ export function resolver(
             data.storiesV1?.jobs ?? [],
           );
           const text = data.calendarStart
-            ? calendarCopy(body, data.calendarStart, "ru")
+            ? calendarCopy(body, data.calendarStart, language)
             : body;
           return { ...r, Текст: text, "Длина текста": Array.from(text).length };
         }

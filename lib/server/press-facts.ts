@@ -1,3 +1,4 @@
+import { registryLabel } from "@/lib/registry-label";
 import type { Country } from "./politics-snapshot";
 import type { Datasets } from "./mixed";
 import { featuredJob } from "./story-links";
@@ -51,19 +52,40 @@ export function pressFacts(
     )
       throw Error("Incomplete discussion on day " + day);
     if (!legacy) {
-      const person = reply.speaker.name;
+      const person = registryLabel(reply.speaker.name, lang);
       if (lang === "zh") return person + "：“" + reply.statement + "”";
       if (lang === "en") return person + " — “" + reply.statement + "”";
       return person + " — «" + reply.statement + "»";
     }
     return [motion, reply]
       .map((row) => {
-        const who = row.speaker!.name;
+        const who = registryLabel(row.speaker!.name, lang);
         if (lang === "zh")
-          return who + "（" + row.party + "）“" + row.statement + "”";
+          return (
+            who +
+            "（" +
+            registryLabel(row.party, lang) +
+            "）“" +
+            row.statement +
+            "”"
+          );
         if (lang === "en")
-          return who + " (" + row.party + ") — “" + row.statement + "”";
-        return who + " («" + row.party + "») — «" + row.statement + "»";
+          return (
+            who +
+            " (" +
+            registryLabel(row.party, lang) +
+            ") — “" +
+            row.statement +
+            "”"
+          );
+        return (
+          who +
+          " («" +
+          registryLabel(row.party, lang) +
+          "») — «" +
+          row.statement +
+          "»"
+        );
       })
       .join("\n\n");
   };

@@ -1,3 +1,4 @@
+import { registryLabel } from "../lib/registry-label";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { snapshot } from "../lib/server/politics-snapshot";
@@ -104,8 +105,8 @@ async function test() {
           )!;
           assert(text.includes(vacancy.title.split(" · ")[0]));
         } else {
-          assert(text.includes(String(record.Ответил)));
-          assert(!text.includes(String(record.Инициатор)));
+          assert(text.includes(registryLabel(String(record.Ответил), lang)));
+          assert(!text.includes(registryLabel(String(record.Инициатор), lang)));
         }
       }
     }

@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="docs/en.md">English</a> · <a href="docs/zh.md">简体中文</a><br>
   <a href="#установка-на-сервере"><b>Установка</b></a> ·
   <a href="#работа-с-группой">Преподавателю</a> ·
   <a href="#данные-и-пересчёт">Данные и пересчёт</a> ·
@@ -22,12 +23,12 @@
 | Задача | С чего начать |
 | --- | --- |
 | Установить Катариум в вузе | [Подготовка сервера](docs/infrastructure.pdf) · [Команды установки](#установка-на-сервере) · [Чек-лист приёмки](docs/checklist.pdf) |
-| Поручить установку Codex | [Инструкция для агента](AGENTS.md) · Передайте файл вместе с задачей «Разверни Катариум на этом сервере и проверь установку». Агенту нужен доступ к репозиторию и серверу. |
+| Поручить установку Codex | [Инструкция для агента](AGENTS.md) · Передайте файл вместе с задачей «Разверни Катариум на этом сервере и проверь установку». Агенту нужен доступ к серверу. Настройки базы и почты передайте через защищённый файл. |
 | Провести занятие | [Руководство преподавателя, PDF](output/pdf/catarium-teacher-guide.pdf) · [Свои новости и таблицы](docs/teacher/exchange.md) |
 | Перенести действующий курс | [Копия базы и восстановление](#сопровождение) · [Обновление схемы](deploy/upgrades.md) |
 | Разобраться в коде | [Локальный запуск](docs/local.md) · [Руководство разработчика, PDF](output/pdf/catarium-developer-guide.pdf) · [Справочник API](docs/technical/routes.tsv) |
 
-Интерфейс доступен [на русском, английском и китайском языках](#проверка-языков). Для контрольных работ сохраняются имена и названия из реестров, названия полей исходных таблиц и тексты, введённые преподавателем или студентом.
+Интерфейс доступен [на русском, английском и китайском языках](#проверка-языков). При смене языка меняются подписи, имена из учебного реестра и названия столбцов в студенческих CSV. Идентификаторы, числа и правила проверки сохраняются. Тексты пользователей остаются на языке ввода.
 
 ## Установка на сервере
 
@@ -48,7 +49,7 @@
 <details>
 <summary><b>1. Скачать проект, проверить файлы и собрать приложение</b></summary>
 
-Войдите под пользователем с доступом к закрытому репозиторию. Если копия уже скачана, перейдите в её корень и начните с проверки сумм.
+Репозиторий открыт, для скачивания не нужен аккаунт GitHub. Если копия уже скачана, перейдите в её корень и начните с проверки сумм.
 
 ```sh
 git clone https://github.com/martdegarcon/catarium-university.git
@@ -78,6 +79,9 @@ node --version
 pnpm --version
 export NEXT_TELEMETRY_DISABLED=1
 pnpm install --frozen-lockfile --ignore-scripts
+node scripts/check-config.mjs
+export JITI_ALIAS="$(node -p 'JSON.stringify({"@": process.cwd()})')"
+pnpm exec jiti scripts/check-locales.ts
 pnpm exec jiti scripts/check-gradebook.ts
 pnpm build
 ```
@@ -136,16 +140,16 @@ SELECT (SELECT count(*) FROM users) AS accounts,
 useradd --system --user-group --no-create-home --shell /usr/sbin/nologin catarium
 ln -s /opt/catarium/releases/initial /opt/catarium/current
 install -d -m 0700 /etc/catarium
-install -m 0600 deploy/production.env.example /etc/catarium/app.env
-openssl rand -hex 32
+test ! -e /etc/catarium/app.env && test ! -e /etc/catarium/setup.env || exit 1
+install -m 0600 deploy/production.env.example /etc/catarium/setup.env
 ```
 
-Последняя команда выдаст секрет. Заполните `/etc/catarium/app.env` по [образцу](deploy/production.env.example), по одной переменной на строку. Оставьте права `0600`.
+Заполните `/etc/catarium/setup.env` в защищённом редакторе. Замените все примеры, оставьте `NEXTAUTH_SECRET=` пустым для нового сайта. При переносе сохраните прежнее значение. Подготовьте файл по [образцу](deploy/production.env.example). Укажите каждую переменную на отдельной строке. Для значений с пробелами или символом `#` используйте одинарные кавычки.
 
 | Параметр | Значение |
 | --- | --- |
 | `NEXTAUTH_URL` | Внешний адрес с `https://`, без пути и параметров. |
-| `NEXTAUTH_SECRET` | Новый секрет, общий для всех процессов этого сайта. |
+| `NEXTAUTH_SECRET` | Общий для всех процессов сайта. Утилита создаст его при первом запуске. |
 | `DATABASE_URL` | Подключение к базе `catarium` от имени `catarium_app`. |
 | `STUDENT_EMAIL_DOMAINS` | Домены студентов через запятую без `@`. Укажите каждый разрешённый поддомен. |
 | `SMTP_HOST`, `SMTP_PORT` | Сервер вуза. Порт 587 для STARTTLS или 465 для TLS при подключении. |
@@ -162,9 +166,14 @@ export NODE_EXTRA_CA_CERTS=/opt/catarium/university-ca.pem
 В том же сеансе с правами чтения конфигурации запустите проверки базы и подключения к SMTP.
 
 ```sh
+node deploy/configure.mjs --new /etc/catarium/setup.env /etc/catarium/app.env
+node deploy/configure.mjs --check /etc/catarium/app.env
 node --env-file=/etc/catarium/app.env deploy/runtime-check.mjs
+node --env-file=/etc/catarium/app.env deploy/check-mail.mjs
 node --env-file=/etc/catarium/app.env deploy/preflight.mjs
 ```
+
+`--new` создаёт `app.env` с правами `0600`. Команда не перезаписывает файл и не выводит секреты. Для повторной проверки начните с `--check`. После проверки оставьте только рабочий файл и защищённую резервную копию. Уберите временный `setup.env` по правилам вуза.
 
 Проверка SMTP устанавливает соединение. Доставку письма проверьте при регистрации студента.
 
@@ -229,12 +238,17 @@ read -rsp 'URL базы для оператора: ' OPERATOR_DATABASE_URL
 echo
 export OPERATOR_DATABASE_URL
 export NEXTAUTH_URL=https://catarium.university.example
-node deploy/access.mjs admin admin01 admin01@university.example
-node deploy/access.mjs teacher teacher01 teacher01@university.example
+umask 077
+links=$(mktemp -d) || exit 1
+printf '%s\n' "$links"
+node deploy/access.mjs admin admin01 admin01@university.example > "$links/admin.link"
+node deploy/access.mjs teacher teacher01 teacher01@university.example > "$links/teacher.link"
 unset OPERATOR_DATABASE_URL
 ```
 
-В терминале появятся две персональные ссылки для установки пароля. Передайте каждую ссылку её получателю по закрытому каналу. Срок действия — 30 минут. Студенты регистрируются по приглашению преподавателя.
+По умолчанию ссылка ведёт на русскую страницу. Для английского или китайского языка перед вызовом `access.mjs` задайте `export ACCOUNT_LOCALE=en` или `export ACCOUNT_LOCALE=zh`.
+
+В указанном каталоге появятся два файла с персональными ссылками для установки пароля. Передайте каждую ссылку её получателю по закрытому каналу. Срок действия — 30 минут. Студенты регистрируются по приглашению преподавателя.
 
 [Проверка аккаунта, блокировка и восстановление доступа](deploy/README.md#первый-вход)
 

@@ -1,3 +1,4 @@
+import { registryLabel } from "@/lib/registry-label";
 import type { Politician } from "../model/types";
 import type { Locale } from "../../../dictionaries";
 import {
@@ -18,7 +19,10 @@ export function Biography({
   const index = { ru: 0, en: 1, zh: 2 }[locale];
   const roles = [
     ...(p.government
-      ?.filter((m) => m.is_active && m.position?.name !== "Министр")
+      ?.filter(
+        (m) =>
+          m.is_active && m.position?.name !== registryLabel("Министр", locale),
+      )
       .map((m) => m.position?.name) ?? []),
     ...(p.ministries
       ?.filter((m) => m.is_active)

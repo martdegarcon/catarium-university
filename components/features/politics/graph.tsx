@@ -1,4 +1,5 @@
 "use client";
+import { localizedRegistry } from "@/lib/registry-label";
 import { CourseDate } from "@/components/features/course-date";
 import { useState } from "react";
 import Link from "next/link";
@@ -230,6 +231,7 @@ export function PoliticalGraph({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const { data, error } = useQuery<GraphData>({
     queryKey: ["political-graph", locale],
+    select: (data) => localizedRegistry(data, locale),
     queryFn: async () => {
       const res = await fetch("/api/consequences?scope=graph&locale=" + locale);
       if (!res.ok) throw Error("Graph unavailable");

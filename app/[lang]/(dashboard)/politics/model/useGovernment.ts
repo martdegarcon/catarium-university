@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedRegistry } from "@/lib/registry-label";
+import { useDictionary } from "@/hooks/use-dictionary";
 import { useQuery } from "@tanstack/react-query";
 import type { Government } from "./types";
 
@@ -22,7 +24,9 @@ async function fetchGovernment(day?: number): Promise<GovernmentResponse> {
 }
 
 export function useGovernment(day?: number) {
+  const { locale } = useDictionary();
   const query = useQuery<GovernmentResponse, Error>({
+    select: (data) => localizedRegistry(data, locale),
     queryKey: ["politics", "government", day],
     queryFn: () => fetchGovernment(day),
     staleTime: 0,

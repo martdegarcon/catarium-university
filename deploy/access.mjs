@@ -3,6 +3,8 @@ import { randomBytes, createHash } from "node:crypto";
 import { hash } from "bcryptjs";
 import { z } from "zod";
 import assert from "node:assert/strict";
+const lang = process.env.ACCOUNT_LOCALE || "ru";
+assert(["ru", "en", "zh"].includes(lang), "Set ACCOUNT_LOCALE to ru, en or zh");
 const [action, login, email] = process.argv.slice(2);
 assert(
   [
@@ -55,7 +57,10 @@ try {
       ]);
       if (action === "admin" || action === "teacher" || action === "reset") {
         assert(!user.blocked, "Account blocked");
-        const url = new URL("/ru/reset-password", process.env.NEXTAUTH_URL);
+        const url = new URL(
+          "/" + lang + "/reset-password",
+          process.env.NEXTAUTH_URL,
+        );
         assert(
           url.protocol === "https:" ||
             ["localhost", "127.0.0.1"].includes(url.hostname),

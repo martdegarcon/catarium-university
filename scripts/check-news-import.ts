@@ -13,6 +13,12 @@ import {
 async function test() {
   const rows = await readNews((await exampleNews()).slice().buffer);
   assert.equal(rows.length, 3);
+  for (const lang of ["en", "zh"]) {
+    const samples = await readNews((await exampleNews(lang)).slice().buffer);
+    assert.equal(samples.length, 3);
+    assert(!/[А-Яа-яЁё]/.test(JSON.stringify(samples)));
+    assert(samples.every((r) => r.title && r.body && r.author && r.category));
+  }
   const testRow = {
     title: "Открытие 12.05.2027 в 09:00",
     body: "С 2026-10-11 по 14 мая 2027 года. № 345. Закон № 123-ФЗ. +7 (495) 555-12-34. https://example.test/?id=389 50–70 мест. 300 мест, 15 млн, 7,5%.",

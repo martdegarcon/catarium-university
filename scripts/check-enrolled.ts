@@ -1,3 +1,4 @@
+import { registryLabel } from "../lib/registry-label";
 import assert from "node:assert/strict";
 import { db } from "../lib/server/db";
 import { renderBulletins } from "../lib/server/bulletins";
@@ -237,8 +238,8 @@ async function audit() {
           const text = messages.get(s.day)!.text;
           check(
             text.includes(s.statement) &&
-              text.includes(s.person!.name) &&
-              text.includes(s.party),
+              text.includes(registryLabel(s.person!.name, lang)) &&
+              text.includes(registryLabel(s.party, lang)),
             "statement",
           );
           check(
@@ -295,8 +296,8 @@ async function audit() {
           const reply = statements.find((s) => s.day === p.day_number)!;
           check(
             post.content.includes(reply.statement) &&
-              post.content.includes(reply.speaker!.name) &&
-              !post.content.includes(String(r.Инициатор)),
+              post.content.includes(registryLabel(reply.speaker!.name, lang)) &&
+              !post.content.includes(registryLabel(String(r.Инициатор), lang)),
             "supplement reply",
           );
         }
@@ -346,9 +347,9 @@ async function audit() {
         const speech = statements.find((s) => s.day === day);
         if (speech)
           check(
-            event.content.includes(speech.speaker!.name) &&
+            event.content.includes(registryLabel(speech.speaker!.name, lang)) &&
               event.content.includes(speech.statement) &&
-              event.content.includes(speech.party),
+              event.content.includes(registryLabel(speech.party, lang)),
             "political statement",
           );
         check(!/\d+–\d+ KAT/.test(event.content), "pay disclosure");

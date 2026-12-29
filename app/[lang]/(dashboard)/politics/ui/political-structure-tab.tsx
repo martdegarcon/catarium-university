@@ -1,5 +1,6 @@
 "use client";
 
+import { registryLabel } from "@/lib/registry-label";
 import { useState } from "react";
 import { Transfers, CabinetDate } from "@/components/features/personnel";
 import { useGovernment } from "../model/useGovernment";
@@ -135,14 +136,14 @@ export function PoliticalStructureTab({
                 ([positionName, members]) => (
                   <div
                     key={positionName}
-                    className={`rounded-xl border border-border/50 bg-muted/50 backdrop-blur-xl p-4 ${positionName === "Министр" ? "lg:col-span-2" : ""}`}
+                    className={`rounded-xl border border-border/50 bg-muted/50 backdrop-blur-xl p-4 ${positionName === registryLabel("Министр", locale) ? "lg:col-span-2" : ""}`}
                   >
                     <h4 className="font-semibold mb-3 text-foreground">
                       {positionName}
                     </h4>
                     <div
                       className={
-                        positionName === "Министр"
+                        positionName === registryLabel("Министр", locale)
                           ? "grid grid-cols-2 gap-3"
                           : "space-y-2"
                       }
@@ -154,7 +155,10 @@ export function PoliticalStructureTab({
                           className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
                         >
                           <span className="text-foreground font-medium">
-                            {member.politician?.name || "Неизвестно"}
+                            {member.politician?.name ||
+                              { ru: "Неизвестно", en: "Unknown", zh: "未知" }[
+                                locale
+                              ]}
                           </span>
                           {member.portfolio && (
                             <span className="block text-xs">
@@ -210,11 +214,13 @@ export function PoliticalStructureTab({
         {/* Информационное сообщение */}
         <div className="rounded-lg border border-border/50 bg-muted/50 backdrop-blur-xl p-6">
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Политическое устройство представляет собой систему государственного
-            управления, включающую правительство, министерства и политические
-            партии. Правительство формирует общую политику, министерства
-            отвечают за конкретные направления деятельности, а партии
-            представляют различные политические взгляды.
+            {
+              {
+                ru: "Политическое устройство представляет собой систему государственного управления, включающую правительство, министерства и политические партии. Правительство формирует общую политику, министерства отвечают за конкретные направления деятельности, а партии представляют различные политические взгляды.",
+                en: "The government sets policy, ministries manage individual areas and parties represent different political views.",
+                zh: "政府制定总体政策，各部门分管具体事务，政党代表不同政治观点。",
+              }[locale]
+            }
           </p>
         </div>
       </div>

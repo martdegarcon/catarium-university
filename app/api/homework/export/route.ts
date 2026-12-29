@@ -1,7 +1,7 @@
 import { savedInputs, MissingEdition } from "@/lib/server/release-data";
 import { semesterVariant } from "@/lib/server/semester-variant";
 import { isSourceTable } from "@/lib/my-data";
-import { resolver } from "@/lib/server/mixed";
+import { displayResolver, exportRows } from "@/lib/server/registry-export";
 import { tableName, tablesFor } from "@/lib/homework-builder";
 import { db } from "@/lib/server/db";
 import { project, type Row } from "@/lib/server/builder-data";
@@ -13,6 +13,7 @@ import { countryFor } from "@/lib/server/politics";
 export async function GET(req: Request) {
   const session = await getServerSession(authOptions);
   if (!session) return new Response(null, { status: 401 });
+  const locale = new URL(req.url).searchParams.get("locale") ?? "ru";
   const work = new URL(req.url).searchParams.get("work");
   let records: Row[];
   let filename = "catarium";
@@ -91,12 +92,13 @@ export async function GET(req: Request) {
       if (assignment === null && !isSourceTable(name.data))
         return new Response(null, { status: 403 });
       filename += "-" + name.data;
-      records = resolver(
+      records = displayResolver(
         r.snapshot,
         people,
         r.dataset,
         history,
         r.variant_no,
+        locale,
       )(name.data);
     } else
       records = r.dataset ?? project(r.snapshot, people, r.definition.source);
@@ -107,6 +109,8 @@ export async function GET(req: Request) {
     if (!country) return new Response(null, { status: 403 });
     records = project(country, country.people, "people");
   }
+  if (!records.length) return new Response(null, { status: 204 });
+  records = exportRows(records, locale);
   const header = Object.keys(records[0]);
   const rows = [
     header,

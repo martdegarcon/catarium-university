@@ -1,3 +1,4 @@
+import { registryLabel } from "@/lib/registry-label";
 import type { countryArchive } from "@/lib/server/homework-card";
 import type { LaborDay } from "@/lib/server/labor-task";
 import type { MediaEvidence } from "@/lib/server/media-task";
@@ -128,7 +129,10 @@ export function ReviewSources({
               e.sources[0].id,
               mediaLabels[i],
               e.sources.map((s) =>
-                link(s.revision, s.author.name + " · " + date(s.date)),
+                link(
+                  s.revision,
+                  registryLabel(s.author.name, locale) + " · " + date(s.date),
+                ),
               ),
               e.status,
               e.limit,
@@ -219,12 +223,14 @@ export function ReviewSources({
                 <tbody>
                   {archive.people.map((p) => (
                     <tr key={p.id} className="border-t [&>td]:p-2">
-                      <td>{p.name}</td>
+                      <td>{registryLabel(p.name, locale)}</td>
                       <td>
                         {p.staff ? t("Да", "Yes", "是") : t("Нет", "No", "否")}
                       </td>
                       <td>
-                        {p.universities.map((u) => u.name).join(", ") || "—"}
+                        {p.universities
+                          .map((u) => registryLabel(u.name, locale))
+                          .join(", ") || "—"}
                       </td>
                     </tr>
                   ))}

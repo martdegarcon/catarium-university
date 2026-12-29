@@ -93,7 +93,9 @@ export function NewsCard({
               <span
                 className={`${metaSize} font-semibold text-muted-foreground`}
               >
-                {dictionary.pages.news.labels?.author || "Автор"}:
+                {dictionary.pages.news.labels?.author ||
+                  { ru: "Автор", en: "Author", zh: "作者" }[locale]}
+                :
               </span>
               <span className={`${metaSize} font-medium`}> {item.author}</span>
             </div>
@@ -116,8 +118,11 @@ export function NewsCard({
             </span>
             {item.reading_time && (
               <span>
-                {dictionary.pages.news.labels?.readingTime || "Время чтения"}:{" "}
-                {item.reading_time}
+                {dictionary.pages.news.labels?.readingTime ||
+                  { ru: "Время чтения", en: "Reading time", zh: "阅读时长" }[
+                    locale
+                  ]}
+                : {item.reading_time}
               </span>
             )}
           </div>

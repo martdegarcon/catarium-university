@@ -1,3 +1,4 @@
+import { registryLabel } from "@/lib/registry-label";
 import { useUiText } from "@/hooks/use-ui-text";
 import { useDictionary } from "@/hooks/use-dictionary";
 import type { CatalogSpec } from "@/lib/homework-catalog";
@@ -168,6 +169,7 @@ export function answerText(
   flag?: boolean,
   locale = "ru",
 ) {
+  if (value === "н/д") return registryLabel(value, locale);
   if (flag && ["0", "1"].includes(String(value)))
     return (
       locale === "zh"
@@ -213,7 +215,10 @@ export function AnswerKey({
               <b>
                 {fields[i]?.flag
                   ? answerText(value, true, locale)
-                  : (result.display?.[i] ?? answerText(value, false, locale))}
+                  : registryLabel(
+                      result.display?.[i] ?? answerText(value, false, locale),
+                      locale,
+                    )}
               </b>
             </dd>
           </dl>

@@ -400,6 +400,12 @@ async function handle(req: Request) {
             409,
           );
         const fields = pdfOnly ? [] : (entry.spec as Spec).fields;
+        if (entry.spec.source || entry.spec.intro)
+          data.answers = data.answers.map((answer, i) =>
+            fields[i]?.digits && /^(?:n\/a|不适用)$/i.test(answer)
+              ? "н/д"
+              : answer,
+          );
         if (
           data.answers.length !== fields.length ||
           data.answers.some((s, i) =>

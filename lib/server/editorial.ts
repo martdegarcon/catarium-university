@@ -1,3 +1,4 @@
+import { registryLabel } from "@/lib/registry-label";
 import { featuredJob, storyJob, type Listing } from "./story-links";
 import { localReaction } from "./local-reactions";
 import { hiringReport, type Effect } from "./economy";
@@ -22,8 +23,8 @@ export function newsroom(
     if (desk === 0) {
       const response = byDate.get(day);
       if (response?.speaker) {
-        const name = response.speaker.name,
-          party = response.party;
+        const name = registryLabel(response.speaker.name, lang),
+          party = registryLabel(response.party, lang);
         paragraphs.push(
           [
             name + " («" + party + "») — «" + response.statement + "»",
@@ -43,8 +44,10 @@ export function newsroom(
       if (desk === 2 && day % 4 === 0) paragraphs.push(localReaction(day, k));
       if (desk === 1)
         for (const e of effects.filter((e) => e.job.opens === day)) {
-          const name =
-            records.find((r) => r.story === e.story)?.company ?? e.name;
+          const name = registryLabel(
+            records.find((r) => r.story === e.story)?.company ?? e.name,
+            lang,
+          );
           paragraphs.push(
             [
               "Компания «" + name + "» объявила дополнительный набор.",
@@ -53,12 +56,11 @@ export function newsroom(
             ][k],
           );
         }
-      const report = hiringReport(
-        day,
-        desk,
-        effects,
-        lang,
-        (e) => records.find((r) => r.story === e.story)?.company ?? e.name,
+      const report = hiringReport(day, desk, effects, lang, (e) =>
+        registryLabel(
+          records.find((r) => r.story === e.story)?.company ?? e.name,
+          lang,
+        ),
       ).trim();
       if (report) paragraphs.push(report);
     }

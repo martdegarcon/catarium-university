@@ -1,3 +1,4 @@
+import { registryLabel } from "@/lib/registry-label";
 import { CatalogImage } from "@/components/features/catalog-image";
 import { socialPhoto } from "@/lib/server/catalog-runtime";
 import { courseDate, calendarLabel } from "@/lib/course-calendar";
@@ -99,7 +100,7 @@ export default async function Social({
     if (response?.speaker)
       posts.push({
         day: d,
-        by: response.speaker.name,
+        by: registryLabel(response.speaker.name, lang),
         id: "person-" + d,
         profile: `/${lang}/politics/persons/${response.speaker.uuid}`,
         kind: t("Блог", "Blog", "博客"),

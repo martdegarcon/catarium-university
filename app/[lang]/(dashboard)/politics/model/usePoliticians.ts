@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedRegistry } from "@/lib/registry-label";
+import { useDictionary } from "@/hooks/use-dictionary";
 import { useQuery } from "@tanstack/react-query";
 import type { Politician } from "./types";
 
@@ -29,7 +31,9 @@ async function fetchPolitician(id: string): Promise<PoliticianResponse> {
 }
 
 export function usePoliticians() {
+  const { locale } = useDictionary();
   const query = useQuery<PoliticiansResponse, Error>({
+    select: (data) => localizedRegistry(data, locale),
     queryKey: ["politics", "politicians"],
     queryFn: fetchPoliticians,
     staleTime: 5 * 60 * 1000,
@@ -45,7 +49,9 @@ export function usePoliticians() {
 }
 
 export function usePolitician(id: string | null) {
+  const { locale } = useDictionary();
   const query = useQuery<PoliticianResponse, Error>({
+    select: (data) => localizedRegistry(data, locale),
     queryKey: ["politics", "politician", id],
     queryFn: () => fetchPolitician(id!),
     enabled: !!id,

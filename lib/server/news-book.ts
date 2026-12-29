@@ -31,7 +31,7 @@ export class SheetIssue extends Error {}
 export async function readNews(bytes: ArrayBuffer) {
   const book = await checkedBook(bytes);
   const sheet =
-    book.worksheets.find((s) => /^(news|новости)$/iu.test(s.name)) ??
+    book.worksheets.find((s) => /^(news|новости|新闻)$/iu.test(s.name)) ??
     book.worksheets[0];
   if (!sheet || sheet.columnCount > 100) throw new SheetIssue("header");
   const keys: Record<keyof NewsRow, RegExp> = {
@@ -84,30 +84,78 @@ export async function readNews(bytes: ArrayBuffer) {
   return rows;
 }
 
-export async function exampleNews() {
+export async function exampleNews(locale = "ru") {
   const book = new ExcelJS.Workbook();
-  const sheet = book.addWorksheet("Новости");
-  sheet.addRows([
-    ["Заголовок", "Текст", "Автор", "Рубрика"],
-    [
-      "В порту откроют 300 рабочих мест",
-      "Новый терминал создаст 300 рабочих мест. Инвестиции составят 15 млн KAT. Открытие запланировано на 12 мая 2027 года.",
-      "Городская газета",
-      "Экономика",
-    ],
-    [
-      "Университет расширил библиотеку",
-      "В каталог добавили 860 аудиозаписей. Библиотека открывается в 09:00.",
-      "Редакция",
-      "Культура",
-    ],
-    [
-      "Открыт набор на стажировку",
-      "Заявки подали 480 студентов. Документы можно передать в кабинет № 205.",
-      "Новости города",
-      "Общество",
-    ],
-  ]);
+  const sheet = book.addWorksheet(
+    locale === "zh" ? "新闻" : locale === "en" ? "News" : "Новости",
+  );
+  sheet.addRows(
+    locale === "zh"
+      ? [
+          ["标题", "正文", "作者", "分类"],
+          [
+            "港口将新增300个岗位",
+            "新码头将提供300个岗位，投资额为1500万KAT。计划于2027年5月12日开放。",
+            "城市报",
+            "经济",
+          ],
+          [
+            "大学图书馆扩充馆藏",
+            "目录新增860条录音。图书馆于09:00开放。",
+            "编辑部",
+            "文化",
+          ],
+          [
+            "实习岗位开放申请",
+            "已有480名学生申请。请将材料交到205室。",
+            "城市新闻",
+            "社会",
+          ],
+        ]
+      : locale === "en"
+        ? [
+            ["Title", "Body", "Author", "Category"],
+            [
+              "Port to create 300 jobs",
+              "The new terminal will create 300 jobs. Investment totals 15 million KAT. The terminal opens on 12 May 2027.",
+              "City Gazette",
+              "Economy",
+            ],
+            [
+              "University expands library",
+              "The catalogue now lists 860 additional recordings. The library opens at 09:00.",
+              "News desk",
+              "Culture",
+            ],
+            [
+              "Internship applications open",
+              "480 students have applied. Submit documents in room 205.",
+              "City News",
+              "Society",
+            ],
+          ]
+        : [
+            ["Заголовок", "Текст", "Автор", "Рубрика"],
+            [
+              "В порту откроют 300 рабочих мест",
+              "Новый терминал создаст 300 рабочих мест. Инвестиции составят 15 млн KAT. Открытие запланировано на 12 мая 2027 года.",
+              "Городская газета",
+              "Экономика",
+            ],
+            [
+              "Университет расширил библиотеку",
+              "В каталог добавили 860 аудиозаписей. Библиотека открывается в 09:00.",
+              "Редакция",
+              "Культура",
+            ],
+            [
+              "Открыт набор на стажировку",
+              "Заявки подали 480 студентов. Документы можно передать в кабинет № 205.",
+              "Новости города",
+              "Общество",
+            ],
+          ],
+  );
   sheet.columns.forEach((col, i) => {
     col.width = [44, 82, 26, 20][i];
     col.alignment = { wrapText: true, vertical: "middle" };

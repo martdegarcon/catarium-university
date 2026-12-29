@@ -21,6 +21,7 @@ export default async function CatariumPage({
     if (row[lang] !== undefined) assignField(copy, key, row[lang]);
   return (
     <CatariumLanding
+      lang={lang}
       dict={copy}
       images={editorial?.CountryImages}
       paragraphs={extras(editorial, "Country").map((r) => r[lang])}

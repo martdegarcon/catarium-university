@@ -1,4 +1,5 @@
 "use client";
+import { registryLabel } from "@/lib/registry-label";
 import { courseLabel } from "@/lib/course-labels";
 import { useUiText } from "@/hooks/use-ui-text";
 
@@ -95,7 +96,9 @@ function Filters({
               }
             >
               {cols.map((c) => (
-                <option key={c.name}>{c.name}</option>
+                <option key={c.name} value={c.name}>
+                  {registryLabel(c.name, locale)}
+                </option>
               ))}
             </select>
             <select
@@ -128,7 +131,9 @@ function Filters({
                 onChange={(e) => update({ value: e.target.value })}
               >
                 {col.values.map((v) => (
-                  <option key={v}>{v}</option>
+                  <option key={v} value={v}>
+                    {registryLabel(v, locale)}
+                  </option>
                 ))}
               </select>
             ) : (
@@ -143,12 +148,19 @@ function Filters({
                       ? ui("Число", "Number", "数字")
                       : ui("Введите значение", "Enter a value", "输入值")
                   }
-                  value={f.value}
-                  onChange={(e) => update({ value: e.target.value })}
+                  value={registryLabel(f.value, locale)}
+                  onChange={(e) =>
+                    update({
+                      value:
+                        col.values.find(
+                          (v) => registryLabel(v, locale) === e.target.value,
+                        ) ?? e.target.value,
+                    })
+                  }
                 />
                 <datalist id={listId}>
                   {col.values.map((v) => (
-                    <option key={v} value={v} />
+                    <option key={v} value={registryLabel(v, locale)} />
                   ))}
                 </datalist>
               </div>
@@ -235,8 +247,8 @@ export function Results({
         <p className="text-sm text-amber-700">
           {ui(
             "В некоторых вариантах есть пустые выборки. Правильный ответ для неопределённых значений — «н/д».",
-            "Some samples are empty. The correct entry for undefined values is “н/д”.",
-            "部分版本的样本为空。未定义值应填“н/д”。",
+            "Some samples are empty. The correct entry for undefined values is “N/A”.",
+            "部分版本的样本为空。未定义值应填“不适用”。",
           )}
         </p>
       )}
@@ -244,8 +256,8 @@ export function Results({
         <p className="text-sm text-muted-foreground">
           {ui(
             "Ноль означает, что в выборке нет совпадений. Если делить нельзя, показано «н/д».",
-            "Zero means no records matched. An undefined ratio is shown as “н/д”.",
-            "零表示没有匹配记录。无法计算的比例显示为“н/д”。",
+            "Zero means no records matched. An undefined ratio is shown as “N/A”.",
+            "零表示没有匹配记录。无法计算的比例显示为“不适用”。",
           )}{" "}
           {fields.some((f) => f.flag) &&
             ui(
@@ -1106,7 +1118,9 @@ export function Builder({
                           onChange={(e) => update({ field: e.target.value })}
                         >
                           {fields.map((c) => (
-                            <option key={c.name}>{c.name}</option>
+                            <option key={c.name} value={c.name}>
+                              {registryLabel(c.name, locale)}
+                            </option>
                           ))}
                         </select>
                       )}
@@ -1250,7 +1264,8 @@ export function Builder({
                         {d.metrics.map((m, j) => (
                           <option value={j} key={j}>
                             № {j + 1} · {courseLabel(tables[m.source], locale)}{" "}
-                            · {courseLabel(ops[m.op], locale)} {m.field}
+                            · {courseLabel(ops[m.op], locale)}{" "}
+                            {registryLabel(m.field, locale)}
                           </option>
                         ))}
                       </select>
@@ -1270,8 +1285,8 @@ export function Builder({
                 <p className="text-xs text-muted-foreground">
                   {ui(
                     "Расчёт по ответам, округлённым до сотых. При делении на ноль правильный ответ — «н/д».",
-                    "Use answers rounded to two decimal places. For division by zero the correct answer is “н/д”.",
-                    "使用保留两位小数的答案计算。除数为零时，正确答案是“н/д”。",
+                    "Use answers rounded to two decimal places. For division by zero the correct answer is “N/A”.",
+                    "使用保留两位小数的答案计算。除数为零时，正确答案是“不适用”。",
                   )}
                 </p>
               </section>

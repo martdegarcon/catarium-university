@@ -445,7 +445,7 @@ export function NewsWizard({
           </div>
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline">
-              <a href={api} download>
+              <a href={api + "&locale=" + locale} download>
                 <Download />
                 {t("Скачать пример", "Example", "下载示例")}
               </a>

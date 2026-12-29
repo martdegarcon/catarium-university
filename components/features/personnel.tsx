@@ -1,3 +1,4 @@
+import { registryLabel } from "@/lib/registry-label";
 import { CourseDate, useCalendar } from "@/components/features/course-date";
 import Link from "next/link";
 import type { Transfer } from "@/lib/server/personnel";
@@ -77,7 +78,7 @@ export function Transfers({
               href={`/${locale}/politics/ministries/${row.ministryId}`}
               className="text-sm hover:underline"
             >
-              {row.ministry}
+              {registryLabel(row.ministry, locale)}
             </Link>
             <Link
               className="ml-auto text-sm underline"
@@ -97,7 +98,7 @@ export function Transfers({
                   {i ? t.to : t.from}
                 </span>
                 <span className="font-medium underline underline-offset-4">
-                  {p.name}
+                  {registryLabel(p.name, locale)}
                 </span>
               </Link>
             ))}

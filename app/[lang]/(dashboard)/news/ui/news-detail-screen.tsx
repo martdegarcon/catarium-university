@@ -1,4 +1,5 @@
 "use client";
+import { registryLabel } from "@/lib/registry-label";
 import { useUiText } from "@/hooks/use-ui-text";
 
 import { CatalogImage } from "@/components/features/catalog-image";
@@ -193,7 +194,7 @@ export function NewsDetailScreen({
                       className="text-teal-800 dark:text-teal-300 underline underline-offset-4"
                       href={`/${locale}/labor-market/companies/${news.mention!.id}?article=${newsId}`}
                     >
-                      {news.mention!.name}
+                      {registryLabel(news.mention!.name, locale)}
                     </Link>
                   )}
                   {part}
@@ -237,7 +238,7 @@ export function NewsDetailScreen({
                         newsId
                   }
                 >
-                  {news.voices.name}
+                  {registryLabel(news.voices.name, locale)}
                 </Link>
               </footer>
             </blockquote>

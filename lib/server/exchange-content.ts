@@ -1,3 +1,4 @@
+import { registryLabel } from "@/lib/registry-label";
 import type { PoolClient } from "pg";
 import type { Dataset, Fields, Scope, Sheet } from "../course-exchange";
 import { languages, columns, usesDayRange } from "../course-exchange";
@@ -158,7 +159,12 @@ export async function baseline(
     });
   }
   for (const [type, id, name] of references(g.snapshot, material))
-    if (type !== "role") ref(type, id, [name, name, name]);
+    if (type !== "role")
+      ref(type, id, [
+        name,
+        registryLabel(name, "en"),
+        registryLabel(name, "zh"),
+      ]);
   for (const v of (
     await c.query(
       "select id,name_ru,name_en,name_zh,employee_count,average_salary,authorized_capital,net_profit,balance from campus.companies order by id",

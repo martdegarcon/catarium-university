@@ -18,7 +18,7 @@
 
 ## Загрузка и сборка
 
-Если проект уже клонирован по инструкции на главной странице, перейдите в его корень. Иначе выполните под учётной записью сотрудника с доступом к GitHub.
+Если проект уже клонирован по инструкции на главной странице, перейдите в его корень. Для скачивания с GitHub учётная запись не нужна.
 
 ```sh
 git clone https://github.com/martdegarcon/catarium-university.git
@@ -50,6 +50,9 @@ node --version
 pnpm --version
 export NEXT_TELEMETRY_DISABLED=1
 pnpm install --frozen-lockfile --ignore-scripts
+node scripts/check-config.mjs
+export JITI_ALIAS="$(node -p 'JSON.stringify({"@": process.cwd()})')"
+pnpm exec jiti scripts/check-locales.ts
 pnpm exec jiti scripts/check-gradebook.ts
 pnpm build
 ```
@@ -100,16 +103,16 @@ SELECT (SELECT count(*) FROM users) AS accounts,
 useradd --system --user-group --no-create-home --shell /usr/sbin/nologin catarium
 ln -s /opt/catarium/releases/initial /opt/catarium/current
 install -d -m 0700 /etc/catarium
-install -m 0600 deploy/production.env.example /etc/catarium/app.env
-openssl rand -hex 32
+test ! -e /etc/catarium/app.env && test ! -e /etc/catarium/setup.env || exit 1
+install -m 0600 deploy/production.env.example /etc/catarium/setup.env
 ```
 
-Последняя команда генерирует секрет. Внесите его и остальные настройки в `/etc/catarium/app.env`. Каждая переменная занимает одну строку. [Образец](production.env.example)
+Заполните `/etc/catarium/setup.env` в защищённом редакторе. Замените все примеры, оставьте `NEXTAUTH_SECRET=` пустым для нового сайта. При переносе сохраните прежнее значение. Подготовьте файл по [образцу](production.env.example). Укажите каждую переменную на отдельной строке. Для значений с пробелами или символом `#` используйте одинарные кавычки.
 
 | Параметр | Значение |
 | --- | --- |
 | `NEXTAUTH_URL` | Внешний адрес с `https://`, без пути и параметров. |
-| `NEXTAUTH_SECRET` | Новый секрет, общий для всех процессов этого сайта. |
+| `NEXTAUTH_SECRET` | Общий для всех процессов сайта. Утилита создаст его при первом запуске. |
 | `DATABASE_URL` | Подключение к базе `catarium` от имени `catarium_app`. |
 | `STUDENT_EMAIL_DOMAINS` | Домены студентов через запятую без `@`. Укажите каждый разрешённый поддомен. |
 | `SMTP_HOST`, `SMTP_PORT` | Сервер вуза. Порт 587 для STARTTLS или 465 для TLS при подключении. |
@@ -125,14 +128,19 @@ openssl rand -hex 32
 export NODE_EXTRA_CA_CERTS=/opt/catarium/university-ca.pem
 ```
 
-Выполните обе проверки в том же сеансе с правом чтения `app.env`.
+Создайте и проверьте файл в том же сеансе с правом чтения `app.env`.
 
 ```sh
+node deploy/configure.mjs --new /etc/catarium/setup.env /etc/catarium/app.env
+node deploy/configure.mjs --check /etc/catarium/app.env
 node --env-file=/etc/catarium/app.env deploy/runtime-check.mjs
+node --env-file=/etc/catarium/app.env deploy/check-mail.mjs
 node --env-file=/etc/catarium/app.env deploy/preflight.mjs
 ```
 
-Первая проверка сверяет роль и доступ ко всем необходимым таблицам. Вторая проверяет состав учебной базы, настройки и соединение с SMTP. Для проверки доставки потребуется регистрация со входом в почтовый ящик.
+`--new` создаёт `app.env` с правами `0600`. Команда не перезаписывает файл и не выводит секреты. Для повторной проверки начните с `--check`. После проверки оставьте только рабочий файл и защищённую резервную копию. Уберите временный `setup.env` по правилам вуза.
+
+Проверки сверяют настройки, права приложения, состав учебной базы и соединение с SMTP. Для проверки доставки потребуется регистрация со входом в почтовый ящик.
 
 ## Службы и HTTPS
 
@@ -187,12 +195,17 @@ read -rsp 'URL базы для оператора: ' OPERATOR_DATABASE_URL
 echo
 export OPERATOR_DATABASE_URL
 export NEXTAUTH_URL=https://catarium.university.example
-node deploy/access.mjs admin admin01 admin01@university.example
-node deploy/access.mjs teacher teacher01 teacher01@university.example
+umask 077
+links=$(mktemp -d) || exit 1
+printf '%s\n' "$links"
+node deploy/access.mjs admin admin01 admin01@university.example > "$links/admin.link"
+node deploy/access.mjs teacher teacher01 teacher01@university.example > "$links/teacher.link"
 unset OPERATOR_DATABASE_URL
 ```
 
-Каждая команда выведет персональную ссылку для установки пароля. Передайте её сотруднику по закрытому каналу. Ссылка действует 30 минут. Администратор входит через `/ru/login` и открывает `/ru/admin`, преподаватель — `/ru/study`. Регистрация по приглашению создаёт студента.
+По умолчанию ссылка ведёт на русскую страницу. Для английского или китайского языка перед вызовом `access.mjs` задайте `export ACCOUNT_LOCALE=en` или `export ACCOUNT_LOCALE=zh`.
+
+Каждый файл содержит одну персональную ссылку для установки пароля. Передайте её сотруднику по закрытому каналу. Ссылка действует 30 минут. Администратор входит через `/ru/login` и открывает `/ru/admin`, преподаватель — `/ru/study`. Регистрация по приглашению создаёт студента.
 
 <details>
 <summary>Команды оператора для существующих учётных записей</summary>

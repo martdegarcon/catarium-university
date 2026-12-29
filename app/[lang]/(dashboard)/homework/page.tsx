@@ -1,4 +1,5 @@
 "use client";
+import { registryLabel } from "@/lib/registry-label";
 import { courseLabel } from "@/lib/course-labels";
 import { useUiText } from "@/hooks/use-ui-text";
 
@@ -220,12 +221,15 @@ function ReviewFacts({ result }: { result: Key }) {
               {calendarLabel(s.date, locale)} {s.clock}
             </time>
             {" · "}
-            {s.author.name}
+            {registryLabel(s.author.name, locale)}
             {" · "}
             {s.title}
           </summary>
           <p className="mt-3 text-muted-foreground">
-            {[s.author.role, s.author.party].filter(Boolean).join(" · ")}
+            {[s.author.role, s.author.party]
+              .map((v) => registryLabel(v ?? "", locale))
+              .filter(Boolean)
+              .join(" · ")}
             {s.author.politician && (
               <>
                 {" · "}
@@ -268,8 +272,14 @@ const names = {
 function Status({ s, w }: { s: Student; w: Work }) {
   const { locale } = useDictionary();
   const tr = useUiText();
-  if (s.unavailable) return <span>Временно недоступно</span>;
-  if (s.locked) return <span>Не открыто</span>;
+  if (s.unavailable)
+    return (
+      <span>
+        {tr("Временно недоступно", "Temporarily unavailable", "暂时不可用")}
+      </span>
+    );
+  if (s.locked)
+    return <span>{tr("Не открыто", "Not released yet", "尚未开放")}</span>;
   const last = s.history[0],
     late = last?.submitted_at ? last.late : w.overdue && !s.paused;
   return (
@@ -294,7 +304,9 @@ function Status({ s, w }: { s: Student; w: Work }) {
       </span>
       {late && (
         <span className="text-destructive">
-          {last?.submitted_at ? "Сдано позже срока" : "Срок прошёл"}
+          {last?.submitted_at
+            ? tr("Сдано позже срока", "Submitted late", "已逾期提交")
+            : tr("Срок прошёл", "Past due", "已过截止日期")}
         </span>
       )}
     </div>
@@ -318,7 +330,7 @@ function Instructions({
     <div className="space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h2 className="min-w-0 flex-1 basis-64 text-2xl font-semibold tracking-tight [overflow-wrap:anywhere]">
-          {spec.title || "Без названия"}
+          {spec.title || ui("Без названия", "Untitled", "未命名")}
         </h2>
         {edit && (
           <Button type="button" size="sm" variant="outline" onClick={edit}>
@@ -382,8 +394,8 @@ function Instructions({
           <p>
             {ui(
               "Одна строка CSV соответствует человеку. В списках разделитель «|». В пределах каждой выборки считайте человека один раз. Для пустого знаменателя введите «н/д».",
-              "Each CSV row represents one person. Lists use the vertical bar as a separator. Count each person only once per sample. If the denominator is zero, enter “н/д”.",
-              "CSV 每行代表一人。列表使用竖线分隔。每个样本中每人只计算一次。分母为零时输入“н/д”。",
+              "Each CSV row represents one person. Lists use the vertical bar as a separator. Count each person only once per sample. If the denominator is zero, enter “N/A”.",
+              "CSV 每行代表一人。列表使用竖线分隔。每个样本中每人只计算一次。分母为零时输入“不适用”。",
             )}
           </p>
           {spec.fields.some((f) => f.flag) && (
@@ -419,7 +431,8 @@ function Instructions({
             .filter(isResearch)
             .map((t) => (
               <p key={t}>
-                <b>{courseLabel(tables[t], locale)}.</b> {researchHint(t, locale)}
+                <b>{courseLabel(tables[t], locale)}.</b>{" "}
+                {researchHint(t, locale)}
               </p>
             ))}
           <p>
@@ -468,8 +481,8 @@ function Instructions({
             {!!spec.formulas &&
               ui(
                 "В формулах используйте ответы на указанные вопросы, округлённые до сотых. При делении на ноль или пропуске в формуле укажите «н/д».",
-                "Use the specified answers rounded to two decimal places in formulas. For division by zero or missing values enter “н/д”.",
-                "公式中使用指定答案并保留两位小数。除数为零或数值缺失时输入“н/д”。",
+                "Use the specified answers rounded to two decimal places in formulas. For division by zero or missing values enter “N/A”.",
+                "公式中使用指定答案并保留两位小数。除数为零或数值缺失时输入“不适用”。",
               )}{" "}
             {spec.tables?.some(
               (t) => t === "partyMembers" || t === "ministryMembers",
@@ -481,8 +494,8 @@ function Instructions({
               )}{" "}
             {ui(
               "Условия объединяются по «и». В списках «=» означает наличие значения. Пропуски исключайте из числовых расчётов. При пустой выборке количество равно 0, для неопределённых долей и числовых расчётов введите «н/д». Округляйте итог до сотых.",
-              "All conditions must hold. In lists, “=” means the list contains the value. Exclude missing numeric values. An empty sample has a count of 0. For undefined shares and numeric results, enter “н/д”. Round to two decimal places.",
-              "所有条件需同时满足。列表中“=”表示包含该值。数值计算忽略缺失值。空样本的计数为 0。比例或数值无法计算时输入“н/д”。结果保留两位小数。",
+              "All conditions must hold. In lists, “=” means the list contains the value. Exclude missing numeric values. An empty sample has a count of 0. For undefined shares and numeric results, enter “N/A”. Round to two decimal places.",
+              "所有条件需同时满足。列表中“=”表示包含该值。数值计算忽略缺失值。空样本的计数为 0。比例或数值无法计算时输入“不适用”。结果保留两位小数。",
             )}{" "}
             {spec.controls &&
               ui(
@@ -815,7 +828,7 @@ function Publish({
                         .filter((t) => t.intro === 3)
                         .map((t) => (
                           <option key={t.id} value={t.id}>
-                            {t.party}
+                            {registryLabel(t.party ?? "", locale)}
                           </option>
                         ))}
                     </select>
@@ -1517,7 +1530,7 @@ function Editor({
                 required
                 name="answer"
                 className={control + " h-9 dark:bg-input/30 border-input"}
-                defaultValue={a?.answers[i] ?? ""}
+                defaultValue={registryLabel(a?.answers[i] ?? "", locale)}
               >
                 <option value="">{ui("Выберите", "Select", "请选择")}</option>
                 <option value="1">{ui("Да", "Yes", "是")}</option>
@@ -1535,7 +1548,7 @@ function Editor({
                   "Enter a value",
                   "输入数值",
                 )}
-                defaultValue={a?.answers[i] ?? ""}
+                defaultValue={registryLabel(a?.answers[i] ?? "", locale)}
               />
             )}
           </label>
@@ -1945,7 +1958,9 @@ function Detail({
           <Button asChild variant="outline" size="sm">
             <a
               href={
-                "/api/homework/export?work=" +
+                "/api/homework/export?locale=" +
+                locale +
+                "&work=" +
                 w.id +
                 (teacher ? "&assignment=" + s.assignment : "")
               }
@@ -1964,7 +1979,7 @@ function Detail({
           {w.spec.tables?.map((t) => (
             <Button key={t} asChild variant="outline" size="sm">
               <a
-                href={`/api/homework/export?work=${w.id}&table=${t}&assignment=${s.assignment}`}
+                href={`/api/homework/export?locale=${locale}&work=${w.id}&table=${t}&assignment=${s.assignment}`}
                 download
               >
                 <Download />
@@ -1985,7 +2000,14 @@ function Detail({
           {w.spec.tables?.filter(isSourceTable).map((t) => (
             <Button key={t} asChild size="sm">
               <a
-                href={"/api/homework/export?work=" + w.id + "&table=" + t}
+                href={
+                  "/api/homework/export?locale=" +
+                  locale +
+                  "&work=" +
+                  w.id +
+                  "&table=" +
+                  t
+                }
                 download
               >
                 <Download />
@@ -1995,7 +2017,10 @@ function Detail({
           ))}
           {w.spec.source && !w.spec.tables && (
             <Button asChild size="sm">
-              <a href={"/api/homework/export?work=" + w.id} download>
+              <a
+                href={"/api/homework/export?locale=" + locale + "&work=" + w.id}
+                download
+              >
                 <Download />
                 {ui(
                   "Данные задания · CSV",
@@ -2012,7 +2037,7 @@ function Detail({
                 w.spec.source !==
                   ui("Политики", "Politicians", "政治人物"))) && (
               <Button asChild variant="outline" size="sm">
-                <a href="/api/homework/export" download>
+                <a href={"/api/homework/export?locale=" + locale} download>
                   <Download />
                   {w.spec.source
                     ? ui(
@@ -2262,7 +2287,11 @@ export default function Homework() {
               : "Загрузка прервана. Повторите попытку."
           : e instanceof Error
             ? e.message
-            : "Сбой соединения",
+            : {
+                ru: "Сбой соединения",
+                en: "Connection failed",
+                zh: "连接失败",
+              }[locale],
       );
     } finally {
       wait(false);
