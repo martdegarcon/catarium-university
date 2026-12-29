@@ -1,0 +1,25 @@
+[Unit]
+Description=Catarium university worker %i
+PartOf=catarium.service
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=catarium
+Group=catarium
+WorkingDirectory=/opt/catarium/current
+EnvironmentFile=/etc/catarium/app.env
+Environment=CATARIUM_CALENDAR=off NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p %i
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/catarium/current/.next/cache
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,45 @@
+account	Регистрация и восстановление пароля
+auth/[...nextauth]	Вход, сеанс и выход NextAuth
+profile	Данные профиля и аватар
+settings	Смена пароля и языка
+admin/catalog	Общий каталог, проверка и запись XLSX
+catalog/images/[sha]	Изображение каталога по хешу
+portal	Обращения и операции администратора
+study	Группы, вступление, просмотр и смена дня
+curriculum	Чтение плана, управление и выдача шагов
+events	События, опросы, паузы и запуск кризиса
+scenarios/templates	Библиотека, создание, правка и копия
+scenarios/preview	GET для кризиса, POST для версии
+scenarios/runs	Подтверждение запуска по прогнозу
+homework	Банк, работы, сдача и решения
+homework/builder	Поля, предпросмотр и запись шаблона
+homework/preview	Получатели и проверка перед выдачей
+homework/edition	Выбор и закрытие архива работы
+homework/export	Доступная выгрузка исходных строк CSV
+homework/file	Скачивание вложения по id
+homework/grades	Ведомость в JSON или XLSX
+course-materials	Редакция и XLSX одной записи
+course-materials/exchange	Работа с книгами, CSV и формой
+course-materials/news	Пример, чтение и публикация ленты
+consequences	Сведения по scope и key, журнал и граф
+politics/government	Состав правительства
+politics/ministries	Список ведомств
+politics/ministries/[id]	Карточка ведомства
+politics/parties	Список партий
+politics/parties/[id]	Карточка партии
+politics/politicians	Состав политиков
+politics/politicians/[id]	Карточка политика
+politics/statistics	Сводные данные раздела политики
+news	Доступные выпуски и архив
+news/[id]	Материал по ID
+news/current-day	currentDay, groupDay?, revision, publication
+news/initial	Начальная загрузка с archiveLimit
+news/archive	Архив по offset и limit
+news/update	Текущий выпуск без архива
+labor-market/companies	Список компаний
+labor-market/companies/[id]	Карточка компании
+labor-market/news	Публикации рынка труда
+labor-market/news/[id]	Статья рынка труда
+labor-market/vacancies	Вакансии текущего варианта
+labor-market/vacancies/[id]	Карточка вакансии
+course-materials/publication	Проверка, публикация и отмена пакета

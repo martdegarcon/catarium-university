@@ -1,0 +1,350 @@
+7
+Аптеки ждут 12 партий лекарств.|Pharmacies await 12 batches.|药房等待12批药品。
+На двух накладных разошлись номера серий.|Two delivery notes have conflicting serial numbers.|两份送货单的批号不符。
+Клиники просят выпустить проверенные партии отдельно.|Clinics request separate release of verified batches.|诊所要求先放行已核验的批次。
+Десять партий приняты, две отправлены на дополнительную проверку.|Ten batches cleared, two sent for further checks.|十批通过，两批送复查。
+Доказывает ли ошибка в документах дефект товара?|Does a paperwork error prove a product defect?|单据错误能否证明产品有缺陷？
+Требует от поставщика оплатить проверку и сохранить отпускные цены.|Make the supplier pay and freeze prices.|要求供应商承担复查费并维持原价。
+Предлагает делить расходы с сетью аптек после разбора причин.|Share costs with pharmacies after investigating the cause.|查明原因后由药房和供应商分摊费用。
+
+8
+Новая линия даёт островам 20 каналов связи.|The new cable adds 20 channels.|新海缆新增20条信道。
+Оператор готов арендовать сразу 16 каналов.|One operator offers to lease 16 channels.|一家运营商愿租用16条。
+Школы и больницы запросили восемь каналов.|Schools and hospitals request eight channels.|学校和医院申请八条。
+Первый договор подписан на 12 каналов, восемь оставлены в резерве.|The first lease covers 12 channels, leaving eight in reserve.|首份合同租出12条，预留八条。
+Сколько каналов пришлось исключить из первой заявки?|How many channels were cut from the first bid?|首份申请被削减了多少条信道？
+Предлагает бесплатно закрепить резерв за социальными учреждениями.|Reserve free capacity for public services.|主张为公共机构免费保留信道。
+Настаивает на льготной аренде с оплатой обслуживания.|Charge discounted rent to cover upkeep.|主张收取优惠租金以支付维护费。
+
+9
+На тропе открывают 120 мест в день.|The trail will admit 120 visitors daily.|步道每天开放120个名额。
+Туроператоры просят отдать им 90 мест.|Tour operators request 90 slots.|旅行社要求90个名额。
+Жители требуют сохранить свободный проход к источнику.|Residents demand free access to the spring.|居民要求保留通往泉水的免费通道。
+Продано 80 билетов, проход к источнику вынесен за турникет.|Eighty tickets sold. The spring now has a separate entrance.|售出80张票，泉水另设入口。
+Почему билеты не отражают всю нагрузку на тропу?|Why do tickets understate trail use?|为何票数不能反映全部客流？
+Требует передать квоты сельским советам.|Let village councils allocate slots.|要求村委会分配名额。
+Предлагает единый аукцион для операторов всего архипелага.|Hold one auction for all island operators.|建议全群岛统一拍卖名额。
+
+10
+На Сее установили 15 датчиков уровня воды.|Fifteen river gauges were installed on the Seya.|谢亚河安装了15个水位计。
+После паводка три станции перестали передавать данные.|Three stations went silent after flooding.|洪水后有三站停止传输。
+Ниже по течению на двух участках остались только ручные замеры.|Two downstream sites now rely on manual readings.|下游两处仅剩人工测量。
+Два датчика заменили, третий ждёт доставки.|Two gauges were replaced. One is awaiting delivery.|已换两个，第三个待交付。
+Как пропуски повлияют на оценку пика паводка?|How might missing readings affect the estimated flood peak?|数据缺失会如何影响洪峰估计？
+Требует резервных станций на обоих берегах.|Install backup stations on both banks.|要求两岸均设备用站。
+Предлагает один мобильный резерв для всей долины.|Share one mobile backup across the valley.|建议全流域共用一个移动备用站。
+
+11
+Четыре маяка переходят на дистанционное управление.|Four beacons are switching to remote control.|四座灯塔将改为远程控制。
+В тумане связь с одним маяком прервалась на 50 минут.|One beacon lost contact for 50 minutes in fog.|雾中一座灯塔失联50分钟。
+Порт вызвал аварийную смену и задержал два выхода.|The port called in a relief crew and delayed two sailings.|港口召集应急班组，两班船延误。
+Связь восстановили. Дежурная бригада остаётся на неделю.|Contact resumed. A crew stays for one week.|通信恢复，值班组留守一周。
+Какие издержки автоматизации не видны в фонде зарплаты?|Which automation costs are absent from payroll?|哪些自动化成本未计入工资？
+Требует постоянного смотрителя на каждом маяке.|Keep a permanent keeper at every beacon.|要求每座灯塔常驻人员。
+Предлагает одну выездную бригаду на четыре объекта.|Use one mobile crew for all four sites.|建议四座共用一个机动组。
+
+12
+Верфь заказала 600 метров парусины.|The yard ordered 600 metres of sailcloth.|船厂订购600米帆布。
+Местные мастерские могут поставить 400 метров в срок.|Local workshops can supply 400 metres on time.|本地作坊能按期交付400米。
+Внешний подрядчик предлагает остаток на 15% дешевле местной цены.|An outside supplier offers the rest at 15% below local price.|外地供应商报价低于本地15%。
+Верфь приняла 400 местных и 200 привозных метров.|The yard received 400 local and 200 imported metres.|船厂接收本地400米、外购200米。
+Какова экономия по всему заказу без транспортных расходов?|What is the overall saving before freight?|不计运费，整单节省多少？
+Предлагает закупать всю ткань по минимальной цене.|Buy all cloth at the lowest bid.|建议全部按最低价采购。
+Требует гарантировать местным ткачам две трети заказа.|Guarantee local weavers two thirds of the order.|要求本地织工至少获得三分之二订单。
+
+13
+Шесть турбин проходят испытания на северном побережье.|Six turbines are on trial on the north coast.|北岸试运行六台风机。
+Орнитологи нашли путь перелёта у двух установок.|A flight corridor passes two turbines.|两台风机靠近候鸟通道。
+Энергетики испытали ночную остановку спорной пары.|Engineers tested overnight shutdowns of the pair.|工程师试行夜间停运两台风机。
+Сеть купила 92 из плановых 100 МВт·ч. Наблюдения продолжаются.|The grid bought 92 of 100 planned MWh. Monitoring continues.|电网购入计划100兆瓦时中的92，监测仍在继续。
+Можно ли весь недобор объяснить остановками?|Can shutdowns explain the entire shortfall?|缺口能否全部归因于停机？
+Требует останавливать обе турбины весь сезон миграции.|Stop both turbines throughout migration.|要求整个迁徙季停运两台。
+Предлагает отключать их только при обнаружении стаи.|Stop only when a flock is detected.|建议仅在发现鸟群时停机。
+
+14
+Питомник заложил 40 гряд риса для восьми хозяйств.|A nursery planted 40 rice beds for eight farms.|育苗场为八户农场种植40畦水稻。
+Солёная вода повредила десять гряд.|Salt water damaged ten beds.|海水损害十畦。
+Три малых хозяйства не имеют собственных запасов.|Three small farms have no reserves.|三家小农场没有储备。
+Пригодны 30 гряд. Поставки разбили на две очереди.|Thirty beds are usable. Deliveries will occur in two rounds.|可用30畦，分两批交付。
+Как распределить дефицит между хозяйствами разного размера?|How should unequal farms share the shortage?|规模不同的农场如何分担短缺？
+Предлагает сначала обеспечить хозяйства без запасов.|Serve farms without reserves first.|建议优先供应无储备农场。
+Настаивает на выдаче строго по долям предоплаты.|Allocate strictly by advance payments.|主张按预付款比例分配。
+
+15
+Школы заказали 3000 атласов Итугума.|Schools ordered 3,000 atlases of Itugum.|学校订购3000本伊图古姆地图册。
+В 600 отпечатанных экземплярах нет двух малых островов.|Two small islands are missing from 600 printed copies.|600本已印地图册漏标两座小岛。
+Учителя предложили вкладыш с уточнённой картой.|Teachers suggested a corrected map insert.|教师建议夹入修订地图。
+Школы получили 2400 новых атласов и 600 с вкладышем.|Schools received 2,400 revised atlases and 600 with inserts.|学校收到2400本修订版和600本附页版。
+Какая доля тиража потребовала исправления?|What share of the print run needed correction?|多少比例的印本需更正？
+Требует открыть цифровой оригинал для независимой проверки.|Release the digital master for public review.|要求公开电子原版供核查。
+Предлагает оплачивать проверку одного контрольного экземпляра до печати.|Fund a single proof review before printing.|建议印前付费审核一本样书。
+
+16
+Передвижная клиника планирует объехать девять посёлков.|A mobile clinic plans to visit nine villages.|流动诊所计划走访九个村庄。
+Две машины не подходят для горных дорог.|Two vehicles cannot handle mountain roads.|两辆车无法行驶山路。
+Три посёлка остались вне первого маршрута.|Three villages were left off the initial route.|三个村庄未列入首轮路线。
+Одну машину переоборудовали. Маршрут охватил восемь посёлков.|One vehicle was refitted. The route reached eight villages.|改装一辆后覆盖八个村庄。
+Чем охват посёлков отличается от охвата населения?|How does village coverage differ from population coverage?|村庄覆盖率与人口覆盖率有何区别？
+Требует ежемесячных выездов даже в самый дальний посёлок.|Guarantee monthly visits even to the remotest village.|要求每月前往最偏远村庄。
+Предлагает оплачивать поездки жителей последнего посёлка в районный центр.|Subsidise travel to the district clinic for the remaining village.|建议补贴最后一村居民前往区诊所。
+
+17
+Паромная линия добавляет четыре рейса по выходным.|The ferry line is adding four weekend crossings.|渡轮周末增开四班。
+Из 200 новых мест гостиницы забронировали 150.|Hotels booked 150 of 200 additional seats.|酒店预订新增200个座位中的150个。
+Жители попросили выделять 80 мест для местных поездок.|Residents requested 80 seats for local trips.|居民要求预留80个本地名额。
+Гостиницы вернули 30 мест в общую продажу.|Hotels released 30 seats back to general sale.|酒店退回30个座位公开销售。
+Гарантирует ли общая продажа доступ местным жителям?|Does general sale ensure local access?|公开售票能否保证居民购票？
+Требует именной квоты для жителей островов.|Reserve named tickets for island residents.|要求为岛民保留实名票。
+Предлагает продавать все места в порядке очереди.|Sell every seat first come, first served.|建议所有座位先到先得。
+
+18
+Опреснитель рассчитан на 900 кубометров в сутки.|The plant is rated at 900 cubic metres a day.|淡化厂设计日产900立方米。
+Засорение фильтров снизило выпуск до 600 кубометров.|Clogged filters cut output to 600 cubic metres.|滤芯堵塞使日产降至600立方米。
+Гостиницы просят сохранить поставки в разгар сезона.|Hotels ask for uninterrupted peak-season supply.|酒店要求旺季维持供水。
+После замены фильтров выпуск достиг 840 кубометров в сутки.|New filters restored daily output to 840 cubic metres.|更换滤芯后日产恢复至840立方米。
+Насколько выпуск восстановился относительно потери?|What fraction of lost output was recovered?|损失产能恢复了多少？
+Требует ограничить полив гостиничных садов при дефиците.|Restrict hotel irrigation during shortages.|要求缺水时限制酒店花园灌溉。
+Предлагает повышенный тариф вместо запрета полива.|Use peak pricing instead of an irrigation ban.|建议以高峰水价代替禁灌。
+
+19
+Артель подготовила к продаже 80 тонн морской соли.|A cooperative prepared 80 tonnes of sea salt for sale.|合作社备售80吨海盐。
+Экспортёр просит 60 тонн, местные цеха — 35.|An exporter wants 60 tonnes and local plants want 35.|出口商需60吨，本地工厂需35吨。
+Переработчики предупреждают о простое при недопоставке.|Processors warn of downtime if supply falls short.|加工厂警告供货不足将停工。
+На экспорт ушло 50 тонн, цехам осталось 30.|Exports took 50 tonnes, leaving 30 for local plants.|出口50吨，本地剩余30吨。
+Как распределился дефицит между покупателями?|How was the shortage split between buyers?|两类买家如何分担缺口？
+Предлагает отдать приоритет более дорогому экспортному заказу.|Prioritise the higher export bid.|建议优先高价出口订单。
+Требует сначала покрывать потребности местных цехов.|Meet local processing needs first.|要求优先满足本地加工需求。
+
+20
+Архив нашёл 90 минут хроники старого порта.|Archivists found 90 minutes of port footage.|档案馆发现90分钟老港口影像。
+На 30 минутах записи видны семьи портовых рабочих.|Workers’ families appear in 30 minutes of footage.|其中30分钟出现港工家属。
+Семьи просят согласовать публичный показ.|Families request a say in public screenings.|家属要求公映前征求意见。
+Студия лицензировала 60 минут без семейных сцен.|The studio licensed 60 minutes without family scenes.|制片厂授权60分钟不含家庭场景的影像。
+Чьи свидетельства исчезли из публичной версии?|Whose accounts are missing from the public cut?|公开版缺少哪些人的经历？
+Предлагает дать семьям право снять фрагменты с показа.|Let families withdraw scenes.|建议允许家属撤回片段。
+Предлагает выпускать спорные сцены с размытыми лицами.|Release disputed footage with faces blurred.|建议模糊面部后发布争议影像。
+
+21
+Холодильные склады расходовали 500 МВт·ч в месяц.|Cold stores used 500 MWh a month.|冷库每月用电500兆瓦时。
+После настройки оборудования расход составил 425 МВт·ч.|After tuning, consumption fell to 425 MWh.|调试后用电降至425兆瓦时。
+Объём хранения одновременно сократился на 20%.|Stored volume also fell by 20%.|同期库存量减少20%。
+Счёт за электричество снизился, премию за эффективность отложили.|The electricity bill fell. The efficiency bonus was deferred.|电费下降，节能奖金暂缓发放。
+Что произошло с расходом на единицу продукции?|What happened to energy use per unit?|单位产品用电量如何变化？
+Предлагает считать премию по расходу на тонну.|Base the bonus on energy per tonne.|建议按每吨耗电量计奖。
+Требует выплатить обещанную долю экономии по счёту.|Pay workers their promised share of bill savings.|要求按电费节余兑现奖金。
+
+22
+Радиостанция выделяет 60 минут вечернего эфира.|A station has 60 minutes of evening airtime.|电台安排60分钟晚间节目。
+Пять партий запросили по 15 минут.|Five parties requested 15 minutes each.|五个政党各要求15分钟。
+Редакция резервирует десять минут для проверки фактов.|Editors reserve ten minutes for fact-checking.|编辑部预留十分钟核查事实。
+Каждая партия получила десять минут. Редакционный блок сохранили.|Each party received ten minutes. Fact-checking stayed.|各党获得十分钟，保留核查环节。
+Как изменится доступ к эфиру при распределении по мандатам?|How would seat-based allocation change airtime?|按议席分配会怎样改变发言时间？
+Требует равного времени для всех пяти партий.|Give all five parties equal time.|要求五党平分时间。
+Настаивает на распределении по итогам выборов.|Allocate airtime by election results.|主张按选举结果分配时间。
+
+23
+Выездная служба получила контракт на 300 осмотров.|A field team contracted for 300 examinations.|巡诊队签约完成300次检查。
+В очередь записались 360 человек.|The waiting list reached 360 people.|预约人数达到360人。
+Из первых 300 записавшихся 45 не пришли.|Of the first 300 bookings, 45 did not attend.|首批300人中45人未到。
+Из резерва пригласили 30 человек. Проведено 285 осмотров.|Thirty replacements attended, bringing the total to 285.|候补30人到场，共完成285次检查。
+Сколько заявителей не получили услугу и сколько мест пустовало?|How many applicants went unserved and how many slots were unused?|多少人未获服务，多少名额空置？
+Предлагает резервировать места для удалённых деревень.|Reserve slots for remote villages.|建议为偏远村庄留位。
+Требует единого списка ожидания по времени регистрации.|Use one waiting list ordered by registration time.|主张按报名时间统一候补。
+
+24
+Школа ремёсел набирает 24 ученика.|A craft school is recruiting 24 learners.|工艺学校招收24名学员。
+Платное обучение могут позволить себе 16 кандидатов.|Sixteen applicants can pay tuition.|16人能负担学费。
+Гончары готовы бесплатно вести восемь мест при оплате материалов.|Potters offer eight tuition waivers if supplies are funded.|陶工愿免八人学费，但需资助材料。
+Меценат оплатил материалы для шести учеников. Занято 22 места.|A donor funded supplies for six. Enrolment reached 22.|捐赠者资助六人材料，录取22人。
+Как отделить нехватку спроса от нехватки финансирования?|How can weak demand be distinguished from inadequate funding?|如何区分需求不足与资金不足？
+Предлагает покрыть дефицит повышением платы в следующем наборе.|Raise tuition for the next intake to cover costs.|建议下期提高学费弥补缺口。
+Требует муниципальных стипендий для двух оставшихся мест.|Fund municipal scholarships for the two vacant places.|要求市政府资助剩余两个名额。
+
+25
+План островной авиации включает 20 рейсов в неделю.|The island schedule lists 20 weekly flights.|岛际航班每周计划20班。
+Туман отменил пять вылетов.|Fog grounded five departures.|大雾导致五班取消。
+По трём направлениям доступен паром, по двум замены нет.|Three routes have ferries and two have no alternative.|三条航线有渡轮替代，两条没有。
+За все пять рейсов вернули деньги. Два маршрута остались без сообщения.|All five flights were refunded. Two routes remain disconnected.|五班均退款，两条线路仍中断。
+Почему число возвратов не измеряет транспортную доступность?|Why do refunds fail to measure connectivity?|退款数量为何不能衡量交通可达性？
+Требует резервных рейсов на острова без паромов.|Guarantee backup flights to islands without ferries.|要求为无渡轮岛屿安排备用航班。
+Предлагает субсидировать рейсы лишь при достаточной загрузке.|Subsidise only flights meeting a load threshold.|建议仅补贴达到客座率门槛的航班。
+
+26
+За месяц при перекачке теряли 40 тонн сырья.|Monthly transfer losses were 40 tonnes.|每月输送损失40吨原料。
+Новый учёт выявил расхождения на трёх линиях.|New meters flagged discrepancies on three lines.|新计量发现三条管线数据不符。
+На одной линии обнаружили ошибку прибора.|One line had a faulty meter.|一条管线存在仪表误差。
+Учтённые потери снизились до 16 тонн, из них 6 тонн требуют сверки.|Recorded losses fell to 16 tonnes, six still under review.|账面损失降到16吨，其中六吨待核查。
+Какая часть снижения может быть изменением учёта?|How much of the decrease might reflect measurement changes?|降幅中有多少可能来自计量变化？
+Требует независимой проверки всех трёх линий.|Independently audit all three lines.|要求独立核查三条管线。
+Предлагает проверять только линию с неисправным прибором.|Audit only the line with the faulty meter.|建议只核查仪表故障管线。
+
+27
+В архиве оцифровывают 500 островных карт.|An archive is digitising 500 island maps.|档案馆计划数字化500张岛屿地图。
+Влага повредила 80 листов.|Moisture damaged 80 sheets.|80张受潮。
+Реставраторы спасли 50 повреждённых карт.|Conservators recovered 50 damaged maps.|修复人员抢救了50张。
+Готовы 470 копий. На 30 листах утрачены подписи.|There are 470 usable copies. Thirty maps lost their labels.|470份可用，30张标注丢失。
+Какие районы могут оказаться недопредставлены в архиве?|Which areas might be underrepresented in the archive?|档案中哪些地区可能代表不足？
+Предлагает открыть неполные копии для коллективной расшифровки.|Publish incomplete scans for collaborative transcription.|建议公开残缺扫描件开展协作辨识。
+Требует публиковать только проверенные материалы.|Release verified material only.|要求仅发布核验完毕的资料。
+
+28
+Рыбаки заявили улов в 120 тонн.|Fishers declared a catch of 120 tonnes.|渔民申报捕捞120吨。
+На причалах взвесили 108 тонн.|Quayside scales recorded 108 tonnes.|码头称重108吨。
+Артели предъявили накладные на восемь тонн прямых поставок.|Cooperatives documented eight tonnes of direct deliveries.|合作社出示八吨直供单据。
+Четыре тонны остались без подтверждения. Новая тара сократила порчу.|Four tonnes remain unverified. New crates reduced spoilage.|四吨仍待核实，新包装减少损耗。
+Можно ли считать весь разрыв незаконным выловом?|Can the entire gap be called illegal fishing?|差额能否全部视为非法捕捞？
+Требует отслеживать каждую партию до покупателя.|Track every shipment to its buyer.|要求每批追踪至买家。
+Предлагает выборочные проверки при крупных расхождениях.|Use spot checks for large discrepancies.|建议仅在重大差异时抽查。
+
+29
+На мосту меняют три пролёта по очереди.|Three bridge spans will be replaced in sequence.|桥梁分批更换三跨。
+Объезд добавил автобусам 18 минут.|The detour added 18 minutes to bus trips.|绕行使公交多耗时18分钟。
+Перевозчики просят открыть готовую полосу для автобусов.|Operators seek bus access to the finished lane.|客运公司要求开放完工车道供公交使用。
+Первый пролёт принят. Пробный проезд сократил объезд до семи минут.|The first span passed inspection. A trial cut the delay to seven minutes.|首跨验收通过，试行后延误缩短至七分钟。
+Как оценить экономию времени всех пассажиров?|How would you estimate total passenger time saved?|如何估算全体乘客节省的时间？
+Требует оставить полосу для местных автобусов.|Reserve the lane for local buses.|要求车道专供本地公交。
+Предлагает платные окна для грузовых машин между рейсами.|Sell freight slots between bus services.|建议在公交间隔时段有偿开放货运。
+
+30
+Банк выбирает две деревни из пяти для открытия отделений.|A bank will choose two of five villages for branches.|银行从五村中选两村开设网点。
+В крупнейших деревнях уже есть банкоматы.|The largest villages already have cash machines.|最大的村庄已有自动取款机。
+Два дальних посёлка сообщают о двухчасовой дороге до кассы.|Two remote villages report two-hour trips to a teller.|两个偏远村庄到柜台需两小时。
+Открыты одно центральное и одно удалённое отделение.|One central and one remote branch opened.|中心村和偏远村各开一家。
+Какая метрика лучше отражает доступность банковских услуг?|Which metric best captures banking access?|什么指标最能反映银行服务可达性？
+Предлагает выбирать места по максимальному времени в пути.|Prioritise the longest journeys.|建议优先照顾路程最长的村庄。
+Требует выбирать по ожидаемому числу операций.|Prioritise projected transaction volume.|主张按预计业务量选址。
+
+31
+Порту поручили перевезти 60 контейнеров медикаментов.|The port must move 60 medicine containers.|港口承运60箱药品。
+В первую смену доступны 40 мест.|The first shift has 40 slots.|首班只有40个名额。
+Больницы запросили приоритет для 25 контейнеров.|Hospitals request priority for 25 containers.|医院申请优先运送25箱。
+Срочные грузы отправлены полностью, ещё 20 контейнеров ушли второй сменой.|All urgent cargo departed first. Twenty containers went on the second shift.|急件全部先发，20箱由次班运出。
+Сколько несрочных контейнеров вошло в первую отправку?|How many nonurgent containers left on the first shift?|首班运出多少非急件？
+Предлагает продавать свободные места по срочному тарифу.|Sell remaining slots at express rates.|建议按加急价出售余位。
+Требует сохранить обычную цену для всех больниц.|Maintain standard fees for every hospital.|要求所有医院均按普通费率付费。
+
+32
+На трёх островах открываются новые аптеки.|Three islands are getting pharmacies.|三个岛屿开设新药房。
+На первом острове зарегистрировали 180 покупок, на двух других вместе 120.|One island recorded 180 purchases and the other two together recorded 120.|首岛180笔交易，另两岛合计120笔。
+Врачи отмечают, что часть покупателей приезжает с соседних островов.|Doctors report customers travelling from neighbouring islands.|医生指出部分顾客来自邻岛。
+Все три точки сохранены на квартал. Адреса покупателей не собирали.|All three branches stay for a quarter. Customer addresses were not recorded.|三店保留一季度，未采集顾客住址。
+Почему покупки нельзя приравнивать к числу обслуженных жителей?|Why are purchases not a count of residents served?|为何交易笔数不能等同服务居民数？
+Требует одинаковых часов работы на всех островах.|Keep identical hours on every island.|要求各岛营业时间相同。
+Предлагает распределять смены по числу покупок.|Assign shifts by transaction volume.|建议按交易量排班。
+
+33
+Устойчивый сигнал есть на пяти из восьми перевалов.|Five of eight passes have reliable reception.|八个山口中五个信号稳定。
+На монтаж одного ретранслятора претендуют три района.|Three districts compete for a single relay.|三个地区争取一座中继站。
+Высокая площадка покрывает два перевала, но требует зимнего обслуживания.|The high site covers two passes but needs winter servicing.|高处可覆盖两个山口，冬季需维护。
+После монтажа связь доступна на семи перевалах. Зимних замеров пока нет.|Seven passes have service after installation. Winter data are pending.|安装后覆盖七个山口，冬季数据待测。
+Можно ли считать летнее покрытие круглогодичным?|Can summer coverage stand for year-round service?|夏季覆盖能代表全年吗？
+Требует гарантировать связь на последнем перевале за счёт общего тарифа.|Fund the last pass through a universal tariff.|要求用统一资费保障最后一个山口。
+Предлагает софинансирование со стороны туристических баз.|Ask tourist lodges to share the cost.|建议旅游营地分担费用。
+
+34
+Музей готовит десять экскурсий о мирном договоре.|A museum plans ten tours about the peace treaty.|博物馆筹备十场和平条约导览。
+Восемь маршрутов начинаются в Катарии.|Eight itineraries begin in Katariy.|八条线路从卡塔里出发。
+Экскурсоводы Риума просят включить южные свидетельства.|Rium guides ask to include southern accounts.|里乌姆导游要求纳入南方史料。
+Два маршрута перенесли на юг. Билеты на все десять поступили в продажу.|Two tours moved south. Tickets for all ten went on sale.|两条路线移至南方，十场均已售票。
+Гарантирует ли место старта разнообразие исторических источников?|Does a starting point guarantee diverse historical sources?|出发地点能保证史料多样性吗？
+Требует поровну распределить маршруты между провинциями.|Split departures equally between provinces.|要求两省平分线路。
+Предлагает определять число экскурсий по предварительным продажам.|Set tour numbers by advance sales.|建议按预售量安排场次。
+
+35
+После ливней засорены 12 километров каналов.|Storms clogged 12 kilometres of canals.|暴雨堵塞12公里渠道。
+Техника может расчистить восемь километров до посевной.|Crews can clear eight kilometres before sowing.|播种前可清理八公里。
+Четыре километра проходят вдоль нерестилищ.|Four kilometres border spawning grounds.|四公里紧邻产卵场。
+Расчищены восемь километров вне нерестилищ. Остальные работы отложены.|Eight kilometres outside spawning areas were cleared. The rest were deferred.|清理产卵场外八公里，其余延期。
+Какие последствия отсрочки нужно измерить у фермеров?|Which costs of delay should farms measure?|农户应衡量哪些延期损失？
+Настаивает на запрете работ до конца нереста.|Halt remaining work until spawning ends.|要求产卵期结束前暂停作业。
+Предлагает ручную расчистку сейчас за счёт хозяйств.|Start manual clearing now at farmers’ expense.|建议由农户出资立即人工清理。
+
+36
+Испытание сирен охватывает 25 кварталов.|A siren test covers 25 neighbourhoods.|警报测试覆盖25个街区。
+В 20 кварталах сигнал слышен на улице.|The signal is audible outdoors in 20 districts.|20个街区室外可听见警报。
+Внутри домов сигнал подтвердили лишь 14 кварталов.|Only 14 districts confirmed reception indoors.|仅14个街区确认室内可听见。
+Комиссия приняла протокол с раздельными показателями слышимости.|The commission accepted separate indoor and outdoor figures.|委员会采纳室内外分列数据。
+Почему нельзя складывать две доли слышимости?|Why cannot the two reception rates be added?|为何不能直接相加两种听见率？
+Предлагает дополнить сирены сообщениями на телефоны.|Add phone alerts to sirens.|建议增加手机警报。
+Требует сначала усилить существующие громкоговорители.|Upgrade existing speakers first.|要求优先升级现有扬声器。
+
+37
+Экспортёр забронировал 100 тонн льна.|An exporter booked 100 tonnes of flax.|出口商预订100吨亚麻。
+После сортировки высшему сорту соответствуют 72 тонны.|Only 72 tonnes met the top grade.|分级后72吨达到最高等级。
+Покупатель готов принять 18 тонн второго сорта со скидкой.|The buyer accepts 18 lower-grade tonnes at a discount.|买家愿折价接收18吨二等品。
+Отгружено 90 тонн. Остаток предложили местным ткачам.|Ninety tonnes shipped. The rest was offered to local weavers.|出口90吨，余量向本地织工出售。
+Можно ли по массе отгрузки оценить долю полученной выручки?|Can shipment weight establish the revenue share earned?|能否用发货重量推算实际收入占比？
+Предлагает продать остаток с открытых торгов.|Auction the remaining stock.|建议公开拍卖余货。
+Требует фиксированной льготной цены для местных мастерских.|Set a discounted price for local workshops.|要求为本地作坊设优惠价。
+
+38
+Подстанция хранит 32 резервных аккумулятора.|The substation has 32 backup batteries.|变电站有32块备用电池。
+Восемь не прошли плановую проверку.|Eight failed routine inspection.|八块未通过例检。
+На складе нашли пять совместимых замен.|Five compatible replacements were in stock.|库存中找到五块兼容替代品。
+После замены доступны 29 аккумуляторов. Ещё три заказаны.|Twenty-nine batteries are usable. Three more are on order.|更换后29块可用，另订三块。
+Каких данных не хватает для расчёта времени автономной работы?|What else is needed to estimate backup duration?|估算后备供电时长还需什么数据？
+Предлагает общий запас для нескольких подстанций.|Pool spares across substations.|建议多站共用备件。
+Требует полного комплекта на каждой площадке.|Require a full set at each site.|要求每站配齐全套设备。
+
+39
+Фермеры заказали анализ 60 полей.|Farmers commissioned tests on 60 fields.|农户委托检测60块田地。
+Половина проб взята в одном прибрежном районе.|Half the samples came from one coastal district.|一半样本来自同一沿海地区。
+На побережье повышенная солёность отмечена в 12 пробах, в остальных районах — в трёх.|High salinity appeared in 12 coastal samples and three elsewhere.|沿海12份样本盐度偏高，其他地区三份。
+Отчёт передали заказчикам без общей оценки для провинции.|Clients received the report without a province-wide estimate.|报告交付客户，未给出全省估计。
+С какой оговоркой можно сравнить две выборки?|What caveat applies when comparing the samples?|比较两组样本应注意什么？
+Требует бесплатного повторного обследования малых хозяйств.|Retest small farms free of charge.|要求免费复检小农场。
+Предлагает повторять анализ только за счёт заказчиков.|Charge clients for any retesting.|提议由委托人承担复检费。
+
+40
+Издательство выпустило 1200 переводов островной хроники.|A publisher printed 1,200 translated chronicles.|出版社印制1200本岛屿编年史译本。
+Историки оспорили перевод названия старой границы.|Historians disputed a historical border translation.|历史学者质疑旧边界名称的翻译。
+В библиотеки уже передано 450 книг.|Libraries already received 450 copies.|图书馆已收到450本。
+Для библиотек сделали лист исправлений, остальные 750 экземпляров перепечатали.|Libraries got errata. The other 750 copies were reprinted.|图书馆收到勘误表，另750本重印。
+Как проверить, дошли ли исправления до читателей?|How can readers’ access to corrections be verified?|如何验证读者是否看到更正？
+Требует опубликовать оба перевода с комментариями историков.|Publish both translations with historians’ notes.|要求并列公布两种译文及史家注释。
+Предлагает финансировать одну согласованную редакцию.|Fund one agreed edition.|建议只资助一个审定版本。
+
+41
+Плавучая амбулатория запланировала восемь остановок.|A floating clinic scheduled eight stops.|水上诊所计划停靠八站。
+Из-за волнения судно пропустило две пристани.|Rough seas forced the vessel to miss two piers.|风浪导致两处未靠岸。
+С одной пристани пациентов доставили катером на соседнюю.|A launch ferried patients from one missed pier to another stop.|一处码头患者由小艇转送邻站。
+Оплачено шесть заходов. Помощь получили жители семи поселений.|Six calls were paid for. Residents of seven villages received care.|结算六次停靠，七个村庄的居民获得服务。
+Какая единица учёта лучше описывает результат рейса?|Which unit best describes the voyage’s impact?|何种统计单位更能体现航次成效？
+Предлагает оплачивать охват поселений, включая пересадки.|Pay by settlements served, including transfers.|建议按服务村庄数结算，含接驳。
+Требует платить только за фактические заходы судна.|Pay only for actual vessel calls.|要求仅按实际停靠结算。
+
+42
+Причал может принять 18 судов за неделю.|The pier can handle 18 vessels weekly.|码头每周可接待18艘船。
+Поступили заявки от 12 местных и десяти транзитных судов.|Twelve local and ten transit ships applied.|12艘本地船和十艘过境船申请靠泊。
+Транзитные перевозчики готовы платить двойной сбор.|Transit operators offer double fees.|过境承运人愿付双倍费用。
+Обслужены десять местных и восемь транзитных судов.|Ten local and eight transit vessels were served.|实际服务十艘本地船、八艘过境船。
+У какой группы выше доля отказов при равном числе отказов?|Which group has a higher rejection rate despite equal refusals?|拒绝数量相同时哪组拒绝率更高？
+Требует гарантировать места всем местным перевозчикам.|Guarantee berths to every local operator.|要求保障所有本地船位。
+Предлагает отдавать места по размеру сбора.|Prioritise the highest berth fees.|建议按泊位费高低排序。
+
+43
+Водовод снабжает 12 тысяч жителей двух районов.|A water main serves 12,000 people in two districts.|输水管服务两区共1.2万人。
+Ремонт потребует восьми часов полного отключения.|Repairs require an eight-hour full shutdown.|维修需全面停水八小时。
+Инженеры предложили отключать районы по очереди на шесть часов каждый.|Engineers propose separate six-hour outages per district.|工程师建议两区轮流各停水六小时。
+Работы заняли 12 часов, каждый дом оставался без воды шесть часов.|Work took 12 hours. Each home lost water for six.|维修持续12小时，每户停水六小时。
+Сколько человеко-часов отключения удалось избежать?|How many person-hours of interruption were avoided?|减少了多少人时的停水？
+Требует закрепить поочерёдные отключения как правило.|Make staggered shutdowns the standard.|要求将分区停水设为常规。
+Предлагает выбирать самый короткий общий срок ремонта.|Minimise total repair time.|主张优先缩短总工期。
+
+44
+В заливе заложили десять точек измерения солёности.|Ten salinity stations were set up in the bay.|海湾设置十个盐度测点。
+У двух выпусков получили значения выше фоновых.|Two outlets showed above-background readings.|两处排口读数高于背景值。
+При повторном отборе изменилось направление приливного течения.|The tidal current changed direction at resampling.|复采时潮流方向变化。
+Повышенное значение сохранилось в одной точке. Источник не установлен.|One station remained elevated. The source is unknown.|一处读数仍偏高，来源未定。
+Что нужно контролировать при повторных измерениях?|What conditions should be controlled in repeat measurements?|复测应控制哪些条件？
+Требует временно ограничить сброс до независимой экспертизы.|Restrict discharge pending independent review.|要求独立评估前限制排放。
+Предлагает сохранить режим работы до подтверждения источника.|Keep operations unchanged until the source is confirmed.|建议确认来源前维持现状。
+
+45
+Архив собрал 100 интервью жителей Итугума.|The archive collected 100 Itugum interviews.|档案馆收集100份岛民访谈。
+На открытый доступ согласились 65 участников.|Sixty-five contributors agreed to public access.|65人同意公开访问。
+На коммерческое издание согласны 40 из этих 65 человек.|Forty of those 65 also approved commercial release.|其中40人另同意商业发行。
+Лицензия на аудиосборник охватывает 40 интервью. Ещё 25 доступны только бесплатно.|The commercial licence covers 40 interviews. Another 25 are free-access only.|商业许可涵盖40份，另25份仅限免费访问。
+Чьи голоса могут исчезнуть из коммерческого издания?|Whose voices might be absent from the commercial release?|商业版本可能遗漏谁的声音？
+Предлагает оставить все разрешённые записи на открытом портале.|Keep every consented recording on a public portal.|建议所有获准公开的录音继续开放。
+Предлагает договориться об эксклюзивном выпуске сорока записей за вознаграждение.|Negotiate paid exclusivity for the 40 licensed recordings.|建议付费协商40份录音的独家发行权。

@@ -1,0 +1,474 @@
+{
+  "app": {
+    "brand": "Catarium"
+  },
+  "navigation": {
+    "studentDashboard": "My dashboard",
+    "homework": "Assignments",
+    "study": "Study groups",
+    "home": "Home",
+    "catarium": "Catarium",
+    "news": "News",
+    "work": "Labor market",
+    "politics": "Politics"
+  },
+  "sidebar": {
+    "menuLabel": "Menu",
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "theme": {
+      "label": "Theme",
+      "options": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+      }
+    }
+  },
+  "userMenu": {
+    "fallbackName": "User",
+    "profile": "Profile",
+    "settings": "Settings",
+    "language": {
+      "label": "Language",
+      "description": "Language selection",
+      "ru": "Russian",
+      "en": "English",
+      "zh": "Chinese"
+    },
+    "logout": "Sign out"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "description": "Enter your credentials to access the platform",
+      "fields": {
+        "login": {
+          "label": "Login",
+          "placeholder": "Type your login"
+        },
+        "password": {
+          "label": "Password",
+          "placeholder": "Type your password"
+        }
+      },
+      "actions": {
+        "submit": {
+          "idle": "Sign in",
+          "loading": "Signing in..."
+        },
+        "forgotPassword": "Forgot password?",
+        "noAccount": "Don't have an account?",
+        "createAccount": "Create account"
+      },
+      "messages": {
+        "invalidCredentials": "Invalid login or password",
+        "genericError": "Unable to sign in. Please try again."
+      }
+    },
+    "register": {
+      "invitation": "Invitation code",
+      "invalidInvite": "This invitation is invalid or expired.",
+      "title": "Create account",
+      "description": "Fill in the form to create a new account",
+      "fields": {
+        "login": {
+          "label": "Login",
+          "placeholder": "Choose a login"
+        },
+        "email": {
+          "label": "Email",
+          "placeholder": "Your email address"
+        },
+        "password": {
+          "label": "Password",
+          "placeholder": "Create a password"
+        },
+        "confirmPassword": {
+          "label": "Confirm password",
+          "placeholder": "Repeat the password"
+        }
+      },
+      "messages": {
+        "duplicateUser": "A user with this login or email already exists",
+        "genericError": "Unexpected error during registration",
+        "success": "Registration successful! Redirecting to the sign-in page..."
+      },
+      "actions": {
+        "submit": {
+          "idle": "Create account",
+          "loading": "Creating..."
+        },
+        "hasAccount": "Already have an account?",
+        "signIn": "Sign in"
+      }
+    },
+    "forgotPassword": {
+      "title": "Password recovery",
+      "description": "Enter your login to receive a reset link",
+      "fields": {
+        "login": {
+          "label": "Login",
+          "placeholder": "Type your login"
+        }
+      },
+      "messages": {
+        "userNotFound": "No user found with this login",
+        "tokenError": "Unable to create reset token",
+        "emailError": "Unable to send the email. Try again later.",
+        "unknownError": "Unexpected error. Please try again.",
+        "successTitle": "Instructions sent!",
+        "successDescription": "A reset link has been sent to the email connected to your account.",
+        "checkSpam": "Don't forget to check the spam folder!",
+        "goToReset": "Open reset page",
+        "backToLogin": "Back to sign in"
+      },
+      "actions": {
+        "submit": {
+          "idle": "Send link",
+          "loading": "Sending..."
+        }
+      }
+    },
+    "resetPassword": {
+      "title": "New password",
+      "description": "Choose a new password for your account",
+      "invalidLink": "Invalid or expired password reset link.",
+      "messages": {
+        "invalidToken": "Invalid token",
+        "sessionExpired": "Session expired",
+        "updateError": "Failed to update password",
+        "unknownError": "Unexpected error. Please try again.",
+        "success": "Password updated! Redirecting to the sign-in page...",
+        "requestNewLink": "Request a new link"
+      },
+      "fields": {
+        "password": {
+          "label": "New password",
+          "placeholder": "Enter a new password"
+        },
+        "confirmPassword": {
+          "label": "Confirm password",
+          "placeholder": "Repeat the new password"
+        }
+      },
+      "actions": {
+        "submit": {
+          "idle": "Save new password",
+          "loading": "Updating password..."
+        },
+        "backToLogin": "Back to sign in"
+      }
+    }
+  },
+  "validation": {
+    "login": {
+      "minLength": "Login must contain at least 2 characters",
+      "maxLength": "Login must not exceed 20 characters",
+      "pattern": "Login may only include letters, numbers and underscores",
+      "required": "Enter your login"
+    },
+    "email": {
+      "invalid": "Enter a valid email address"
+    },
+    "password": {
+      "minLength": "Password must contain at least 12 characters",
+      "complexity": "Password must contain an uppercase letter, a lowercase letter and a digit",
+      "mismatch": "Passwords do not match"
+    },
+    "token": {
+      "invalidOrExpired": "Invalid or expired link",
+      "checkError": "Unable to verify the token"
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Welcome to Catarium",
+      "subtitle": "Information and Analytics Platform",
+      "description": "Catarium is a comprehensive platform for exploring the island nation of Catarium. Here you will find up-to-date information about the political system, economy, culture, and life of the country.",
+      "sections": {
+        "about": {
+          "title": "About the Project",
+          "text": "The platform provides access to news, labor market information, political system, and the history of Catarium. All data is presented in three languages: Russian, English, and Chinese."
+        },
+        "features": {
+          "title": "Features",
+          "catarium": "History and geography of the country",
+          "news": "Current news by categories",
+          "work": "Labor market, companies and vacancies",
+          "politics": "Political structure and persons"
+        }
+      }
+    },
+    "news": {
+      "title": "News",
+      "loading": "Loading news...",
+      "error": "Error loading news",
+      "tabs": {
+        "all": "All",
+        "politics": "Politics",
+        "economy": "Economy",
+        "society": "Society",
+        "technology": "Technology",
+        "culture": "Culture"
+      },
+      "emptyState": {
+        "noNews": "No news yet",
+        "noNewsInCategory": "No news in this category yet",
+        "noImage": "No image"
+      },
+      "labels": {
+        "hotNews": "Hot News",
+        "archiveNews": "News Archive",
+        "author": "Author",
+        "readingTime": "Reading time",
+        "showMore": "Show more",
+        "back": "Back to News"
+      },
+      "sections": {
+        "society": {
+          "title": "Society",
+          "subtitle": "More society news",
+          "category": "Society"
+        },
+        "technology": {
+          "title": "Technology",
+          "subtitle": "More technology news",
+          "category": "Technology"
+        },
+        "economy": {
+          "title": "Economy",
+          "subtitle": "More economy news",
+          "category": "Economy"
+        },
+        "mostRead": {
+          "title": "Most Read"
+        }
+      },
+      "items": [
+        {
+          "id": 1,
+          "title": "New release",
+          "date": "2024-01-15",
+          "excerpt": "We shipped an updated version of the platform"
+        },
+        {
+          "id": 2,
+          "title": "Scheduled maintenance",
+          "date": "2024-01-10",
+          "excerpt": "Weekend maintenance is planned"
+        },
+        {
+          "id": 3,
+          "title": "Fresh capabilities",
+          "date": "2024-01-05",
+          "excerpt": "New capabilities are available for users"
+        }
+      ]
+    },
+    "catarium": {
+      "title": "Catarium",
+      "description": "Central overview of the platform",
+      "history": "History",
+      "historyText1": "Catarium is an archipelago in the Arabian Sea off the coast of South Asia. Its main island is Itugum.",
+      "historyText2": "In the mid-sixteenth century, two states shared Itugum. Katariy occupied the north and Rium the south.",
+      "historyText3": "In 1556 Katariy attacked Rium. The valleys of the Gitsem and Seya rivers in the south held fertile farmland.",
+      "historyText4": "The Treaty of Itugum ended the war.",
+      "historyText5": "The two states formed a republic. The name Catarium recalls both of its predecessors.",
+      "historyText6": "Today the sea connects the islands. The ports handle cargo, coastal farms raise seafood and offshore rigs produce oil and gas.",
+      "geography": "Geography",
+      "geographyText": "About three million people live in Catarium. The Gitsem and Seya flow through southern Itugum. The dry season lasts from January to March and the wet season from April to December.",
+      "politicalStructure": "Political Structure",
+      "politicalStructureText1": "Catarium is a parliamentary republic. Citizens elect 30 representatives for three years. The teaching register covers five parties and eight ministries.",
+      "politicalStructureText2": "The two parties with the most votes each nominate one candidate. Parliament confirms the two captains regent.",
+      "leaders": {
+        "tinaWilson": "Tina Wilson",
+        "tinaWilsonTitle": "Captain-Regent",
+        "kimEvans": "Kim Evans",
+        "kimEvansTitle": "Captain-Regent"
+      },
+      "mapLabels": [
+        "Arabian Sea",
+        "Itugum",
+        "Katariy",
+        "Rium",
+        "Gitsem",
+        "Seya",
+        "N",
+        "Archipelago · not to scale"
+      ]
+    },
+    "laborMarket": {
+      "title": "Labor market",
+      "description": "Labor market landing page",
+      "loading": "Loading...",
+      "error": "Error loading data",
+      "tabs": {
+        "home": "Home",
+        "news": "News",
+        "companies": "Companies",
+        "vacancies": "Vacancies"
+      },
+      "labels": {
+        "employeeCount": "Employees",
+        "averageSalary": "Average salary",
+        "foundedYear": "Founded",
+        "authorizedCapital": "Authorized capital",
+        "netProfit": "Net profit",
+        "balance": "Balance",
+        "viewVacancies": "View vacancies",
+        "back": "Back",
+        "salary": "Salary",
+        "location": "Location",
+        "employmentType": "Employment type",
+        "requirements": "Requirements",
+        "companyOverview": "Company overview",
+        "noVacancies": "No vacancies available",
+        "employmentTypes": {
+          "full-time": "Full-time",
+          "part-time": "Part-time",
+          "contract": "Contract",
+          "remote": "Remote",
+          "hybrid": "Hybrid"
+        }
+      },
+      "emptyState": {
+        "noCompanies": "No companies yet",
+        "noVacancies": "No vacancies yet",
+        "noNews": "No news yet"
+      },
+      "sections": {
+        "latestNews": "Latest news",
+        "topCompanies": "Top companies",
+        "recentVacancies": "Recent vacancies"
+      }
+    },
+    "politics": {
+      "title": "Politics",
+      "description": "Overview of the political system",
+      "loading": "Loading...",
+      "error": "Error loading data",
+      "tabs": {
+        "home": "Home",
+        "persons": "Persons",
+        "parties": "Parties",
+        "graph": "Connections",
+        "journal": "Meetings and motions",
+        "political-structure": "Political Structure",
+        "ministries": "Ministries"
+      },
+      "labels": {
+        "back": "Back",
+        "birthday": "Birthday",
+        "gender": "Gender",
+        "province": "Province",
+        "isMarried": "Marital Status",
+        "marriedStatus": "married",
+        "notMarriedStatus": "not married",
+        "children": "Children",
+        "militaryService": "Military Service",
+        "militaryServiceYes": "yes",
+        "militaryServiceNo": "no",
+        "education": "Education",
+        "educationLevel": "Education Level",
+        "politicalParty": "Political Party",
+        "position": "Position",
+        "isActive": "Active",
+        "notActive": "Inactive",
+        "partyMembers": "Party Members",
+        "ministryMembers": "Ministry Members",
+        "governmentMembers": "Government Members",
+        "government": "Government",
+        "ministries": "Ministries",
+        "parties": "Parties",
+        "politicalStructure": "Political Structure Diagram",
+        "showAllMinistries": "Show All Ministries",
+        "noPoliticians": "No politicians yet",
+        "noParties": "No parties yet",
+        "noMinistries": "No ministries yet",
+        "noGovernment": "No government data",
+        "description": "Description",
+        "membersCount": "Members Count",
+        "viewDetails": "View Details",
+        "activeMembers": "Active members",
+        "status": "Status",
+        "ageError": "Enter whole ages from 0 to 120 with the minimum no greater than the maximum."
+      },
+      "emptyState": {
+        "noPoliticians": "No politicians yet",
+        "noParties": "No parties yet",
+        "noMinistries": "No ministries yet",
+        "noGovernment": "No government data"
+      },
+      "sections": {
+        "statistics": "Statistics",
+        "topPoliticians": "Top Politicians",
+        "activeParties": "Active Parties",
+        "currentGovernment": "Current Government"
+      },
+      "stats": {
+        "totalPoliticians": "Total Politicians",
+        "activeParties": "Active Parties",
+        "totalMinistries": "Ministries",
+        "governmentMembers": "In Government",
+        "members": "members",
+        "viewAll": "View All",
+        "viewAllParties": "All Parties",
+        "viewAllPoliticians": "All Politicians",
+        "moreDetails": "More Details"
+      },
+      "tableHeaders": {
+        "name": "Name",
+        "birthday": "Birthday",
+        "province": "Province",
+        "party": "Party",
+        "family": "Family",
+        "children": "Children"
+      },
+      "messages": {
+        "foundPoliticians": "Found politicians",
+        "outOf": "out of",
+        "total": "total",
+        "noPoliticiansFiltered": "No politicians found matching the filters"
+      }
+    },
+    "vacancies": {
+      "title": "Open roles",
+      "items": []
+    },
+    "testDb": {
+      "title": "Database test",
+      "error": "Error",
+      "foundUsers": "Users found"
+    }
+  },
+  "newsNavbar": {
+    "days": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "categories": {
+      "economy": {
+        "name": "Economy",
+        "path": "/economy"
+      },
+      "technology": {
+        "name": "Technology",
+        "path": "/technology"
+      },
+      "society": {
+        "name": "Society",
+        "path": "/society"
+      },
+      "culture": {
+        "name": "Culture",
+        "path": "/culture"
+      }
+    }
+  }
+}

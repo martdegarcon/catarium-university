@@ -1,0 +1,638 @@
+{
+  "News": {
+    "1": {
+      "day": 1,
+      "author_role": "reporter",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "object_type": "company",
+      "ru": {
+        "author": "Мира Соль",
+        "raw": "АВЕНТА · Диагностика морских платформ. На восьми морских платформах предстоит проверить датчики давления.",
+        "title": "На морских платформах проверят датчики давления",
+        "body": "На восьми морских платформах предстоит проверить датчики давления. Бригада «АВЕНТА» берёт с собой старые журналы замеров. На экране видны только последние показания."
+      },
+      "en": {
+        "author": "Mira Sol",
+        "raw": "Aventa · Offshore platform inspections. Pressure sensors on eight offshore platforms are due for inspection.",
+        "title": "Pressure sensors due for offshore inspection",
+        "body": "Pressure sensors on eight offshore platforms are due for inspection. The Aventa crew is taking old logs because the displays show only recent readings."
+      },
+      "zh": {
+        "author": "米拉·索尔",
+        "raw": "Aventa · 海上平台检测。八座海上平台将检查压力传感器。",
+        "title": "海上平台将检查压力传感器",
+        "body": "八座海上平台将检查压力传感器。 Aventa团队将携带旧记录，因为屏幕只能显示最近的读数。"
+      }
+    },
+    "2": {
+      "day": 2,
+      "author_role": "reporter",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "object_type": "company",
+      "ru": {
+        "author": "Мира Соль",
+        "raw": "АВЕНТА · Диагностика морских платформ. Бригада начала с двух ближайших к берегу платформ.",
+        "title": "Инженеры вышли в море у побережья Катариума",
+        "body": "Бригада начала с двух ближайших к берегу платформ."
+      },
+      "en": {
+        "author": "Mira Sol",
+        "raw": "Aventa · Offshore platform inspections. The crew started with the two platforms nearest the coast.",
+        "title": "Engineers head offshore for first inspections",
+        "body": "The crew started with the two platforms nearest the coast."
+      },
+      "zh": {
+        "author": "米拉·索尔",
+        "raw": "Aventa · 海上平台检测。检查组先检查了离岸最近的两座平台。",
+        "title": "工程队出海首检近岸平台",
+        "body": "检查组先检查了离岸最近的两座平台。"
+      }
+    },
+    "3": {
+      "day": 3,
+      "author_role": "reporter",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "object_type": "company",
+      "ru": {
+        "author": "Мира Соль",
+        "raw": "АВЕНТА · Диагностика морских платформ. Ведомство запросило отдельные протоколы по каждой платформе.",
+        "title": "Ведомство хочет видеть показания с каждой платформы отдельно",
+        "body": "Ведомство запросило отдельные протоколы по каждой платформе."
+      },
+      "en": {
+        "author": "Mira Sol",
+        "raw": "Aventa · Offshore platform inspections. The ministry requested separate records for each platform.",
+        "title": "Ministry seeks individual offshore inspection reports",
+        "body": "The ministry requested separate records for each platform."
+      },
+      "zh": {
+        "author": "米拉·索尔",
+        "raw": "Aventa · 海上平台检测。主管部门要求逐个平台提交记录。",
+        "title": "主管部门要求各平台单独提交检查记录",
+        "body": "主管部门要求逐个平台提交记录。"
+      }
+    },
+    "4": {
+      "day": 4,
+      "author_role": "reporter",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "object_type": "company",
+      "ru": {
+        "author": "Мира Соль",
+        "raw": "АВЕНТА · Диагностика морских платформ. Подписаны протоколы по шести платформам. Две ждут повторного осмотра.",
+        "title": "Инспекторам придётся вернуться на две платформы",
+        "body": "Подписаны протоколы по шести платформам. Две ждут повторного осмотра."
+      },
+      "en": {
+        "author": "Mira Sol",
+        "raw": "Aventa · Offshore platform inspections. Six platforms have signed records. Two await reinspection.",
+        "title": "Inspectors to revisit two platforms",
+        "body": "Six platforms have signed records. Two await reinspection."
+      },
+      "zh": {
+        "author": "米拉·索尔",
+        "raw": "Aventa · 海上平台检测。六座平台已签署记录，另两座等待复检。",
+        "title": "两座海上平台需要复检",
+        "body": "六座平台已签署记录，另两座等待复检。"
+      }
+    }
+  },
+  "Posts": {
+    "person-3": {
+      "day": 3,
+      "author_role": "speaker-3",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "choices": [
+        [
+          "Восемь платформ — восемь протоколов. Сегодня ведомство запросило их у компании «АВЕНТА».\n\nТеперь о том, кто их увидит. Я настаиваю, чтобы до возобновления добычи показания по каждой платформе опубликовали. В том числе по тем, где всё в порядке.",
+          "Eight platforms, eight reports. The ministry asked Aventa for them today.\n\nNow, who gets to see them? I want the readings for every platform made public before production resumes. That includes the ones that get the all-clear.",
+          "八座平台，八份报告。主管部门今天已向 Aventa 索取这些报告。\n\n接下来，谁能看到？我坚持要求在恢复开采前公开每座平台的读数，检查合格的平台也不例外。"
+        ],
+        [
+          "Когда завтра выходишь в море, в таком отчёте первым делом ищешь номер своей платформы.\n\n«АВЕНТА», покажите людям показания по всем восьми. Когда добычу уже возобновят, публиковать их будет поздно.",
+          "If I were heading offshore tomorrow, the first thing I’d look for in that report would be the number of my own platform.\n\nAventa, let people see the readings for all eight. Once production starts up again, that’s too late.",
+          "如果明天出海的是我，翻开报告第一件事就是找自己那座平台的编号。\n\nAventa，请把八座平台的读数都公布出来。等到恢复开采就晚了。"
+        ]
+      ],
+      "clock": "18:11"
+    },
+    "person-5": {
+      "day": 5,
+      "author_role": "speaker-3",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "choices": [
+        [
+          "Два дня назад мой вопрос был о показаниях приборов на каждой платформе. В ответ мне прислали число подписанных протоколов. Что из этой цифры узнает человек, который завтра выходит на смену?",
+          "Two days ago I asked for readings from each platform. I got a count of signed reports. What does that tell me about tomorrow’s shift?",
+          "前天我要的是每座平台的读数，收到的却是已签报告的总数。从这个数字能看出明天当班的情况吗？"
+        ],
+        [
+          "Когда я прошу открыть журналы, мне отвечают, что шесть протоколов уже подписаны. Так с этих шести и начните. Какие показания там записаны?",
+          "Whenever I ask to see the logs I hear that six reports are signed. Fine, start with those six. What readings did they record?",
+          "每次要求公开日志，得到的答复都是六份报告已经签了。那就先公开这六份吧，记录的读数是多少？"
+        ]
+      ],
+      "clock": "08:54"
+    },
+    "person-4": {
+      "day": 4,
+      "author_role": "speaker-4",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "choices": [
+        [
+          "Если бы на этих двух платформах работали мои близкие, меня бы тоже мало утешало, что по остальным шести протоколы подписаны.\n\nЯ за повторный выезд. Прошу только отдельно показать, во сколько он обойдётся.",
+          "If someone in my family worked on either of those two platforms, six signed reports for the others wouldn’t give me much comfort either.\n\nI support going back out. I’ve asked for a separate estimate for the trip.",
+          "要是我的家人在那两座平台上工作，其他六座的报告都签了字，我也放不下心。\n\n我支持再去一趟，也请相关部门单独列出这趟的预算。"
+        ],
+        [
+          "По шести платформам протоколы подписаны. По двум нужен ещё один выезд. Поддерживаю.\n\n«АВЕНТА», прошу указать в смете стоимость повторного рейса отдельной строкой. Иначе потом придётся гадать, сколько из общей суммы ушло на второй выезд.",
+          "Reports signed for six platforms. Two need another visit. I’m in favour.\n\nOne request for Aventa on costs. Give the return trip its own line in the estimate so we don’t have to dig it out of the total inspection bill later.",
+          "六座平台的报告已签字，还有两座需要复查。我赞成。\n\n费用方面只想请 Aventa 做一件事。把复查航次单独列在预算里，免得日后再从检测总费用里倒推。"
+        ]
+      ],
+      "clock": "19:16"
+    },
+    "person-6": {
+      "day": 6,
+      "author_role": "speaker-4",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "choices": [
+        [
+          "Есть ответ диспетчерской. На обе платформы можно попасть одним рейсом. Я бы хотел до заседания увидеть, сколько денег «АВЕНТА» просит у министерства и на какой маршрут.",
+          "Fleet dispatch says one sailing can cover both platforms. Before the meeting I’d like to see how much Aventa has asked the ministry for and which route it priced.",
+          "调度说一趟就能到两座平台。我想在开会前看看 Aventa 向部里申请了多少钱，按哪条航线算的。"
+        ],
+        [
+          "Меня спрашивают, почему я поддерживаю повторный осмотр, а заявку компании «АВЕНТА» прошу вернуть на уточнение. Когда её подавали, у диспетчеров ещё не было сегодняшнего окна для судна.",
+          "People ask why I back another inspection but want Aventa to revise its application. Today’s sailing slot wasn’t available when they filed it.",
+          "有人问我为什么支持复检，却要求 Aventa 修改申请。提交申请时，调度还没排出今天这个船期。"
+        ]
+      ],
+      "clock": "14:17"
+    },
+    "vera-lanskaya-1": {
+      "day": 1,
+      "author_role": "vera-lanskaya",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "choices": [
+        [
+          "Готовлю эфир о проверке восьми платформ компании «АВЕНТА». Нужен человек, который сам заполняет сменный журнал и сможет объяснить мне одну страницу от первой до последней строчки.\n\nВ эфир выходить необязательно. Для начала можно просто поговорить.",
+          "I’m putting together a radio piece on the checks at Aventa’s eight platforms. I’d like someone who actually keeps a shift log to walk me through a page, line by line.\n\nYou don’t have to go on air. We can just talk first.",
+          "我在准备一期关于 Aventa 八座平台检测的广播节目。想找一位亲手填交接班日志的朋友，带我从头到尾读懂其中一页。\n\n不用上节目，先聊聊就好。"
+        ],
+        [
+          "Сразу отвечу на вопрос, с которым мне сегодня звонят в студию. Нет, «АВЕНТА» не сообщала о поломке восьми датчиков. Восемь — это число платформ, на которых будут проверять оборудование.\n\nСама чуть не оговорилась в утреннем выпуске.",
+          "A quick answer to a question that keeps coming up on the studio line. No, Aventa hasn’t reported eight broken sensors. Eight is the number of platforms due for inspection.\n\nI nearly made that slip myself on the morning show.",
+          "今天好几位听众打电话到直播间问这件事。Aventa 没有说坏了八个传感器。八，指的是要检查的海上平台数量。\n\n早间播报时我自己也差点说错。"
+        ],
+        [
+          "«АВЕНТА» пишет, что на экране видно только последнее показание. А мне для эфира нужна вся ночь.\n\nЕсли вы вели журнал на платформе, расскажите, пожалуйста, что записываете между двумя обходами. Голос в записи можем не использовать.",
+          "The screen at Aventa shows the last reading. For the programme I’m trying to piece together a whole night.\n\nIf you’ve kept a log offshore, could you tell me what you write down between rounds? We can leave your voice out of the broadcast.",
+          "Aventa 的屏幕只显示最近一次读数。我想在节目里还原整整一夜的情况。\n\n在平台上写过日志的朋友，两次巡检之间你们会记些什么？播出时可以不用你的原声。"
+        ]
+      ],
+      "clock": "19:42"
+    },
+    "company-1": {
+      "day": 1,
+      "author_role": "company",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "choices": [
+        [
+          "Собрали сменные журналы со всех восьми платформ. С них начнём проверку датчиков давления.\n\nНа экране остаётся только последнее значение. Поэтому перед выездом инженеры отмечают в журналах время скачков, чтобы на месте сверить записи с контрольным прибором.",
+          "The shift logs from all eight platforms are in. That’s where our pressure sensor checks begin.\n\nThe display only shows the latest reading. Before heading offshore, our engineers are marking the times of the spikes in the logs for comparison with a reference gauge on site.",
+          "八座平台的交接班日志已经收齐。压力传感器的检查就从这些记录开始。\n\n屏幕只保留最近一次读数。出海前，工程师会在日志里标出压力突变的时间，登上平台后再用标准仪表复核。"
+        ]
+      ],
+      "clock": "14:10"
+    },
+    "local-4": {
+      "day": 4,
+      "author_role": "local",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "choices": [
+        [
+          "Ребята с платформ, кто будет звонить домой, уточняйте сразу, с какой вы. По шести уже подписали бумаги, ещё на две поедут повторно. А в семейном чате у нас уже третий раз спрашивают про одну и ту же платформу.",
+          "If you’re calling home from offshore, please say which platform you’re on. Six have signed reports and two need another visit. Meanwhile the family chat has asked about the same platform three times now.",
+          "在平台上往家里打电话的朋友，记得说清楚自己在哪座平台。六座的报告签了字，另外两座要复查。家属群里同一座平台的情况已经问了三遍了。"
+        ]
+      ],
+      "clock": "18:27"
+    },
+    "local-1": {
+      "day": 1,
+      "author_role": "local",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "choices": [
+        [
+          "С утреннего парома забрали детскую варежку с вышитым китом. Она в кассе у причала. Если у вас осталась одна левая, похоже, мы нашли вашу пару 🙂",
+          "Found a child’s mitten with a whale stitched on it on the morning ferry. It’s at the ticket office by the pier. If you’ve got a lonely left mitten, we may have its match 🙂",
+          "早班渡轮上捡到一只绣着鲸鱼的儿童手套，放在码头售票处了。如果你手里只剩左手那只，另一只可能在这里 🙂"
+        ]
+      ],
+      "clock": "08:16"
+    },
+    "company-3": {
+      "day": 3,
+      "author_role": "company",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "choices": [
+        [
+          "Коллеги из отдела кадров передали вопрос, который сегодня слышат чаще всего. Если уже откликались на постоянное место инженера буровой, попадёт ли резюме к тем, кто собирает людей на обследование?\n\nНет. У выездной группы свой список. Отклики по нему принимаем до конца дня.",
+          "Our recruiters keep getting the same question today. If you applied for the permanent drilling engineer job, will the survey team see your CV?\n\nNo. The offshore team has its own list. You can still apply until the end of today.",
+          "今天人事部接到最多的问题是，已经申请了长期钻井工程师岗位，检测组能看到简历吗？\n\n看不到。出海检测组单独收简历，今天结束前仍可投递。"
+        ],
+        [
+          "Вчера один из инженеров прислал нам два номера заявки и спросил, какую отменить. Обе на буровую, обе наши.\n\nЕсли готовы рассмотреть и постоянную работу, и выезд на проверку, оставьте обе. Сегодня заканчиваем приём только на выезд.",
+          "An engineer sent us two application numbers yesterday and asked which to cancel. Same job title, both with us.\n\nIf you’re interested in both a permanent role and the survey trip, keep both. Only the survey applications close today.",
+          "昨天一位工程师发来两个申请编号，问该撤回哪一个。职位同名，都是我们发的。\n\n如果长期岗位和出海检测都愿意考虑，就保留两份申请。今天截止的只有出海检测岗。"
+        ]
+      ],
+      "clock": "08:12"
+    },
+    "local-note-8": {
+      "day": 8,
+      "author_role": "local",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "choices": [
+        [
+          "У кого есть стремянка на полчаса в районе старой пристани? Штора в гостиной держится на честном слове, а у нас из высокого только папа.",
+          "Anyone near the old pier got a stepladder we could borrow for half an hour? The curtain in our living room is hanging by a thread and the tallest thing in the house is Dad.",
+          "老码头附近谁家有梯子能借半小时？客厅的窗帘快掉了，家里最高的只有我爸。"
+        ],
+        [
+          "Соседи, на остановке у старой пристани в пакет с моими покупками попал чей-то укроп. У меня теперь два пучка и ни одной булки. Давайте меняться обратно.",
+          "Neighbours by the old pier bus stop, I’ve ended up with someone else’s dill in my shopping bag. I now have two bunches and no bread. Can we swap back?",
+          "老码头车站附近的邻居，有人的莳萝进了我的购物袋。现在我有两把莳萝，面包却没了。咱们换回来吧。"
+        ]
+      ],
+      "clock": "10:22"
+    },
+    "mark-berezin-2": {
+      "day": 2,
+      "author_role": "mark-berezin",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "choices": [
+        [
+          "У «АВЕНТЫ» сегодня больше объявлений, чем у кого-либо. Я насчитал {count}. Вчера шли вровень с «РУВЕРОМ» и «ТЕФОСОМ».\n\nПохоже, на шельфе собирают новую бригаду. Кто сейчас на вахте у компании «АВЕНТА», у вас в графике что-нибудь поменялось?",
+          "I counted {count} listings from Aventa today. Nobody else had as many. Yesterday they were level with Ruver and Tefos.\n\nLooks like a new offshore crew to me. Anyone on rotation there seen a change to the roster?",
+          "今天数了数，Aventa 挂了 {count} 条招聘，比谁都多。昨天还和 Ruver、Tefos 并列。\n\n看着像是要新组一支海上作业队。在那儿轮班的朋友，排班表有变化吗？"
+        ],
+        [
+          "У компании «АВЕНТА» снова ищут инженера буровой. Я сначала подумал, что дважды открыл одно объявление.\n\nПохоже, на шельфе собирают новую бригаду. Кто сейчас на вахте у компании «АВЕНТА», у вас в графике что-нибудь поменялось?",
+          "Aventa is looking for a drilling engineer. At first I thought I’d opened the same listing twice.\n\nLooks like a new offshore crew to me. Anyone on rotation there seen a change to the roster?",
+          "Aventa 又在招钻井工程师。我还以为自己把同一条招聘打开了两次。\n\n看着像是要新组一支海上作业队。在那儿轮班的朋友，排班表有变化吗？"
+        ]
+      ],
+      "clock": "18:26"
+    },
+    "company-2": {
+      "day": 2,
+      "author_role": "company",
+      "object_id": "7a5fc245-443f-40f1-8665-d35f550c10d0",
+      "choices": [
+        [
+          "В бригаду, которая проверяет оборудование на восьми морских платформах, нужен инженер буровой.\n\nРабота на выезде. Предстоит сверять показания датчиков давления с контрольными замерами и записями в журналах смен. В отклике укажите, с какими приборами работали в море.\n\nПоследний день приёма заявок — {date}.",
+          "We’re hiring a drilling engineer to join the team inspecting equipment on eight offshore platforms.\n\nYou’ll be offshore checking pressure sensor readings against reference measurements and shift logs. Please tell us which instruments you’ve worked with at sea.\n\nApplications close on {date}.",
+          "负责八座海上平台设备检测的班组正在招一名钻井工程师。\n\n需要出海，现场核对压力传感器读数、标准仪表测量结果和交接班日志。请在申请中写明你在海上用过哪些仪表。\n\n申请截止日期为{date}。"
+        ]
+      ],
+      "clock": "17:42"
+    }
+  },
+  "Documents": {
+    "F-01": {
+      "day": 1,
+      "ru": {
+        "title": "Выписка из отчётности",
+        "labels": [
+          "Штат, чел.",
+          "Средняя зарплата",
+          "Чистая прибыль",
+          "Баланс"
+        ]
+      },
+      "en": {
+        "title": "Company statement",
+        "labels": [
+          "Headcount",
+          "Average salary",
+          "Net profit",
+          "Balance"
+        ]
+      },
+      "zh": {
+        "title": "公司报表摘录",
+        "labels": [
+          "在册人数",
+          "平均工资",
+          "净利润",
+          "余额"
+        ]
+      }
+    },
+    "F-04": {
+      "day": 4,
+      "ru": {
+        "title": "Выписка из отчётности",
+        "labels": [
+          "Штат, чел.",
+          "Средняя зарплата",
+          "Чистая прибыль",
+          "Баланс"
+        ],
+        "note": "На повторные замеры, надбавки и судно начислен оценочный резерв 48 000 KAT. Расход отражён в прибыли и балансе. По этому наряду оплата не проводилась. После приёмки работ их стоимость спишем за счёт резерва, разницу скорректируем."
+      },
+      "en": {
+        "title": "Company statement",
+        "labels": [
+          "Headcount",
+          "Average salary",
+          "Net profit",
+          "Balance"
+        ],
+        "note": "A provision of 48,000 KAT for repeat measurements, allowances and charter is reflected in profit and balance. No payment has been made. Upon acceptance, the invoice will be charged against the provision and the difference adjusted."
+      },
+      "zh": {
+        "title": "公司报表摘录",
+        "labels": [
+          "在册人数",
+          "平均工资",
+          "净利润",
+          "余额"
+        ],
+        "note": "复测、津贴及租船已计提预计费用48,000 KAT，计入利润和余额。该工单尚未付款。验收后用已计提金额抵扣实际费用，差额另行调整。"
+      }
+    },
+    "E-07": {
+      "day": 5,
+      "ru": {
+        "title": "Повторный осмотр · P-07",
+        "labels": [
+          "Диагностика по договору",
+          "Работа на объекте, чел.-ч",
+          "Надбавки за выезд · 100 KAT/ч",
+          "Судно по заявке S-17, за рейс"
+        ],
+        "note": "Предварительная смета. Срок выхода согласует диспетчерская."
+      },
+      "en": {
+        "title": "Repeat inspection · P-07",
+        "labels": [
+          "Diagnostic service",
+          "On site, person-hours",
+          "Offshore allowances · 100 KAT/h",
+          "Charter S-17, per voyage"
+        ],
+        "note": "Estimate pending a sailing slot from dispatch."
+      },
+      "zh": {
+        "title": "复检 · P-07",
+        "labels": [
+          "检测合同价",
+          "现场工时（人时）",
+          "出海津贴 · 100 KAT/小时",
+          "租船申请 S-17，每航次"
+        ],
+        "note": "初步预算，出航时间待调度确认。"
+      }
+    },
+    "E-08": {
+      "day": 5,
+      "ru": {
+        "title": "Повторный осмотр · P-08",
+        "labels": [
+          "Диагностика по договору",
+          "Работа на объекте, чел.-ч",
+          "Надбавки за выезд · 100 KAT/ч",
+          "Судно по заявке S-17, за рейс"
+        ],
+        "note": "Предварительная смета. Срок выхода согласует диспетчерская."
+      },
+      "en": {
+        "title": "Repeat inspection · P-08",
+        "labels": [
+          "Diagnostic service",
+          "On site, person-hours",
+          "Offshore allowances · 100 KAT/h",
+          "Charter S-17, per voyage"
+        ],
+        "note": "Estimate pending a sailing slot from dispatch."
+      },
+      "zh": {
+        "title": "复检 · P-08",
+        "labels": [
+          "检测合同价",
+          "现场工时（人时）",
+          "出海津贴 · 100 KAT/小时",
+          "租船申请 S-17，每航次"
+        ],
+        "note": "初步预算，出航时间待调度确认。"
+      }
+    },
+    "B-05": {
+      "day": 5,
+      "ru": {
+        "title": "Лимиты производственной программы",
+        "labels": [
+          "Месячный план добычи, т",
+          "Финансирование на месяц",
+          "Добыча, обслуживание и транспортировка нефти",
+          "Собственные средства, доступные на повторный осмотр",
+          "Целевые выплаты из бюджета"
+        ],
+        "note": "Казначейство предприятия. Перенос средств с заключённых договоров до конца месяца не согласован."
+      },
+      "en": {
+        "title": "Production budget",
+        "labels": [
+          "Monthly oil plan, t",
+          "Monthly funding",
+          "Extraction, maintenance and oil transport",
+          "Own funds available for reinspection",
+          "State payments received"
+        ],
+        "note": "Corporate treasury. No transfer from contracted commitments has been authorised this month."
+      },
+      "zh": {
+        "title": "生产预算",
+        "labels": [
+          "月计划采油量（吨）",
+          "月度资金",
+          "开采、维护及原油运输",
+          "可用于复检的自有资金",
+          "已到账财政专项资金"
+        ],
+        "note": "公司财务处。本月尚未批准调拨已签合同款项。"
+      }
+    },
+    "H-01": {
+      "day": 5,
+      "ru": {
+        "title": "Предыдущее обследование · {start} — {end}",
+        "labels": [
+          "Объектов",
+          "Расходы по обследованию · факт",
+          "В том числе фрахт",
+          "Целевые выплаты из бюджета",
+          "Принято",
+          "Выбыло",
+          "Штат, чел."
+        ],
+        "note": "За четыре дня выполнен один рейс. Данные по приёму и выбытию относятся ко всему предприятию."
+      },
+      "values": [
+        2,
+        40800,
+        15600,
+        0,
+        3,
+        3,
+        1865
+      ],
+      "en": {
+        "title": "Previous survey · {start} — {end}",
+        "labels": [
+          "Platforms",
+          "Survey expenses · actual",
+          "Of which charter",
+          "State payments received",
+          "Hired",
+          "Departures",
+          "Headcount"
+        ],
+        "note": "One sailing over four days. Hires and departures cover the whole company."
+      },
+      "zh": {
+        "title": "上次检测 · {start} — {end}",
+        "labels": [
+          "平台数",
+          "检测费用 · 实际",
+          "其中租船费",
+          "已到账财政专项资金",
+          "入职人数",
+          "离职人数",
+          "在册人数"
+        ],
+        "note": "四天内出航一次。入职和离职数据覆盖全公司。"
+      }
+    },
+    "G-05": {
+      "day": 5,
+      "ru": {
+        "title": "Заявка на целевое финансирование",
+        "labels": [
+          "Рейсов по первоначальному плану",
+          "Запрошено из бюджета",
+          "Целевые выплаты из бюджета"
+        ],
+        "note": "Министерство энергетики зарегистрировало заявку. Решения о выделении средств нет. Обоснование заявителя — обеспечить проверку обоих объектов без переноса смен."
+      },
+      "en": {
+        "title": "Application for state funding",
+        "labels": [
+          "Sailings in the original plan",
+          "State funding requested",
+          "State payments received"
+        ],
+        "note": "The Ministry of Energy has registered the request. Funding is pending. The applicant seeks to inspect both sites without rescheduling shifts."
+      },
+      "zh": {
+        "title": "财政专项资金申请",
+        "labels": [
+          "原计划航次数",
+          "申请财政拨款",
+          "已到账财政专项资金"
+        ],
+        "note": "能源部已登记申请，尚未批准拨款。申请方希望在不调整班次的情况下完成两处复检。"
+      }
+    },
+    "S-17": {
+      "day": 6,
+      "ru": {
+        "title": "Диспетчерская флота",
+        "labels": [
+          "Фрахт за рейс",
+          "Маршрут"
+        ],
+        "note": "Подтверждаем одно окно для захода на обе платформы за один рейс. Доплаты за второй заход нет. При раздельных выходах тариф за каждый тот же. Ждём решения заказчика. Заявка G-05 остаётся на рассмотрении, перечислений нет."
+      },
+      "values": [
+        null,
+        "P-07 → P-08"
+      ],
+      "en": {
+        "title": "Fleet dispatch",
+        "labels": [
+          "Charter per sailing",
+          "Route"
+        ],
+        "note": "Both stops fit in one sailing slot at no extra charge. Separate sailings each incur the same rate. Awaiting the client’s decision. G-05 is still under review and no funds have been transferred."
+      },
+      "zh": {
+        "title": "船队调度",
+        "labels": [
+          "每航次租金",
+          "航线"
+        ],
+        "note": "已确认一个航次可以停靠两座平台，第二站不加价。分两次出航则每次按同一单价计费。等待委托方决定。G-05 仍在审核中，尚未拨款。"
+      }
+    }
+  },
+  "References": {
+    "story-1": {
+      "expert": "coast",
+      "leader": "vera-lanskaya",
+      "channel": "blog",
+      "comments": [
+        [
+          "Чтобы проверить датчик давления, инженер подключает контрольный прибор и одновременно снимает оба показания. По записям разных смен такое сравнение провести нельзя.",
+          "Engineers test a pressure sensor by connecting a reference gauge and reading both instruments at the same time. Logs from different shifts cannot provide that comparison.",
+          "检查压力传感器时，工程师会接入标准压力表，同时读取两台仪表的数值。不同班次的记录无法提供这样的对照。"
+        ],
+        [
+          "Между двумя записями в журнале давление может успеть измениться несколько раз. Для проверки важно знать, через какие промежутки снимали показания.",
+          "Pressure can change several times between log entries. Inspectors need to know how far apart the readings were taken.",
+          "两次记录之间的压力可能变化多次。检查人员需要知道测量的时间间隔。"
+        ]
+      ],
+      "opinions": [
+        [
+          "Хотелось бы увидеть результаты отдельно по каждой из восьми платформ.",
+          "I’d like to see separate results for each of the eight platforms.",
+          "我希望看到八座平台各自的检查结果。"
+        ],
+        [
+          "У ночной смены есть своя часть этой истории. Давайте выслушаем тех, кто вёл журнал.",
+          "The night shift has a story to tell. Let’s hear from the people who kept the logs.",
+          "夜班人员也有话要说。我们不妨听听记录员怎么说。"
+        ],
+        [
+          "Я бы дождалась контрольных замеров, прежде чем обвинять бригаду в ошибке.",
+          "I’d wait for the reference readings before blaming the crew.",
+          "我会等复测结果出来再判断班组有没有出错。"
+        ]
+      ],
+      "expertName": [
+        "Илья Ветров, инженер по морским сооружениям",
+        "Ilya Vetrov, offshore engineer",
+        "海洋工程师伊利亚·韦特罗夫"
+      ]
+    }
+  },
+  "Facts": {
+    "quote": {
+      "vessel": 16000,
+      "fee": [
+        12600,
+        10000
+      ],
+      "hours": [
+        20,
+        14
+      ],
+      "premium": 100,
+      "limit": 42000
+    }
+  }
+}
