@@ -1,4 +1,5 @@
 "use client";
+import { courseLabel } from "@/lib/course-labels";
 import { useUiText } from "@/hooks/use-ui-text";
 
 import { EventManager } from "@/components/features/event-manager";
@@ -170,7 +171,7 @@ export default function Study() {
       role="alert"
       className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive"
     >
-      {error}
+      {courseLabel(error, locale)}
     </div>
   );
   if (!info)

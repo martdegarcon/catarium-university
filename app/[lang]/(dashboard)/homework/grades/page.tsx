@@ -1,4 +1,5 @@
 "use client";
+import { courseLabel } from "@/lib/course-labels";
 import { useUiText } from "@/hooks/use-ui-text";
 
 import { useState, useEffect } from "react";
@@ -164,7 +165,7 @@ export default function Grades() {
       </header>
       {error && (
         <p role="alert" className="text-destructive">
-          {error}
+          {courseLabel(error, locale)}
         </p>
       )}
       {!groups && !error && (

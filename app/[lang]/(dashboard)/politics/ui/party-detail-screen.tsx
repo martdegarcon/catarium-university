@@ -146,7 +146,7 @@ export function PartyDetailScreen({
                         <p className="text-xs text-muted-foreground">
                           {member.is_active
                             ? dictionary.pages.politics.labels.isActive
-                            : "Неактивен"}
+                            : dictionary.pages.politics.labels.isInactive}
                         </p>
                       )}
                     </div>

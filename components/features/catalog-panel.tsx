@@ -340,7 +340,7 @@ export function CatalogPanel({ onChange }: { onChange: () => void }) {
                 t("Листов с данными — ", "Sheets — ", "数据表 — ") +
                   live.length}{" "}
               · {t("строк", "rows", "行")}{" "}
-              {(active?.count ?? rows).toLocaleString("ru")}
+              {(active?.count ?? rows).toLocaleString(locale)}
             </p>
             {active ? (
               <>

@@ -11,7 +11,7 @@ import { isSourceTable } from "@/lib/my-data";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   isResearch,
-  researchHints,
+  researchHint,
   tables,
   type Table,
 } from "@/lib/homework-builder";
@@ -410,7 +410,7 @@ function Instructions({
             {ui("Данные исследования ·", "Research data ·", "研究数据 ·")}{" "}
             <CourseDate
               day={spec.worldDay!}
-              lang="ru"
+              lang={locale}
               prefix={ui("учебный день", "course day", "课程日")}
             />
           </h3>
@@ -419,7 +419,7 @@ function Instructions({
             .filter(isResearch)
             .map((t) => (
               <p key={t}>
-                <b>{courseLabel(tables[t], locale)}.</b> {researchHints[t]}
+                <b>{courseLabel(tables[t], locale)}.</b> {researchHint(t, locale)}
               </p>
             ))}
           <p>
@@ -440,7 +440,7 @@ function Instructions({
           )}{" "}
           <CourseDate
             day={spec.worldDay!}
-            lang="ru"
+            lang={locale}
             prefix={ui("учебный день", "course day", "课程日")}
           />
           {ui(
@@ -978,7 +978,7 @@ function Publish({
               <div className="space-y-4 border-t bg-muted/20 px-4 py-4 @3xl:px-6">
                 {problem && (
                   <p role="alert" className="text-destructive">
-                    {problem}
+                    {courseLabel(problem, locale)}
                   </p>
                 )}
                 {viewed && (
@@ -2311,7 +2311,7 @@ export default function Homework() {
   if (!info)
     return (
       <p>
-        {error ||
+        {courseLabel(error, locale) ||
           ui("Загрузка заданий…", "Loading assignments…", "正在加载作业…")}
       </p>
     );
@@ -2418,7 +2418,7 @@ export default function Homework() {
           role="alert"
           className="sticky top-2 z-10 rounded-xl border border-destructive bg-card p-3 text-destructive"
         >
-          {error}
+          {courseLabel(error, locale)}
           {unsent && (
             <textarea
               className={control}

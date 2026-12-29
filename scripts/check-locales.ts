@@ -6,6 +6,8 @@ import { exerciseText } from "../lib/server/exercise-text";
 import { cases, localizedCase } from "../lib/server/homework-catalog";
 import { aventaSpec } from "../lib/server/aventa-task";
 import {
+  researchHints,
+  researchHint,
   activeOps,
   tables,
   comparisons,
@@ -64,6 +66,21 @@ for (const locale of ["en", "zh"]) {
       assert.notEqual(f.label, spec.fields[i].label, spec.id + " " + f.label);
     assert.deepEqual(spec, snapshot);
     assert.strictEqual(exerciseText(spec, "ru"), spec);
+  }
+  for (const key of Object.keys(
+    researchHints,
+  ) as (keyof typeof researchHints)[]) {
+    assert.equal(researchHint(key, "ru"), researchHints[key]);
+    assert(!/[А-Яа-яЁё]/.test(researchHint(key, locale)));
+  }
+  for (const message of [
+    "Войдите снова",
+    "Установлена остановка после дня 35. Снимите её в управлении событиями.",
+    "Проверьте заполнение полей",
+    "Такая группа уже есть в этом семестре",
+  ]) {
+    assert(!/[А-Яа-яЁё]/.test(courseLabel(message, locale)));
+    assert.equal(courseLabel(message, "ru"), message);
   }
   const own: Spec = { ...bank[0].spec, id: "teacher-example" };
   assert.strictEqual(exerciseText(own, locale), own);

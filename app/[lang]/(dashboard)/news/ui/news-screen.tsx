@@ -174,7 +174,7 @@ export function NewsScreen({ locale, dictionary }: NewsScreenProps) {
           </h1>
 
           <div className="w-full rounded-lg border p-6 text-center text-sm text-muted-foreground">
-            {dictionary.pages.news.emptyState?.noNews || "Новостей пока нет"}
+            {dictionary.pages.news.emptyState.noNews}
           </div>
         </div>
       </>

@@ -373,6 +373,7 @@
         "educationLevel": "Уровень образования",
         "politicalParty": "Политическая партия",
         "position": "Должность",
+        "isInactive": "Неактивен",
         "isActive": "Активен",
         "notActive": "Неактивна",
         "partyMembers": "Члены партии",

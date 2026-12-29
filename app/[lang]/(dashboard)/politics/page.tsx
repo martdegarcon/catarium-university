@@ -11,7 +11,7 @@ export default async function PoliticsPage({
   const dictionary = await getDictionary(lang as Locale);
 
   return (
-    <Suspense fallback={<div className="animate-pulse">Загрузка...</div>}>
+    <Suspense fallback={<div className="animate-pulse">{dictionary.pages.politics.loading}</div>}>
       <PoliticsScreen locale={lang as Locale} dictionary={dictionary} />
     </Suspense>
   );

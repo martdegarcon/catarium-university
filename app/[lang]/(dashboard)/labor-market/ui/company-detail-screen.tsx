@@ -153,7 +153,7 @@ export function CompanyDetailScreen({
               </span>
             </div>
             <p className="text-xl font-semibold text-foreground">
-              {new Intl.NumberFormat("ru-RU").format(company.employee_count)}
+              {new Intl.NumberFormat(locale).format(company.employee_count)}
             </p>
           </div>
         )}

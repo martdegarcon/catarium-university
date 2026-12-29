@@ -275,7 +275,7 @@ export function VacanciesTab({ locale, dictionary }: VacanciesTabProps) {
                           {dictionary.pages.laborMarket.labels.employeeCount}:
                         </span>
                         <span className="ml-2">
-                          {new Intl.NumberFormat("ru-RU").format(
+                          {new Intl.NumberFormat(locale).format(
                             selectedVacancy.company.employee_count,
                           )}
                         </span>

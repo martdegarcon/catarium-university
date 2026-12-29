@@ -110,6 +110,36 @@ export const researchHints: Record<keyof typeof researchTables, string> = {
     "Строка — одна смена министра. Доступно с дня 8 в группе с кадровыми перестановками.",
 };
 export type ResearchTable = keyof typeof researchTables;
+const translatedHints: Record<ResearchTable, [string, string]> = {
+  storyLinks: [
+    "One row per story from the date of the announcement. The vacancy mentioned in the news stays open until the discussion. A vacancy created by law appears only when that law takes effect. Amounts are in KAT. A blank field means the event has not occurred by the selected date.",
+    "从声明发布之日起，每个事件占一行。新闻中的职位开放至讨论开始。依法设立的职位在法律生效后才出现。金额以 KAT 计。空白表示截至所选日期该事件尚未发生。",
+  ],
+  careers: [
+    "Each row covers one period of study, service or employment in the simulation. Both the start and end years are included.",
+    "每行记录模拟中的一段学习、服役或工作经历，含起止年份。",
+  ],
+  speeches: [
+    "Each row is a published statement. Count distinct names to count people.",
+    "每行是一份已发布的声明。统计人数时请按姓名去重。",
+  ],
+  discussions: [
+    "Each row is a completed record. Distinguish in-person meetings from written exchanges. The date is the date of the reply.",
+    "每行是一份完整记录。请区分面谈和书面交流。日期为回复日。",
+  ],
+  connections: [
+    "Each row is a distinct pair. A shared organisation does not establish that the two people met. Search the Participants field for either name.",
+    "每行是一对不重复的人物。同属一个机构不能证明两人见过面。可在参与者字段中搜索任一姓名。",
+  ],
+  transfers: [
+    "Each row records one change of minister. Available from day 8 for groups with personnel changes enabled.",
+    "每行记录一次部长更替。启用人事变动的小组从第 8 天起可查看。",
+  ],
+};
+export function researchHint(key: ResearchTable, locale: string) {
+  if (locale === "ru") return researchHints[key];
+  return translatedHints[key][locale === "zh" ? 1 : 0];
+}
 export function isResearch(name: string): name is ResearchTable {
   return Object.hasOwn(researchTables, name);
 }

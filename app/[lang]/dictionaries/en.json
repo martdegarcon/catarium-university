@@ -373,6 +373,7 @@
         "educationLevel": "Education Level",
         "politicalParty": "Political Party",
         "position": "Position",
+        "isInactive": "Inactive",
         "isActive": "Active",
         "notActive": "Inactive",
         "partyMembers": "Party Members",

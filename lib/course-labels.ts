@@ -1,6 +1,122 @@
 // For standard UI labels and server validation messages only. Database
 // column names, teacher text and submitted values remain unchanged.
 const labels: Record<string, [string, string]> = {
+  "Войдите в систему": ["Sign in to continue.", "请登录后继续。"],
+  "Войдите снова": ["Sign in again.", "请重新登录。"],
+  "Неверный формат": ["Invalid format.", "格式错误。"],
+  "Доступ только для преподавателя": [
+    "Only instructors have access.",
+    "仅教师可访问。",
+  ],
+  "Нет доступа к варианту": [
+    "You do not have access to this variant.",
+    "您无权访问此版本。",
+  ],
+  "Выберите следующий день в пределах семестра": [
+    "Select a later date within the semester.",
+    "请在本学期内选择更晚的日期。",
+  ],
+  "День изменён или группа недоступна": [
+    "The date changed or the group is unavailable.",
+    "日期已更改或小组不可用。",
+  ],
+  "День уже изменён или группа недоступна. Обновите страницу.": [
+    "The date changed or the group is unavailable. Refresh the page.",
+    "日期已更改或小组不可用。请刷新页面。",
+  ],
+  "Недоступное действие": ["This action is unavailable.", "此操作不可用。"],
+  "Не удалось сохранить данные. Попробуйте ещё раз.": [
+    "Could not save the changes. Try again.",
+    "无法保存更改，请重试。",
+  ],
+  "Проверьте название группы": ["Check the group name.", "请检查小组名称。"],
+  "Такая группа уже есть в этом семестре": [
+    "A group with this name already exists this semester.",
+    "本学期已存在同名小组。",
+  ],
+  "Проверьте ссылку группы": [
+    "Check the group invitation link.",
+    "请检查小组邀请链接。",
+  ],
+  "Ссылка группы недействительна или семестр завершён": [
+    "The invitation is invalid or the semester has ended.",
+    "邀请链接无效或学期已结束。",
+  ],
+  "На этот семестр у вас уже есть группа и вариант": [
+    "You already have a group and a variant for this semester.",
+    "您在本学期已有小组和个人版本。",
+  ],
+  "Только для участников курса": [
+    "Only course participants have access.",
+    "仅课程参与者可访问。",
+  ],
+  "Введите числа во все поля. Для дробных значений допустимы две цифры после запятой.":
+    [
+      "Enter a number in every field. Use up to two decimal places.",
+      "请在每个字段中输入数字，最多保留两位小数。",
+    ],
+  "Версия шаблона недоступна": [
+    "This template version is unavailable.",
+    "此模板版本不可用。",
+  ],
+  "Вложения доступны только для сдачи работы": [
+    "You can attach files when you submit your work.",
+    "仅在提交作业时可添加附件。",
+  ],
+  "Задание ещё не открыто.": [
+    "This assignment is not open yet.",
+    "此作业尚未开放。",
+  ],
+  "Используйте только таблицы исследования из этой работы": [
+    "Use only the research tables for this assignment.",
+    "请仅使用本次作业的研究表格。",
+  ],
+  "Материалы обновились. Сохраните черновик и откройте свежие данные задания перед сдачей.":
+    [
+      "The materials have changed. Save your draft and open the updated assignment data before submitting.",
+      "材料已更新。请保存草稿并在提交前打开最新的作业数据。",
+    ],
+  "Не удалось обработать работу": [
+    "Could not process the assignment.",
+    "无法处理作业。",
+  ],
+  "Не удалось сохранить файл. Повторите попытку.": [
+    "Could not save the file. Try again.",
+    "无法保存文件，请重试。",
+  ],
+  "Нет доступа к этой работе": [
+    "You do not have access to this assignment.",
+    "您无权访问此作业。",
+  ],
+  "Нужен JSON или форма с файлами": [
+    "Send JSON or a form with attachments.",
+    "请发送 JSON 或带有附件的表单。",
+  ],
+  "Одна и та же строка указана дважды": [
+    "The same row was selected twice.",
+    "同一行被选了两次。",
+  ],
+  "Опишите метод расчёта и выводы": [
+    "Describe your calculation method and conclusions.",
+    "请说明计算方法和结论。",
+  ],
+  "Прикрепите один PDF и проверьте поля формы.": [
+    "Attach one PDF and check the form fields.",
+    "请附上一个 PDF 文件并检查表单内容。",
+  ],
+  "Проверьте заполнение полей": [
+    "Check the fields you filled in.",
+    "请检查填写的内容。",
+  ],
+  "Работа не найдена": ["Assignment not found.", "未找到作业。"],
+  "Работа уже изменилась. Обновите страницу.": [
+    "The assignment has changed. Refresh the page.",
+    "作业已更改，请刷新页面。",
+  ],
+  "Укажите, что нужно доработать": [
+    "Explain what needs to be revised.",
+    "请说明需要修改的内容。",
+  ],
   Политики: ["Politicians", "政治人物"],
   Партии: ["Parties", "政党"],
   Министерства: ["Ministries", "政府部门"],
@@ -162,6 +278,15 @@ export function courseLabel(value: string, locale: string) {
   if (locale !== "en" && locale !== "zh") return value;
   const i = locale === "en" ? 0 : 1;
   if (Object.hasOwn(labels, value)) return labels[value][i];
+  const pause = value.match(
+    /^Установлена остановка после дня (\d+)\. Снимите её в управлении событиями\.$/,
+  );
+  if (pause)
+    return i === 0
+      ? "The calendar pauses after day " +
+          pause[1] +
+          ". Remove the pause in event management."
+      : "日历将在第 " + pause[1] + " 天后暂停。请在事件管理中取消暂停。";
   const steps = value.match(/^Сохранён план · шагов (\d+)$/);
   if (steps) return labels["Сохранён план · шагов"][i] + " " + steps[1];
   const issue = value.match(

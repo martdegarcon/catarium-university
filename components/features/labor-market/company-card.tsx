@@ -58,7 +58,7 @@ export function CompanyCard({ company, locale, dictionary }: CompanyCardProps) {
                 </span>
               </div>
               <p className="text-sm font-semibold text-foreground">
-                {new Intl.NumberFormat("ru-RU").format(company.employee_count)}
+                {new Intl.NumberFormat(locale).format(company.employee_count)}
               </p>
             </div>
           )}

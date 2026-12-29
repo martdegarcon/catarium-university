@@ -185,7 +185,7 @@ export function HomeTab({ locale, dictionary }: HomeTabProps) {
                 </p>
                 {company.employee_count && (
                   <p className="mt-1 text-xs text-muted-foreground/90">
-                    {new Intl.NumberFormat("ru-RU").format(
+                    {new Intl.NumberFormat(locale).format(
                       company.employee_count,
                     )}{" "}
                     {ui("сотрудников", "employees", "名员工")}

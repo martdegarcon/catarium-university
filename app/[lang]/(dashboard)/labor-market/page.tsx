@@ -11,7 +11,7 @@ export default async function LaborMarketPage({
   const dictionary = await getDictionary(lang as Locale);
 
   return (
-    <Suspense fallback={<div className="animate-pulse">Загрузка...</div>}>
+    <Suspense fallback={<div className="animate-pulse">{dictionary.pages.laborMarket.loading}</div>}>
       <LaborMarketScreen locale={lang as Locale} dictionary={dictionary} />
     </Suspense>
   );

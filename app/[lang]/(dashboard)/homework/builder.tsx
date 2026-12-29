@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import {
   tables,
   isResearch,
-  researchHints,
+  researchHint,
   arithmetic,
   tablesFor,
   type Table,
@@ -988,7 +988,7 @@ export function Builder({
                     ) : columnError?.source === m.source &&
                       missing === m.source ? (
                       <span role="alert" className="text-destructive">
-                        {columnError.message}{" "}
+                        {courseLabel(columnError.message, locale)}{" "}
                         <button
                           type="button"
                           className="underline"
@@ -1005,7 +1005,7 @@ export function Builder({
                     )}
                     <br />
                     {isResearch(m.source)
-                      ? researchHints[m.source]
+                      ? researchHint(m.source, locale)
                       : m.source === "partyMembers" ||
                           m.source === "ministryMembers"
                         ? ui(
@@ -1337,7 +1337,7 @@ export function Builder({
       )}
       {error && (
         <p role="alert" className="text-destructive">
-          {error}
+          {courseLabel(error, locale)}
         </p>
       )}
       <div className="flex flex-wrap items-center gap-3">

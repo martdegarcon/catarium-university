@@ -373,6 +373,7 @@
         "educationLevel": "教育水平",
         "politicalParty": "政党",
         "position": "职位",
+        "isInactive": "不活跃",
         "isActive": "活跃",
         "notActive": "非活跃",
         "partyMembers": "党员",
