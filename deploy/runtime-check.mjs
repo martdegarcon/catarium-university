@@ -36,10 +36,10 @@ try {
   await c.query(
     "select 1 from scenario_template, course_binding, study_assignments, homework, campus.catalog_config, campus.catalog_asset, scenario_period, scenario_crises limit 0",
   );
-  console.log("Database and application configuration ready.");
   await c.query(
     "select current_input, data_version from homework_release, homework_attempts, group_news_edition, homework_data_edition limit 0",
   );
+  console.log("Database and application configuration ready.");
 } finally {
   await c.end();
 }
